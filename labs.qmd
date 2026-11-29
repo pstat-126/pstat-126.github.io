@@ -57,6 +57,11 @@ toc: false
       <td class="date-cell">Mon, Nov 23</td>
       <td>Multiple Linear Regression Case Study</td>
     </tr>
+    <tr>
+      <td><a href="labs/lab-08.html"><span class="badge-lab">Lab 8</span></a></td>
+      <td class="date-cell">Mon, Nov 30</td>
+      <td>Variable Selection</td>
+    </tr>
 
   </tbody>
 </table>

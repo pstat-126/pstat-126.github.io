@@ -1,0 +1,276 @@
+---
+title: "Lab 8: Variable Selection and Stepwise Regression"
+subtitle: "PSTAT 126 — Mon, Nov 30"
+---
+
+::: callout-note
+Download the `.Rmd` file below, open it in RStudio, and work through the exercises inside.
+:::
+
+<a href="lab8.Rmd" class="btn btn-primary" download="lab8.Rmd">Download lab8.Rmd</a>
+
+## Learning goals
+
+By the end of this lab you will be able to:
+
+1. Explain why model selection is needed when there are many possible predictors.
+2. Use best-subset selection to identify the best model of each size.
+3. Understand why RSS and $R^2$ alone are insufficient for model selection.
+4. Use adjusted $R^2$, AIC, and BIC as model-selection criteria.
+5. Run forward and backward stepwise selection in R using AIC and BIC.
+6. Compare the models selected by different criteria and explain why they can differ.
+
+---
+
+# 1. The Data
+
+We will use the `Boston` dataset from the `MASS` package, which contains housing data for 506 census tracts in the Boston area. The response variable is `medv` (median home value), and we will consider 8 predictors.
+
+| Variable | Description |
+|:---------|:-----------|
+| `medv` | Median home value in $1,000s (response) |
+| `crim` | Per capita crime rate by town |
+| `nox` | Nitric oxides concentration (parts per 10 million) |
+| `rm` | Average number of rooms per dwelling |
+| `age` | Proportion of owner-occupied units built before 1940 (%) |
+| `dis` | Weighted distance to five Boston employment centers |
+| `ptratio` | Pupil-teacher ratio by town |
+| `lstat` | Percentage of lower-status residents |
+| `tax` | Full-value property tax rate per $10,000 |
+
+```{r load-data, eval=FALSE}
+library(MASS)
+boston <- Boston[, c("medv", "crim", "nox", "rm", "age", "dis", "ptratio", "lstat", "tax")]
+head(boston)
+```
+
+---
+
+# 2. The Full Model
+
+We start by fitting the model that includes all 8 predictors. When we have many predictors, this is called the **full model**.
+
+```{r full-model, eval=FALSE}
+full_mod <- lm(medv ~ ., data = boston)
+summary(full_mod)
+```
+
+---
+
+# 3. Best-Subset Selection
+
+If the intercept is always included and there are $p - 1$ possible predictors, there are $2^{p-1}$ possible models. With 8 predictors, that is
+
+$$2^8 = 256$$
+
+possible models (not counting interaction or polynomial terms). **Best-subset selection** searches all possible models and finds the best model of each size. Here "best" means smallest RSS among models with exactly $k$ predictors.
+
+```{r best-subsets, eval=FALSE}
+# install.packages("leaps")  # run once if needed
+library(leaps)
+
+best_subsets <- regsubsets(
+  medv ~ .,
+  data = boston,
+  nvmax = 8
+)
+
+best_summary <- summary(best_subsets)
+best_summary$which
+```
+
+Each row shows which predictors are included in the best model of that size. A `TRUE` means the variable is included.
+
+**Question 1.** (a) Which predictor appears in the best model of every size from 1 to 8? What does this suggest about its relationship with home values? (b) Which predictor is the **last** to enter (i.e., only included in the 8-predictor model)? What might that tell us?
+
+> *Your answer here.*
+
+---
+
+# 4. Why RSS and $R^2$ Are Not Enough
+
+RSS measures the unexplained variation in the response. However, RSS always decreases when we add more predictors, even if the new predictor is uninformative. Similarly, $R^2$ always increases or stays the same as predictors are added. This means neither RSS nor $R^2$ alone can tell us when to stop adding predictors.
+
+```{r rss-r2-plots, eval=FALSE}
+library(ggplot2)
+
+plot_data <- data.frame(
+  n_predictors = seq_along(best_summary$rss),
+  RSS          = best_summary$rss,
+  R2           = best_summary$rsq,
+  Adj_R2       = best_summary$adjr2
+)
+
+ggplot(plot_data, aes(x = n_predictors, y = RSS)) +
+  geom_point(size = 2) +
+  geom_line() +
+  geom_text(aes(label = round(RSS, 2)), vjust = -0.7, size = 3) +
+  scale_x_continuous(breaks = 1:8) +
+  labs(
+    x = "Number of predictors",
+    y = "RSS",
+    title = "RSS decreases as more predictors are added"
+  )
+
+ggplot(plot_data, aes(x = n_predictors, y = R2)) +
+  geom_point(size = 2) +
+  geom_line() +
+  geom_text(aes(label = round(R2, 3)), vjust = -0.7, size = 3) +
+  scale_x_continuous(breaks = 1:8) +
+  labs(
+    x = "Number of predictors",
+    y = expression(R^2),
+    title = expression(R^2 ~ "increases as more predictors are added")
+  )
+```
+
+**Question 2.** If you chose the model that minimizes RSS, how many predictors would you include? Why is this a problem?
+
+> *Your answer here.*
+
+---
+
+# 5. Adjusted $R^2$
+
+Adjusted $R^2$ modifies $R^2$ by including a penalty for each additional predictor:
+
+$$\bar{R}^2 = 1 - \frac{\text{RSS}/(n - p - 1)}{\text{SST}/(n - 1)},$$
+
+where $p$ is the number of predictors. Because the denominator of the RSS term grows as $p$ increases, adjusted $R^2$ does not automatically increase when a useless predictor is added.
+
+```{r adj-r2-plot, eval=FALSE}
+ggplot(plot_data, aes(x = n_predictors, y = Adj_R2)) +
+  geom_point(size = 2) +
+  geom_line() +
+  geom_text(aes(label = round(Adj_R2, 3)), vjust = -0.7, size = 3) +
+  scale_x_continuous(breaks = 1:8) +
+  labs(
+    x = "Number of predictors",
+    y = expression("Adjusted " * R^2),
+    title = expression("Adjusted " * R^2 * " can decrease when unnecessary predictors are added")
+  )
+```
+
+```{r best-adjr2, eval=FALSE}
+best_size_adjr2 <- which.max(best_summary$adjr2)
+best_size_adjr2
+
+coef(best_subsets, id = best_size_adjr2)
+```
+
+**Question 3.** (a) How many predictors does adjusted $R^2$ select? Which predictors are in that model? (b) At what point does adjusted $R^2$ start to decrease? What does this tell you about the predictors that come after that point?
+
+> *Your answer here.*
+
+---
+
+# 6. AIC and BIC
+
+AIC and BIC are two widely used model-selection criteria. Both follow the same general form:
+
+$$\text{criterion} = \text{measure of lack of fit} + \text{penalty for complexity}.$$
+
+A **smaller** AIC or BIC is better.
+
+The penalty term is $k \times (\text{number of parameters})$, where
+
+- $k = 2$ gives **AIC** (Akaike Information Criterion)
+- $k = \log(n)$ gives **BIC** (Bayesian Information Criterion)
+
+```{r compute-n, eval=FALSE}
+n <- nrow(boston)
+```
+
+---
+
+# 7. Automated Stepwise Selection Using AIC
+
+The base R `step()` function automates stepwise selection. By default it uses AIC ($k = 2$); passing `k = log(n)` switches to BIC.
+
+```{r setup-mods, eval=FALSE}
+# TO DO: Define the intercept-only (null) model using lm().
+none_mod <- lm(___ ~ ___, data = ___)
+```
+
+The `step()` function prints a trace of the selection process by default. Each step shows the AIC for every candidate move; the algorithm picks the move with the lowest AIC and continues until no move reduces AIC further.
+
+```{r forward-aic-trace, eval=FALSE}
+# TO DO: Run forward AIC selection starting from none_mod.
+step(___, scope = ___, direction = ___)
+```
+
+**Question 4.** Use the trace output above to answer the following.
+
+**(a)** Look at **Step 1**. What is in the model before this step? Which predictor does the algorithm add, and why was that one chosen over the others listed?
+
+**(b)** Look at **Step 2**. What predictors are now in the model? The trace lists the AIC for every candidate addition — explain why the chosen predictor was selected instead of one of the others.
+
+**(c)** At the **final step**, what does the trace output show that tells the algorithm to stop? What does the row labeled `<none>` represent?
+
+> **(a)** *Your answer here.*
+>
+> **(b)** *Your answer here.*
+>
+> **(c)** *Your answer here.*
+
+**Forward selection — AIC**
+
+```{r forward-aic, eval=FALSE}
+# TO DO: Run forward AIC selection and store the result as forward_aic.
+forward_aic <- step(___, scope = ___, direction = ___, trace = FALSE)
+formula(___)
+AIC(___)
+```
+
+**Backward selection — AIC**
+
+```{r backward-aic, eval=FALSE}
+# TO DO: Run backward AIC selection and store the result as backward_aic.
+backward_aic <- step(___, direction = ___, trace = FALSE)
+formula(___)
+AIC(___)
+```
+
+**Question 5.** Do forward and backward AIC selection select the same model? If they differ, which predictors are added or removed?
+
+> *Your answer here.*
+
+---
+
+# 8. Automated Stepwise Selection Using BIC
+
+Now repeat the same two procedures using $k = \log(n)$ for BIC.
+
+**Forward selection — BIC**
+
+```{r forward-bic, eval=FALSE}
+# TO DO: Run forward BIC selection and store the result as forward_bic.
+forward_bic <- step(___, scope = ___, direction = ___, trace = FALSE)
+formula(___)
+BIC(___)
+```
+
+**Backward selection — BIC**
+
+```{r backward-bic, eval=FALSE}
+# TO DO: Run backward BIC selection and store the result as backward_bic.
+backward_bic <- step(___, scope = ___, direction = ___, trace = FALSE)
+formula(___)
+BIC(___)
+```
+
+**Question 6.** (a) Do forward and backward BIC selection select the same model? (b) Compare the BIC-selected model to the AIC-selected model: which has fewer predictors? Given that BIC uses $k = \log(n) \approx 6.23$ while AIC uses $k = 2$, is this what you would expect?
+
+> *Your answer here.*
+
+---
+
+## Submission Instructions
+
+Before submitting, knit your completed lab to PDF:
+
+1. Confirm the output format includes `pdf_document` in the YAML header.
+2. Complete all `# TO DO` code chunks and answer all questions. 
+3. Click the **Knit** button in RStudio (or use Ctrl/Cmd + Shift + K).
+4. Review the PDF to confirm all plots, computed values, and written answers appear correctly.
+5. Upload the PDF to **Gradescope** under the Lab 8 assignment.

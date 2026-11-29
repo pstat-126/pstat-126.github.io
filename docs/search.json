@@ -2123,7 +2123,7 @@
     "href": "labs.html",
     "title": "Labs",
     "section": "",
-    "text": "Lab\nDate\nTopic\n\n\n\n\nLab 1\nMon, Oct 5\nGetting started with R Markdown\n\n\nLab 2\nMon, Oct 12\nSimple Linear Regression in R\n\n\nLab 3\nMon, Oct 19\nInference in Simple Linear Regression\n\n\nLab 4\nMon, Oct 26\nPrediction, ANOVA, and Model Diagnostics\n\n\nLab 5\nMon, Nov 9\nSimple and Multiple Linear Regression with Categorical Predictors\n\n\nLab 6\nMon, Nov 16\nMatrices and Multiple Linear Regression\n\n\nLab 7\nMon, Nov 23\nMultiple Linear Regression Case Study",
+    "text": "Lab\nDate\nTopic\n\n\n\n\nLab 1\nMon, Oct 5\nGetting started with R Markdown\n\n\nLab 2\nMon, Oct 12\nSimple Linear Regression in R\n\n\nLab 3\nMon, Oct 19\nInference in Simple Linear Regression\n\n\nLab 4\nMon, Oct 26\nPrediction, ANOVA, and Model Diagnostics\n\n\nLab 5\nMon, Nov 9\nSimple and Multiple Linear Regression with Categorical Predictors\n\n\nLab 6\nMon, Nov 16\nMatrices and Multiple Linear Regression\n\n\nLab 7\nMon, Nov 23\nMultiple Linear Regression Case Study\n\n\nLab 8\nMon, Nov 30\nVariable Selection",
     "crumbs": [
       "Syllabus",
       "Labs",
@@ -2514,7 +2514,7 @@
     "href": "schedule.html",
     "title": "Course Schedule",
     "section": "",
-    "text": "Note\n\n\n\nThis schedule will be updated as the quarter progresses. Topics, readings, and due dates may be adjusted.\n\n\n\n\n  \n    \n      Date\n      Topic\n      Materials\n      Lab\n      Due\n    \n  \n  \n\n    Week 1 — Introduction & Simple Linear Regression\n    \n      Mon, Sep 28\n      Welcome to PSTAT 126!\n        Course Information & Overview\n        The Simple Linear Regression Model\n        Linear Regression Intro\n      SlidesSlides\n      \n      \n    \n    \n      Wed, Sep 30\n      Least Squares Estimation\n        Deriving OLS estimators\n      Slides\n      \n      \n    \n    \n      Sat, Oct 3\n      \n      Late Pass Q (optional)\n    \n\n   \n    Week 2 — Properties of OLS\n    \n      Mon, Oct 5\n      Properties of OLS Estimators\n      Slides\n      Lab 1\n      \n    \n    \n      Wed, Oct 7\n      Residuals and Estimating Error Variance\n      Slides\n      \n      \n\n\n    Week 3 — Inference in Regression\n    \n      Mon, Oct 12\n      Inference in Regression\n        Maximum Likelihood Estimation\n      Slides\n      Lab 2\n      \n    \n    \n      Wed, Oct 14\n      Inference in Regression\n        Hypothesis tests and confidence intervals for OLS estimates\n      Slides\n      \n    \n       \n      Sat, Oct 17\n      \n      Homework 1\n    \n    Week 4 — Inference in Regression + Model Diagnostics  \n      Mon, Oct 19\n      Prediction Intervals + Model Fit\n        PI for a new observation vs. CI for mean response; SST, SSR, SSE\n      Slides\n      Lab 3\n      \n    \n    \n      Wed, Oct 19\n      Model Diagnostics Overview\n         \n      Slides\n      \n      \n    \n\n    Week 5 — Transformations \n    \n      Mon, Oct 26\n       Formal Model Diagnostic Tests and Transformations\n        F Test for Lack of Fit, Box Cox\n      Slides\n      Lab 4\n      \n    \n    \n      Wed, Oct 28\n       Midterm Review\n      Slides\n      \n      \n    \n    \n      Sat, Oct 31\n      \n      Homework 2\n    \n\n    Week 6 — Midterm & Multiple Linear Regression\n    \n      Mon, Nov 28\n       Midterm!\n      No Lab Today. Office Hours Instead\n\n      \n      \n    \n    \n      Wed, Nov 4\n      Multiple Linear Regression\n      Intro to MLR, Dummy Variables\n      Slides\n      \n      \n    \n    \n      Sat, Nov 7\n      \n      Late Pass Q #2 (optional)\n    \n        Week 7 — Multiple Linear Regression\n    \n      Mon, Nov 9\n      Least Squares Estimator for MLR\n      Matrix operations, Deriving the LS Estimator\n      Slides\n      Lab 5\n      \n    \n    \n      Wed, Nov 11\n       No Class - Veteran's Day\n      \n      \n    \n    \n      Sat, Nov 14\n      \n      Homework 3\n    \n\n    Week 8 — Multiple Linear Regression via Matrices\n    \n      Mon, Nov 16\n      Analysis of Variance for Multiple Linear Regression\n        Degrees of freedom for MLR, Adjusted R^2\n        Slides\n      \n      Lab 6\n      \n    \n    \n      Wed, Nov 18\n      Inference, Prediction, and Diagnostics in MLR\n        t-tests for coefficients, CI vs PI, residual plots\n        Slides\n      \n      \n      \n    \n\n    \n        Week 9 — Variable Selection\n    \n      Mon, Nov 23\n      Variable Selection\n      \n      Slides\n      Lab 7\n      \n    \n    \n      Wed, Nov 25\n       Cross Validation (Asynchronous Lecture)\n      Slides\n\n      \n      \n    \n    \n      Sat, Nov 14\n      \n      Homework 4",
+    "text": "Note\n\n\n\nThis schedule will be updated as the quarter progresses. Topics, readings, and due dates may be adjusted.\n\n\n\n\n  \n    \n      Date\n      Topic\n      Materials\n      Lab\n      Due\n    \n  \n  \n\n    Week 1 — Introduction & Simple Linear Regression\n    \n      Mon, Sep 28\n      Welcome to PSTAT 126!\n        Course Information & Overview\n        The Simple Linear Regression Model\n        Linear Regression Intro\n      SlidesSlides\n      \n      \n    \n    \n      Wed, Sep 30\n      Least Squares Estimation\n        Deriving OLS estimators\n      Slides\n      \n      \n    \n    \n      Sat, Oct 3\n      \n      Late Pass Q (optional)\n    \n\n   \n    Week 2 — Properties of OLS\n    \n      Mon, Oct 5\n      Properties of OLS Estimators\n      Slides\n      Lab 1\n      \n    \n    \n      Wed, Oct 7\n      Residuals and Estimating Error Variance\n      Slides\n      \n      \n\n\n    Week 3 — Inference in Regression\n    \n      Mon, Oct 12\n      Inference in Regression\n        Maximum Likelihood Estimation\n      Slides\n      Lab 2\n      \n    \n    \n      Wed, Oct 14\n      Inference in Regression\n        Hypothesis tests and confidence intervals for OLS estimates\n      Slides\n      \n    \n       \n      Sat, Oct 17\n      \n      Homework 1\n    \n    Week 4 — Inference in Regression + Model Diagnostics  \n      Mon, Oct 19\n      Prediction Intervals + Model Fit\n        PI for a new observation vs. CI for mean response; SST, SSR, SSE\n      Slides\n      Lab 3\n      \n    \n    \n      Wed, Oct 19\n      Model Diagnostics Overview\n         \n      Slides\n      \n      \n    \n\n    Week 5 — Transformations \n    \n      Mon, Oct 26\n       Formal Model Diagnostic Tests and Transformations\n        F Test for Lack of Fit, Box Cox\n      Slides\n      Lab 4\n      \n    \n    \n      Wed, Oct 28\n       Midterm Review\n      Slides\n      \n      \n    \n    \n      Sat, Oct 31\n      \n      Homework 2\n    \n\n    Week 6 — Midterm & Multiple Linear Regression\n    \n      Mon, Nov 28\n       Midterm!\n      No Lab Today. Office Hours Instead\n\n      \n      \n    \n    \n      Wed, Nov 4\n      Multiple Linear Regression\n      Intro to MLR, Dummy Variables\n      Slides\n      \n      \n    \n    \n      Sat, Nov 7\n      \n      Late Pass Q #2 (optional)\n    \n        Week 7 — Multiple Linear Regression\n    \n      Mon, Nov 9\n      Least Squares Estimator for MLR\n      Matrix operations, Deriving the LS Estimator\n      Slides\n      Lab 5\n      \n    \n    \n      Wed, Nov 11\n       No Class - Veteran's Day\n      \n      \n    \n    \n      Sat, Nov 14\n      \n      Homework 3\n    \n\n    Week 8 — Multiple Linear Regression via Matrices\n    \n      Mon, Nov 16\n      Analysis of Variance for Multiple Linear Regression\n        Degrees of freedom for MLR, Adjusted R^2\n        Slides\n      \n      Lab 6\n      \n    \n    \n      Wed, Nov 18\n      Inference, Prediction, and Diagnostics in MLR\n        t-tests for coefficients, CI vs PI, residual plots\n        Slides\n      \n      \n      \n    \n\n    \n        Week 9 — Variable Selection\n    \n      Mon, Nov 23\n      Variable Selection\n      \n      Slides\n      Lab 7\n      \n    \n    \n      Wed, Nov 25\n       Cross Validation (Asynchronous Lecture)\n      Slides\n\n      \n      \n    \n    \n      Sat, Nov 14\n      \n      Homework 4\n    \n\n    \n        Week 10 — Variable Selection and Course Wrap Up\n    \n      Mon, Nov 30\n      Lasso and Case Study\n      \n      Slides\n      Lab 8\n      \n    \n    \n      Wed, Dec 2\n       Course Wrap Up\n      Slides",
     "crumbs": [
       "Syllabus",
       "Lecture Materials"
@@ -5591,5 +5591,41 @@
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Choosing \\(\\lambda\\) via Cross-Validation",
     "text": "Choosing \\(\\lambda\\) via Cross-Validation\n\n\\(\\lambda\\) is not estimated from the data like \\(\\boldsymbol{\\beta}\\) — it is chosen by cross-validation.\ncv.glmnet() procedure:\n\nFit LASSO across a grid of \\(\\lambda\\) values\nFor each \\(\\lambda\\), compute 10-fold CV MSE\nReport two useful choices:\n\n\\(\\lambda_{\\min}\\): the \\(\\lambda\\) with the lowest average CV MSE (best prediction)\n\\(\\lambda_{\\text{1se}}\\): the largest \\(\\lambda\\) within 1 SE of \\(\\lambda_{\\min}\\) (sparser, more conservative)\n\n\n\n\n\\(\\lambda_{\\min}\\) minimizes prediction error. \\(\\lambda_{\\text{1se}}\\) applies the parsimony principle — choose the simplest model that is nearly as good."
+  },
+  {
+    "objectID": "labs/lab-08.html",
+    "href": "labs/lab-08.html",
+    "title": "Lab 8: Variable Selection and Stepwise Regression",
+    "section": "",
+    "text": "Note\n\n\n\nDownload the .Rmd file below, open it in RStudio, and work through the exercises inside.\nDownload lab8.Rmd",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 8"
+    ]
+  },
+  {
+    "objectID": "labs/lab-08.html#learning-goals",
+    "href": "labs/lab-08.html#learning-goals",
+    "title": "Lab 8: Variable Selection and Stepwise Regression",
+    "section": "Learning goals",
+    "text": "Learning goals\nBy the end of this lab you will be able to:\n\nExplain why model selection is needed when there are many possible predictors.\nUse best-subset selection to identify the best model of each size.\nUnderstand why RSS and \\(R^2\\) alone are insufficient for model selection.\nUse adjusted \\(R^2\\), AIC, and BIC as model-selection criteria.\nRun forward and backward stepwise selection in R using AIC and BIC.\nCompare the models selected by different criteria and explain why they can differ.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 8"
+    ]
+  },
+  {
+    "objectID": "labs/lab-08.html#submission-instructions",
+    "href": "labs/lab-08.html#submission-instructions",
+    "title": "Lab 8: Variable Selection and Stepwise Regression",
+    "section": "Submission Instructions",
+    "text": "Submission Instructions\nBefore submitting, knit your completed lab to PDF:\n\nConfirm the output format includes pdf_document in the YAML header.\nComplete all # TO DO code chunks and answer all questions.\nClick the Knit button in RStudio (or use Ctrl/Cmd + Shift + K).\nReview the PDF to confirm all plots, computed values, and written answers appear correctly.\nUpload the PDF to Gradescope under the Lab 8 assignment.",
+    "crumbs": [
+      "Syllabus",
+      "Labs",
+      "Lab 8"
+    ]
   }
 ]

@@ -76,6 +76,8 @@ website:
             href: labs/lab-06.qmd
           - text: "Lab 7"
             href: labs/lab-07.qmd
+          - text: "Lab 8"
+            href: labs/lab-08.qmd
       - section: "Exams"
         contents:
           - text: "Midterm"

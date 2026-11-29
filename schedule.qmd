@@ -211,6 +211,26 @@ This schedule will be updated as the quarter progresses. Topics, readings, and d
       <td><a class="badge-optional" href="hw/hw-04.html">Homework 4</a></td>
     </tr>
 
+    </tr>
+        <tr class="week-row"><td colspan="5">Week 10 — Variable Selection and Course Wrap Up</td></tr>
+    <tr>
+      <td class="date-cell">Mon, Nov 30</td>
+      <td class="topic-cell">Lasso and Case Study
+      <span class="sub-topic"></span></td>
+      <td><a class="badge-slide" href="">Slides</a></td>
+      <td><a class="badge-lab" href="labs/lab-08.qmd">Lab 8</a></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="date-cell">Wed, Dec 2</td>
+      <td class="topic-cell"> Course Wrap Up
+      <td><a class="badge-slide" href="">Slides</a></td>
+
+      <td></td>
+      <td></td>
+    </tr>
+
+
 
   </tbody>
 </table>
