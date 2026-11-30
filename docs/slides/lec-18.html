@@ -223,6 +223,10 @@ Annie Adams
 <div style="font-size: 0.90em;">
 <ul>
 <li>Check Canvas for up to date grades</li>
+<li>Final Exam: Tuesday, December 8<sup>th</sup>, 12 PM - 3PM
+<ul>
+<li>No MakeUp Exams</li>
+</ul></li>
 </ul>
 </div>
 </section>
@@ -231,11 +235,11 @@ Annie Adams
 <p>By the end of this lecture you will be able to:</p>
 <div style="font-size: 0.80em;">
 <ul>
-<li>Use Box-Cox to identify an appropriate transformation for a right-skewed response</li>
-<li>Conduct exploratory analysis before model fitting</li>
-<li>Apply backward elimination, AIC/BIC stepwise selection, exhaustive search, cross-validation, and LASSO for variable selection</li>
-<li>Compare and interpret models chosen by different methods</li>
-<li>Encode a multi-level categorical variable as a factor and interpret the final model</li>
+<li>Explain how <span class="math inline">\(k\)</span>-fold cross-validation estimates prediction error and use CV MSE to select among candidate models</li>
+<li>Describe LASSO as a penalized regression method that shrinks coefficients and performs variable selection simultaneously</li>
+<li>Use Box-Cox to identify an appropriate response transformation and verify assumptions before modeling</li>
+<li>Apply AIC/BIC stepwise selection, exhaustive search, cross-validation, and LASSO to a real dataset and compare their results</li>
+<li>Exponentiate coefficients from a log-transformed model and interpret them as multiplicative effects on the original response</li>
 </ul>
 </div>
 </section>
@@ -245,13 +249,13 @@ Annie Adams
 <section id="why-cross-validation" class="slide level2">
 <h2>Why Cross-Validation?</h2>
 <div style="font-size: 0.72em;">
-<p>Training error (RSS, <span class="math inline">\(R^2\)</span>, AIC) is measured on the <strong>same data</strong> used to fit the model — it rewards overfitting.</p>
+<p>Training error (RSS, <span class="math inline">\(R^2\)</span>, AIC) is measured on the <strong>same data</strong> used to fit the model. It rewards overfitting.</p>
 <div class="fragment">
 <p><strong>Cross-validation</strong> estimates how well the model predicts <strong>new, unseen observations</strong> by repeatedly holding out part of the data.</p>
 </div>
 <div class="fragment">
 <div style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #003660; margin-top: 0.3em;">
-<p>Adding a predictor always reduces training RSS. CV MSE can <strong>increase</strong> when you add a useless predictor — that is the signal we want for model selection.</p>
+<p>Adding a predictor always reduces training RSS. CV MSE can <strong>increase</strong> when you add a useless predictor, which is the signal we want for model selection.</p>
 </div>
 </div>
 </div>
@@ -271,13 +275,17 @@ Annie Adams
 </div>
 </div>
 </section>
+<section id="visualizing-k-fold-cv" class="slide level2">
+<h2>Visualizing <span class="math inline">\(k\)</span>-Fold CV</h2>
+
+<img data-src="images/grid_search_cross_validation.png" class="quarto-figure quarto-figure-center r-stretch" style="width:85.0%"></section>
 <section id="lasso-penalized-regression" class="slide level2" data-background-color="#003660">
 <h2>LASSO: Penalized Regression</h2>
 </section>
 <section id="the-limits-of-subset-selection" class="slide level2">
 <h2>The Limits of Subset Selection</h2>
 <div style="font-size: 0.72em;">
-<p>Stepwise and exhaustive methods pick a <strong>discrete subset</strong> of predictors — each variable is either fully in or completely out.</p>
+<p>Stepwise and exhaustive methods pick a <strong>discrete subset</strong> of predictors. Each variable is either fully in or completely out.</p>
 <div class="fragment">
 <p><strong>Practical problems:</strong></p>
 <ul>
@@ -295,7 +303,7 @@ Annie Adams
 </section>
 <section id="the-lasso-objective" class="slide level2">
 <h2>The LASSO Objective</h2>
-<div style="font-size: 0.72em;">
+<div style="font-size: 0.62em;">
 <p>OLS minimizes RSS alone:</p>
 <p><span class="math display">\[\min_{\boldsymbol{\beta}} \sum_{i=1}^n \left(y_i - \beta_0 - \sum_{j=1}^p \beta_j x_{ij}\right)^2\]</span></p>
 <p><strong>LASSO</strong> adds an <span class="math inline">\(\ell_1\)</span> penalty on the coefficient magnitudes:</p>
@@ -309,45 +317,24 @@ Annie Adams
 </div>
 </div>
 </section>
-<section id="why-lasso-produces-sparse-solutions" class="slide level2">
-<h2>Why LASSO Produces Sparse Solutions</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<div style="font-size: 0.65em;">
-<p>The <span class="math inline">\(\ell_1\)</span> constraint region is a <strong>diamond</strong> with corners on the coordinate axes.</p>
-<p>The OLS solution (center of the red ellipses) lies off-axis, so the smallest ellipse that touches the diamond typically hits a <strong>corner</strong> — where one or more <span class="math inline">\(\beta_j = 0\)</span>.</p>
-<p>This is why LASSO performs <strong>automatic variable selection</strong>, unlike Ridge regression whose <span class="math inline">\(\ell_2\)</span> ball has no corners.</p>
-</div>
-</div><div class="column" style="width:48%;">
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="lec-18_files/figure-revealjs/unnamed-chunk-2-1.png" width="960"></p>
-</figure>
+<section id="lasso-coefficient-paths" class="slide level2">
+<h2>LASSO Coefficient Paths</h2>
+
+<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-2-1.png" width="960" class="r-stretch"><div class="fragment">
+<div style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #FEBC11; margin-top: 0.4em; font-size: 0.68em;">
+<p><strong>Check-in:</strong> As <span class="math inline">\(\lambda\)</span> increases (moving right along the x-axis), which predictors are driven to exactly zero first? Which predictor is most resistant to shrinkage? What does this tell you about which variables matter most for predicting home values?</p>
 </div>
 </div>
-</div>
-</div></div>
 </section>
 <section id="choosing-lambda-via-cross-validation" class="slide level2">
 <h2>Choosing <span class="math inline">\(\lambda\)</span> via Cross-Validation</h2>
-<div style="font-size: 0.72em;">
-<p><span class="math inline">\(\lambda\)</span> is not estimated from the data like <span class="math inline">\(\boldsymbol{\beta}\)</span> — it is chosen by <strong>cross-validation</strong>.</p>
-<p><strong><code>cv.glmnet()</code> procedure:</strong></p>
-<ol type="1">
-<li class="fragment">Fit LASSO across a grid of <span class="math inline">\(\lambda\)</span> values</li>
-<li class="fragment">For each <span class="math inline">\(\lambda\)</span>, compute 10-fold CV MSE</li>
-<li class="fragment">Report two useful choices:
-<ul>
-<li class="fragment"><span class="math inline">\(\lambda_{\min}\)</span>: the <span class="math inline">\(\lambda\)</span> with the <strong>lowest</strong> average CV MSE (best prediction)</li>
-<li class="fragment"><span class="math inline">\(\lambda_{\text{1se}}\)</span>: the <strong>largest</strong> <span class="math inline">\(\lambda\)</span> within 1 SE of <span class="math inline">\(\lambda_{\min}\)</span> (sparser, more conservative)</li>
-</ul></li>
-</ol>
-<div class="fragment">
-<div style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #58A867; margin-top: 0.3em;">
-<p><span class="math inline">\(\lambda_{\min}\)</span> minimizes prediction error. <span class="math inline">\(\lambda_{\text{1se}}\)</span> applies the parsimony principle — choose the simplest model that is nearly as good.</p>
+<div style="font-size: 0.68em;">
+<p><span class="math inline">\(\lambda\)</span> is not estimated like <span class="math inline">\(\boldsymbol{\beta}\)</span> — it is chosen by <strong>cross-validation</strong>. <code>cv.glmnet()</code> fits LASSO across a grid of <span class="math inline">\(\lambda\)</span> values and computes 10-fold CV MSE at each.</p>
 </div>
+
+<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-3-1.png" width="960" class="r-stretch"><div class="fragment">
+<div style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #FEBC11; margin-top: 0.2em; font-size: 0.65em;">
+<p><strong>Check-in:</strong> The dashed line marks the optimal <span class="math inline">\(\lambda\)</span>. What does “optimal” mean here. What exactly is being minimized to choose it?</p>
 </div>
 </div>
 </section>
@@ -356,10 +343,11 @@ Annie Adams
 </section>
 <section id="surgical-unit-data" class="slide level2">
 <h2>Surgical Unit Data</h2>
-<div style="font-size: 0.72em;">
-<p>A hospital surgical unit studied <strong>survival after liver surgery</strong>. Data were collected on a random sample of <strong>108 patients</strong>.</p>
-<p><strong>Response:</strong> Survival time in days (right-skewed — typical for survival data)</p>
-<p><strong>Predictors:</strong></p>
+<div style="font-size: 0.62em;">
+<p>A hospital surgical unit studied <strong>survival after liver surgery</strong>. Data collected on <strong>108 patients</strong>.</p>
+<p><strong>Response:</strong> Survival time in days (right-skewed)</p>
+</div>
+<div style="font-size: 0.58em;">
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -369,104 +357,63 @@ Annie Adams
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><code>bloodclot</code> (<span class="math inline">\(X_1\)</span>)</td>
+<td style="text-align: left;"><code>bloodclot</code></td>
 <td style="text-align: left;">Blood clotting score</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>progindex</code> (<span class="math inline">\(X_2\)</span>)</td>
+<td style="text-align: left;"><code>progindex</code></td>
 <td style="text-align: left;">Prognostic index</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>enzyme</code> (<span class="math inline">\(X_3\)</span>)</td>
+<td style="text-align: left;"><code>enzyme</code></td>
 <td style="text-align: left;">Enzyme function test score</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>liver</code> (<span class="math inline">\(X_4\)</span>)</td>
+<td style="text-align: left;"><code>liver</code></td>
 <td style="text-align: left;">Liver function test score</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>age</code> (<span class="math inline">\(X_5\)</span>)</td>
+<td style="text-align: left;"><code>age</code></td>
 <td style="text-align: left;">Age in years</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><code>gender</code> (<span class="math inline">\(X_6\)</span>)</td>
-<td style="text-align: left;">Gender (0 = male, 1 = female)</td>
+<td style="text-align: left;"><code>gender</code></td>
+<td style="text-align: left;">0 = male, 1 = female</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><code>alc_mod</code> (<span class="math inline">\(X_7\)</span>)</td>
-<td style="text-align: left;">Moderate alcohol use (indicator)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><code>alc_sev</code> (<span class="math inline">\(X_8\)</span>)</td>
-<td style="text-align: left;">Severe alcohol use (indicator)</td>
+<td style="text-align: left;"><code>alcohol</code></td>
+<td style="text-align: left;">Alcohol use: None (ref), Moderate, Severe</td>
 </tr>
 </tbody>
 </table>
 </div>
 </section>
-<section id="create-the-dataset" class="slide level2">
-<h2>Create the Dataset</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">126</span>)</span>
-<span id="cb1-2"><a aria-label="2"></a>n <span class="ot">&lt;-</span> <span class="dv">108</span></span>
-<span id="cb1-3"><a aria-label="3"></a></span>
-<span id="cb1-4"><a aria-label="4"></a>bloodclot <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">runif</span>(n, <span class="dv">2</span>, <span class="dv">14</span>))</span>
-<span id="cb1-5"><a aria-label="5"></a>progindex <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">runif</span>(n, <span class="dv">20</span>, <span class="dv">95</span>))</span>
-<span id="cb1-6"><a aria-label="6"></a>enzyme    <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">runif</span>(n, <span class="dv">15</span>, <span class="dv">85</span>))</span>
-<span id="cb1-7"><a aria-label="7"></a>liver     <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">runif</span>(n,  <span class="dv">1</span>,  <span class="dv">6</span>), <span class="dv">1</span>)</span>
-<span id="cb1-8"><a aria-label="8"></a>age       <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">runif</span>(n, <span class="dv">25</span>, <span class="dv">70</span>))</span>
-<span id="cb1-9"><a aria-label="9"></a>gender    <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(n, <span class="dv">1</span>, <span class="fl">0.40</span>)</span>
-<span id="cb1-10"><a aria-label="10"></a>alc       <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>, n, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.40</span>, <span class="fl">0.35</span>, <span class="fl">0.25</span>))</span>
-<span id="cb1-11"><a aria-label="11"></a>alc_mod   <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(alc <span class="sc">==</span> <span class="dv">1</span>)</span>
-<span id="cb1-12"><a aria-label="12"></a>alc_sev   <span class="ot">&lt;-</span> <span class="fu">as.integer</span>(alc <span class="sc">==</span> <span class="dv">2</span>)</span>
-<span id="cb1-13"><a aria-label="13"></a></span>
-<span id="cb1-14"><a aria-label="14"></a>log_surv <span class="ot">&lt;-</span> <span class="fl">4.0</span> <span class="sc">+</span> <span class="fl">0.09</span><span class="sc">*</span>bloodclot <span class="sc">+</span> <span class="fl">0.013</span><span class="sc">*</span>progindex <span class="sc">+</span> <span class="fl">0.016</span><span class="sc">*</span>enzyme <span class="sc">+</span></span>
-<span id="cb1-15"><a aria-label="15"></a>            <span class="fl">0.0005</span><span class="sc">*</span>liver <span class="sc">-</span> <span class="fl">0.003</span><span class="sc">*</span>age <span class="sc">-</span> <span class="fl">0.08</span><span class="sc">*</span>gender <span class="sc">+</span></span>
-<span id="cb1-16"><a aria-label="16"></a>            <span class="fl">0.06</span><span class="sc">*</span>alc_mod <span class="sc">+</span> <span class="fl">0.40</span><span class="sc">*</span>alc_sev <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="fl">0.22</span>)</span>
-<span id="cb1-17"><a aria-label="17"></a>survival <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">exp</span>(log_surv))</span>
-<span id="cb1-18"><a aria-label="18"></a></span>
-<span id="cb1-19"><a aria-label="19"></a>surgical <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(survival, bloodclot, progindex, enzyme,</span>
-<span id="cb1-20"><a aria-label="20"></a>                        liver, age, gender, alc_mod, alc_sev)</span>
-<span id="cb1-21"><a aria-label="21"></a><span class="fu">head</span>(surgical, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>  survival bloodclot progindex enzyme liver age gender alc_mod alc_sev
-1      570        10        47     45   1.1  66      0       1       0
-2      499         7        75     62   1.6  59      0       0       0
-3      496        10        87     20   4.2  69      0       0       0
-4      620        10        31     82   3.4  66      1       1       0</code></pre>
-</div>
-</div>
-</section>
 <section id="step-1-can-we-model-survival-directly" class="slide level2" data-background-color="#003660">
 <h2>Step 1: Can We Model Survival Directly?</h2>
 </section>
-<section id="initial-fit-original-scale" class="slide level2">
-<h2>Initial Fit — Original Scale</h2>
+<section id="initial-fit" class="slide level2">
+<h2>Initial Fit</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>fit_raw <span class="ot">&lt;-</span> <span class="fu">lm</span>(survival <span class="sc">~</span> bloodclot <span class="sc">+</span> progindex <span class="sc">+</span> enzyme <span class="sc">+</span></span>
-<span id="cb3-2"><a aria-label="2"></a>                liver <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> alc_mod <span class="sc">+</span> alc_sev,</span>
-<span id="cb3-3"><a aria-label="3"></a>              <span class="at">data =</span> surgical)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>fit_raw <span class="ot">&lt;-</span> <span class="fu">lm</span>(survival <span class="sc">~</span> bloodclot <span class="sc">+</span> progindex <span class="sc">+</span> enzyme <span class="sc">+</span></span>
+<span id="cb1-2"><a aria-label="2"></a>                liver <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> alcohol,</span>
+<span id="cb1-3"><a aria-label="3"></a>              <span class="at">data =</span> surgical)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
-<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-5-1.png" width="960" class="r-stretch"><div style="font-size: 0.65em;">
-<div style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #C0392B; margin-top: 0.3em;">
-<p>Clear funnel pattern and heavy tail — equal variance and normality are violated. We need to <strong>transform the response</strong>.</p>
+<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-6-1.png" width="960" class="r-stretch"><div class="fragment">
+<div style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #FEBC11; margin-top: 0.3em; font-size: 0.65em;">
+<p><strong>Check-in:</strong> Look at both plots. Which regression assumptions do these plots check? Do you see any violations?</p>
 </div>
 </div>
 </section>
 <section id="box-cox-finding-the-right-transformation" class="slide level2">
 <h2>Box-Cox: Finding the Right Transformation</h2>
-<div style="font-size: 0.70em;">
-<p>Box-Cox searches for the power <span class="math inline">\(\lambda\)</span> such that <span class="math inline">\(Y^{(\lambda)}\)</span> satisfies regression assumptions:</p>
-<p><span class="math display">\[Y^{(\lambda)} = \begin{cases} (Y^\lambda - 1)/\lambda &amp; \lambda \neq 0 \\ \log Y &amp; \lambda = 0 \end{cases}\]</span></p>
+<div style="font-size: 0.65em;">
+<p>Box-Cox searches for the power <span class="math inline">\(\lambda\)</span> that best stabilizes variance and normalizes the residuals.</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">boxcox</span>(fit_raw, <span class="at">lambda =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="at">by =</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">20</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
-</div>
-<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-6-1.png" width="960" class="r-stretch"><div style="font-size: 0.68em;">
-<div class="fragment">
-<p>The 95% CI for <span class="math inline">\(\lambda\)</span> contains <strong>0</strong> — a <strong>log transformation</strong> is appropriate.</p>
+<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-7-1.png" width="960" class="r-stretch"><div class="fragment">
+<div style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #FEBC11; margin-top: 0.2em; font-size: 0.65em;">
+<p><strong>Check-in:</strong> Where does the 95% CI fall on the <span class="math inline">\(\lambda\)</span> axis? What transformation does this suggest? Notice that <span class="math inline">\(\lambda = 1\)</span> is <strong>not</strong> included in the interval. What does that tell us about whether a transformation is necessary?</p>
 </div>
 </div>
 </section>
@@ -476,10 +423,10 @@ Annie Adams
 <section id="log-transform-the-response" class="slide level2">
 <h2>Log-Transform the Response</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>surgical<span class="sc">$</span>log_surv <span class="ot">&lt;-</span> <span class="fu">log</span>(surgical<span class="sc">$</span>survival)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a>surgical<span class="sc">$</span>log_surv <span class="ot">&lt;-</span> <span class="fu">log</span>(surgical<span class="sc">$</span>survival)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
-<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-8-1.png" width="960" class="r-stretch"><div style="font-size: 0.68em;">
+<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-9-1.png" width="960" class="r-stretch"><div style="font-size: 0.68em;">
 <div class="fragment">
 <p>The log-transformed distribution is approximately symmetric. We will use <code>log_surv</code> as our response for all subsequent modeling.</p>
 </div>
@@ -487,32 +434,9 @@ Annie Adams
 </section>
 <section id="scatter-matrix-continuous-predictors" class="slide level2">
 <h2>Scatter Matrix — Continuous Predictors</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">pairs</span>(surgical[, <span class="fu">c</span>(<span class="st">"log_surv"</span>,<span class="st">"bloodclot"</span>,<span class="st">"progindex"</span>,<span class="st">"enzyme"</span>,<span class="st">"liver"</span>,<span class="st">"age"</span>)],</span>
-<span id="cb6-2"><a aria-label="2"></a>      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"LnSurv"</span>,<span class="st">"Bloodclot"</span>,<span class="st">"Progindex"</span>,<span class="st">"Enzyme"</span>,<span class="st">"Liver"</span>,<span class="st">"Age"</span>),</span>
-<span id="cb6-3"><a aria-label="3"></a>      <span class="at">cex =</span> <span class="fl">0.5</span>, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#003660"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
-</div>
-<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-9-1.png" width="960" class="r-stretch"><div style="font-size: 0.65em;">
-<p><code>log_surv</code> shows the clearest positive linear relationships with <code>bloodclot</code>, <code>progindex</code>, and <code>enzyme</code>. The relationships with <code>liver</code> and <code>age</code> are weaker.</p>
-</div>
-</section>
-<section id="boxplots-categorical-predictors" class="slide level2">
-<h2>Boxplots — Categorical Predictors</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>))</span>
-<span id="cb7-2"><a aria-label="2"></a><span class="fu">boxplot</span>(log_surv <span class="sc">~</span> gender, <span class="at">data =</span> surgical,</span>
-<span id="cb7-3"><a aria-label="3"></a>        <span class="at">names =</span> <span class="fu">c</span>(<span class="st">"Male"</span>, <span class="st">"Female"</span>), <span class="at">ylab =</span> <span class="st">"log(Survival)"</span>,</span>
-<span id="cb7-4"><a aria-label="4"></a>        <span class="at">main =</span> <span class="st">"By Gender"</span>, <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#003660"</span>,<span class="st">"#FEBC11"</span>))</span>
-<span id="cb7-5"><a aria-label="5"></a>alc_f <span class="ot">&lt;-</span> <span class="fu">factor</span>(surgical<span class="sc">$</span>alc_mod <span class="sc">+</span> <span class="dv">2</span><span class="sc">*</span>surgical<span class="sc">$</span>alc_sev,</span>
-<span id="cb7-6"><a aria-label="6"></a>                <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"None"</span>,<span class="st">"Moderate"</span>,<span class="st">"Severe"</span>))</span>
-<span id="cb7-7"><a aria-label="7"></a><span class="fu">boxplot</span>(surgical<span class="sc">$</span>log_surv <span class="sc">~</span> alc_f, <span class="at">ylab =</span> <span class="st">"log(Survival)"</span>,</span>
-<span id="cb7-8"><a aria-label="8"></a>        <span class="at">main =</span> <span class="st">"By Alcohol Use"</span>,</span>
-<span id="cb7-9"><a aria-label="9"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#f5f5f5"</span>,<span class="st">"#FEBC11"</span>,<span class="st">"#C0392B"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-
-</div>
 <img data-src="lec-18_files/figure-revealjs/unnamed-chunk-10-1.png" width="960" class="r-stretch"><div style="font-size: 0.65em;">
-<p>Severe alcohol use is associated with noticeably <strong>higher</strong> log survival time. Gender differences are small.</p>
+<p><code>log_surv</code> shows the clearest positive linear relationships with <code>bloodclot</code>, <code>progindex</code>, and <code>enzyme</code>. The relationships with <code>liver</code> and <code>age</code> are weaker.</p>
 </div>
 </section>
 <section id="step-3-fit-the-full-model" class="slide level2" data-background-color="#003660">
@@ -521,31 +445,31 @@ Annie Adams
 <section id="full-model" class="slide level2">
 <h2>Full Model</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>fit_full <span class="ot">&lt;-</span> <span class="fu">lm</span>(log_surv <span class="sc">~</span> bloodclot <span class="sc">+</span> progindex <span class="sc">+</span> enzyme <span class="sc">+</span></span>
-<span id="cb8-2"><a aria-label="2"></a>                 liver <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> alc_mod <span class="sc">+</span> alc_sev,</span>
-<span id="cb8-3"><a aria-label="3"></a>               <span class="at">data =</span> surgical)</span>
-<span id="cb8-4"><a aria-label="4"></a><span class="fu">summary</span>(fit_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>fit_full <span class="ot">&lt;-</span> <span class="fu">lm</span>(log_surv <span class="sc">~</span> bloodclot <span class="sc">+</span> progindex <span class="sc">+</span> enzyme <span class="sc">+</span></span>
+<span id="cb3-2"><a aria-label="2"></a>                 liver <span class="sc">+</span> age <span class="sc">+</span> gender <span class="sc">+</span> alcohol,</span>
+<span id="cb3-3"><a aria-label="3"></a>               <span class="at">data =</span> surgical)</span>
+<span id="cb3-4"><a aria-label="4"></a><span class="fu">summary</span>(fit_full)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
 Call:
 lm(formula = log_surv ~ bloodclot + progindex + enzyme + liver + 
-    age + gender + alc_mod + alc_sev, data = surgical)
+    age + gender + alcohol, data = surgical)
 
 Residuals:
      Min       1Q   Median       3Q      Max 
 -0.51149 -0.14471 -0.00367  0.15982  0.75262 
 
 Coefficients:
-             Estimate Std. Error t value Pr(&gt;|t|)    
-(Intercept)  3.864138   0.159831  24.176  &lt; 2e-16 ***
-bloodclot    0.088593   0.007147  12.395  &lt; 2e-16 ***
-progindex    0.013382   0.001048  12.766  &lt; 2e-16 ***
-enzyme       0.017926   0.001144  15.671  &lt; 2e-16 ***
-liver        0.020014   0.016464   1.216   0.2270    
-age         -0.002894   0.001739  -1.664   0.0993 .  
-gender      -0.025258   0.048979  -0.516   0.6072    
-alc_mod      0.009202   0.053127   0.173   0.8628    
-alc_sev      0.345764   0.059978   5.765  9.3e-08 ***
+                 Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)      3.864138   0.159831  24.176  &lt; 2e-16 ***
+bloodclot        0.088593   0.007147  12.395  &lt; 2e-16 ***
+progindex        0.013382   0.001048  12.766  &lt; 2e-16 ***
+enzyme           0.017926   0.001144  15.671  &lt; 2e-16 ***
+liver            0.020014   0.016464   1.216   0.2270    
+age             -0.002894   0.001739  -1.664   0.0993 .  
+gender          -0.025258   0.048979  -0.516   0.6072    
+alcoholModerate  0.009202   0.053127   0.173   0.8628    
+alcoholSevere    0.345764   0.059978   5.765  9.3e-08 ***
 ---
 Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
@@ -560,21 +484,21 @@ F-statistic:  70.5 on 8 and 99 DF,  p-value: &lt; 2.2e-16</code></pre>
 <div style="font-size: 0.68em;">
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>            Estimate Std. Error t value Pr(&gt;|t|)
-(Intercept)   3.8641     0.1598 24.1764   0.0000
-bloodclot     0.0886     0.0071 12.3952   0.0000
-progindex     0.0134     0.0010 12.7661   0.0000
-enzyme        0.0179     0.0011 15.6709   0.0000
-liver         0.0200     0.0165  1.2156   0.2270
-age          -0.0029     0.0017 -1.6640   0.0993
-gender       -0.0253     0.0490 -0.5157   0.6072
-alc_mod       0.0092     0.0531  0.1732   0.8628
-alc_sev       0.3458     0.0600  5.7648   0.0000</code></pre>
+<pre><code>                Estimate Std. Error t value Pr(&gt;|t|)
+(Intercept)       3.8641     0.1598 24.1764   0.0000
+bloodclot         0.0886     0.0071 12.3952   0.0000
+progindex         0.0134     0.0010 12.7661   0.0000
+enzyme            0.0179     0.0011 15.6709   0.0000
+liver             0.0200     0.0165  1.2156   0.2270
+age              -0.0029     0.0017 -1.6640   0.0993
+gender           -0.0253     0.0490 -0.5157   0.6072
+alcoholModerate   0.0092     0.0531  0.1732   0.8628
+alcoholSevere     0.3458     0.0600  5.7648   0.0000</code></pre>
 </div>
 </div>
 <div class="fragment">
-<p><strong>Clearly significant:</strong> <code>bloodclot</code>, <code>progindex</code>, <code>enzyme</code>, <code>alc_sev</code></p>
-<p><strong>Not significant at <span class="math inline">\(\alpha = 0.05\)</span>:</strong> <code>liver</code>, <code>age</code>, <code>gender</code>, <code>alc_mod</code></p>
+<p><strong>Clearly significant:</strong> <code>bloodclot</code>, <code>progindex</code>, <code>enzyme</code>, <code>alcoholSevere</code></p>
+<p><strong>Not significant at <span class="math inline">\(\alpha = 0.05\)</span>:</strong> <code>liver</code>, <code>age</code>, <code>gender</code>, <code>alcoholModerate</code></p>
 </div>
 <div class="fragment">
 <div style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #FEBC11; margin-top: 0.3em;">
@@ -589,10 +513,9 @@ alc_sev       0.3458     0.0600  5.7648   0.0000</code></pre>
 <section id="strategy" class="slide level2">
 <h2>Strategy</h2>
 <div style="font-size: 0.72em;">
-<p>We will apply <strong>five approaches</strong> and compare their results:</p>
+<p>We will apply <strong>four approaches</strong> and compare their results:</p>
 <ol type="1">
-<li class="fragment"><strong>Backward elimination</strong> using F tests (<code>drop1</code>)</li>
-<li class="fragment"><strong>Stepwise backward selection</strong> using AIC and BIC (<code>step</code>)</li>
+<li class="fragment"><strong>Stepwise selection</strong> using AIC and BIC (<code>step</code>)</li>
 <li class="fragment"><strong>Exhaustive search</strong> using AIC (<code>leaps</code>)</li>
 <li class="fragment"><strong>Cross-validation</strong> on best subsets</li>
 <li class="fragment"><strong>LASSO</strong> penalized regression (<code>glmnet</code>)</li>
@@ -604,291 +527,211 @@ alc_sev       0.3458     0.0600  5.7648   0.0000</code></pre>
 </div>
 </div>
 </section>
-<section id="approach-1-backward-elimination-with-f-tests" class="slide level2">
-<h2>Approach 1: Backward Elimination with F Tests</h2>
-<div style="font-size: 0.68em;">
-<p><code>drop1(fit, test = "F")</code> shows what happens if we drop each predictor <strong>one at a time</strong> from the current model. We drop the predictor with the <strong>largest p-value</strong> and repeat.</p>
+<section id="approach-1-stepwise-via-aic" class="slide level2">
+<h2>Approach 1: Stepwise via AIC</h2>
+<div style="font-size: 0.52em;">
+<p><code>step()</code> automates backward stepwise selection. At each step it shows the AIC for every candidate variable removal; the algorithm drops the variable that lowers AIC the most.</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">drop1</span>(fit_full, <span class="at">test =</span> <span class="st">"F"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a>fit_aic <span class="ot">&lt;-</span> <span class="fu">step</span>(fit_full, <span class="at">direction =</span> <span class="st">"backward"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Single term deletions
-
-Model:
+<pre><code>Start:  AIC=-300.9
 log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + 
-    alc_mod + alc_sev
-          Df Sum of Sq     RSS     AIC  F value  Pr(&gt;F)    
-&lt;none&gt;                  5.6370 -300.90                     
-bloodclot  1    8.7482 14.3851 -201.72 153.6413 &lt; 2e-16 ***
-progindex  1    9.2795 14.9164 -197.80 162.9726 &lt; 2e-16 ***
-enzyme     1   13.9830 19.6199 -168.20 245.5784 &lt; 2e-16 ***
-liver      1    0.0841  5.7211 -301.30   1.4777 0.22703    
-age        1    0.1577  5.7946 -299.92   2.7690 0.09927 .  
-gender     1    0.0151  5.6521 -302.61   0.2659 0.60723    
-alc_mod    1    0.0017  5.6387 -302.87   0.0300 0.86284    
-alc_sev    1    1.8923  7.5292 -271.64  33.2333 9.3e-08 ***
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
-</div>
-</div>
-<div style="font-size: 0.65em;">
-<div class="fragment">
-<p><code>liver</code> has the largest p-value — drop it and refit.</p>
-</div>
-</div>
-</section>
-<section id="backward-elimination-continuing" class="slide level2">
-<h2>Backward Elimination — Continuing</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>fit_b2 <span class="ot">&lt;-</span> <span class="fu">update</span>(fit_full, . <span class="sc">~</span> . <span class="sc">-</span> liver)</span>
-<span id="cb13-2"><a aria-label="2"></a><span class="fu">drop1</span>(fit_b2, <span class="at">test =</span> <span class="st">"F"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Single term deletions
+    alcohol
 
-Model:
-log_surv ~ bloodclot + progindex + enzyme + age + gender + alc_mod + 
-    alc_sev
-          Df Sum of Sq     RSS     AIC  F value    Pr(&gt;F)    
-&lt;none&gt;                  5.7211 -301.30                       
-bloodclot  1    8.6971 14.4182 -203.47 152.0179 &lt; 2.2e-16 ***
-progindex  1    9.2653 14.9863 -199.30 161.9491 &lt; 2.2e-16 ***
-enzyme     1   14.0084 19.7295 -169.60 244.8552 &lt; 2.2e-16 ***
-age        1    0.1833  5.9044 -299.90   3.2033   0.07652 .  
-gender     1    0.0275  5.7486 -302.78   0.4801   0.49000    
-alc_mod    1    0.0050  5.7261 -303.21   0.0870   0.76863    
-alc_sev    1    1.9244  7.6455 -271.99  33.6363 7.804e-08 ***
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
-</div>
-</div>
-<div class="fragment">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>fit_b3 <span class="ot">&lt;-</span> <span class="fu">update</span>(fit_b2, . <span class="sc">~</span> . <span class="sc">-</span> gender)</span>
-<span id="cb15-2"><a aria-label="2"></a><span class="fu">drop1</span>(fit_b3, <span class="at">test =</span> <span class="st">"F"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Single term deletions
+            Df Sum of Sq     RSS     AIC
+- gender     1    0.0151  5.6521 -302.61
+- liver      1    0.0841  5.7211 -301.30
+&lt;none&gt;                    5.6370 -300.90
+- age        1    0.1577  5.7946 -299.92
+- alcohol    2    2.1638  7.8008 -269.81
+- bloodclot  1    8.7482 14.3851 -201.72
+- progindex  1    9.2795 14.9164 -197.80
+- enzyme     1   13.9830 19.6199 -168.20
 
-Model:
-log_surv ~ bloodclot + progindex + enzyme + age + alc_mod + alc_sev
-          Df Sum of Sq     RSS     AIC  F value    Pr(&gt;F)    
-&lt;none&gt;                  5.7486 -302.78                       
-bloodclot  1    8.7020 14.4506 -205.23 152.8917 &lt; 2.2e-16 ***
-progindex  1    9.2463 14.9949 -201.24 162.4548 &lt; 2.2e-16 ***
-enzyme     1   13.9818 19.7303 -171.60 245.6543 &lt; 2.2e-16 ***
-age        1    0.1849  5.9335 -301.36   3.2493   0.07444 .  
-alc_mod    1    0.0044  5.7530 -304.70   0.0774   0.78146    
-alc_sev    1    1.9133  7.6619 -273.75  33.6165 7.707e-08 ***
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
-</div>
-</div>
-</div>
-</section>
-<section id="backward-elimination-final-step" class="slide level2">
-<h2>Backward Elimination — Final Step</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>fit_b4 <span class="ot">&lt;-</span> <span class="fu">update</span>(fit_b3, . <span class="sc">~</span> . <span class="sc">-</span> alc_mod)</span>
-<span id="cb17-2"><a aria-label="2"></a><span class="fu">drop1</span>(fit_b4, <span class="at">test =</span> <span class="st">"F"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Single term deletions
+Step:  AIC=-302.61
+log_surv ~ bloodclot + progindex + enzyme + liver + age + alcohol
 
-Model:
-log_surv ~ bloodclot + progindex + enzyme + age + alc_sev
-          Df Sum of Sq     RSS     AIC  F value    Pr(&gt;F)    
-&lt;none&gt;                  5.7530 -304.70                       
-bloodclot  1    8.6983 14.4513 -207.23 154.2208 &lt; 2.2e-16 ***
-progindex  1    9.3635 15.1164 -202.37 166.0142 &lt; 2.2e-16 ***
-enzyme     1   13.9836 19.7366 -173.56 247.9292 &lt; 2.2e-16 ***
-age        1    0.1852  5.9382 -303.28   3.2844   0.07289 .  
-alc_sev    1    2.1528  7.9058 -272.37  38.1691 1.342e-08 ***
----
-Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
-</div>
-</div>
-<div style="font-size: 0.65em;">
-<div class="fragment">
-<p>All remaining predictors are significant. <strong>Backward elimination final model:</strong></p>
-<p><span class="math display">\[\texttt{log\_surv} \sim \texttt{bloodclot} + \texttt{progindex} + \texttt{enzyme} + \texttt{age} + \texttt{alc\_sev}\]</span></p>
-</div>
-</div>
-</section>
-<section id="approach-2-stepwise-via-aic-and-bic" class="slide level2">
-<h2>Approach 2: Stepwise via AIC and BIC</h2>
-<div style="font-size: 0.72em;">
-<p><code>step()</code> automates the stepwise procedure. Use <span class="math inline">\(k = 2\)</span> for AIC, <span class="math inline">\(k = \log n\)</span> for BIC.</p>
-</div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>fit_aic <span class="ot">&lt;-</span> <span class="fu">step</span>(fit_full, <span class="at">direction =</span> <span class="st">"backward"</span>, <span class="at">trace =</span> <span class="dv">0</span>)</span>
-<span id="cb19-2"><a aria-label="2"></a><span class="fu">formula</span>(fit_aic)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>log_surv ~ bloodclot + progindex + enzyme + age + alc_sev</code></pre>
-</div>
-</div>
-<div class="fragment">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>fit_bic <span class="ot">&lt;-</span> <span class="fu">step</span>(fit_full, <span class="at">direction =</span> <span class="st">"backward"</span>,</span>
-<span id="cb21-2"><a aria-label="2"></a>                <span class="at">k =</span> <span class="fu">log</span>(<span class="fu">nrow</span>(surgical)), <span class="at">trace =</span> <span class="dv">0</span>)</span>
-<span id="cb21-3"><a aria-label="3"></a><span class="fu">formula</span>(fit_bic)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>log_surv ~ bloodclot + progindex + enzyme + alc_sev</code></pre>
-</div>
-</div>
-</div>
-<div class="fragment" style="font-size: 0.68em;">
-<div style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #003660; margin-top: 0.3em;">
-<p>BIC (<span class="math inline">\(k = \log n \approx 4.68\)</span>) applies a heavier penalty than AIC (<span class="math inline">\(k = 2\)</span>) and tends to select <strong>fewer variables</strong>.</p>
+            Df Sum of Sq     RSS     AIC
+- liver      1    0.0965  5.7486 -302.78
+&lt;none&gt;                    5.6521 -302.61
+- age        1    0.1574  5.8095 -301.64
+- alcohol    2    2.1576  7.8097 -271.69
+- bloodclot  1    8.7552 14.4073 -203.56
+- progindex  1    9.2673 14.9194 -199.78
+- enzyme     1   13.9735 19.6256 -170.17
+
+Step:  AIC=-302.78
+log_surv ~ bloodclot + progindex + enzyme + age + alcohol
+
+            Df Sum of Sq     RSS     AIC
+&lt;none&gt;                    5.7486 -302.78
+- age        1    0.1849  5.9335 -301.36
+- alcohol    2    2.1572  7.9058 -272.37
+- bloodclot  1    8.7020 14.4506 -205.23
+- progindex  1    9.2463 14.9949 -201.24
+- enzyme     1   13.9818 19.7303 -171.60</code></pre>
 </div>
 </div>
 </section>
-<section id="approach-3-exhaustive-search" class="slide level2">
-<h2>Approach 3: Exhaustive Search</h2>
-<div style="font-size: 0.70em;">
+<section id="approach-1-stepwise-via-bic" class="slide level2">
+<h2>Approach 1: Stepwise via BIC</h2>
+<div style="font-size: 0.52em;">
+<p>Passing <code>k = log(n)</code> switches the penalty to BIC. Because <span class="math inline">\(\log n \approx 4.68 &gt; 2\)</span>, BIC penalizes complexity more heavily and tends to select <strong>fewer variables</strong>.</p>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>fit_bic <span class="ot">&lt;-</span> <span class="fu">step</span>(fit_full, <span class="at">direction =</span> <span class="st">"backward"</span>,</span>
+<span id="cb8-2"><a aria-label="2"></a>                <span class="at">k =</span> <span class="fu">log</span>(<span class="fu">nrow</span>(surgical)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Start:  AIC=-276.76
+log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + 
+    alcohol
+
+            Df Sum of Sq     RSS     AIC
+- gender     1    0.0151  5.6521 -281.15
+- liver      1    0.0841  5.7211 -279.84
+- age        1    0.1577  5.7946 -278.46
+&lt;none&gt;                    5.6370 -276.76
+- alcohol    2    2.1638  7.8008 -251.04
+- bloodclot  1    8.7482 14.3851 -180.26
+- progindex  1    9.2795 14.9164 -176.35
+- enzyme     1   13.9830 19.6199 -146.75
+
+Step:  AIC=-281.15
+log_surv ~ bloodclot + progindex + enzyme + liver + age + alcohol
+
+            Df Sum of Sq     RSS     AIC
+- liver      1    0.0965  5.7486 -284.01
+- age        1    0.1574  5.8095 -282.87
+&lt;none&gt;                    5.6521 -281.15
+- alcohol    2    2.1576  7.8097 -255.60
+- bloodclot  1    8.7552 14.4073 -184.78
+- progindex  1    9.2673 14.9194 -181.01
+- enzyme     1   13.9735 19.6256 -151.40
+
+Step:  AIC=-284.01
+log_surv ~ bloodclot + progindex + enzyme + age + alcohol
+
+            Df Sum of Sq     RSS     AIC
+- age        1    0.1849  5.9335 -285.27
+&lt;none&gt;                    5.7486 -284.01
+- alcohol    2    2.1572  7.9058 -258.96
+- bloodclot  1    8.7020 14.4506 -189.14
+- progindex  1    9.2463 14.9949 -185.15
+- enzyme     1   13.9818 19.7303 -155.50
+
+Step:  AIC=-285.27
+log_surv ~ bloodclot + progindex + enzyme + alcohol
+
+            Df Sum of Sq     RSS     AIC
+&lt;none&gt;                    5.9335 -285.27
+- alcohol    2    2.1047  8.0382 -261.85
+- bloodclot  1    8.6877 14.6212 -192.55
+- progindex  1    9.2854 15.2189 -188.23
+- enzyme     1   14.6168 20.5503 -155.79</code></pre>
+</div>
+</div>
+</section>
+<section id="approach-2-exhaustive-search" class="slide level2">
+<h2>Approach 2: Exhaustive Search</h2>
+<div style="font-size: 0.60em;">
 <p><code>regsubsets()</code> from the <code>leaps</code> package evaluates all <span class="math inline">\(2^8 = 256\)</span> possible subsets and returns the <strong>best model</strong> (lowest RSS) for each subset size.</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>X <span class="ot">&lt;-</span> <span class="fu">with</span>(surgical, <span class="fu">cbind</span>(bloodclot, progindex, enzyme,</span>
-<span id="cb23-2"><a aria-label="2"></a>                           liver, age, gender, alc_mod, alc_sev))</span>
-<span id="cb23-3"><a aria-label="3"></a><span class="fu">colnames</span>(X) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"bloodclot"</span>,<span class="st">"progindex"</span>,<span class="st">"enzyme"</span>,</span>
-<span id="cb23-4"><a aria-label="4"></a>                  <span class="st">"liver"</span>,<span class="st">"age"</span>,<span class="st">"gender"</span>,<span class="st">"alc_mod"</span>,<span class="st">"alc_sev"</span>)</span>
-<span id="cb23-5"><a aria-label="5"></a>y <span class="ot">&lt;-</span> surgical<span class="sc">$</span>log_surv</span>
-<span id="cb23-6"><a aria-label="6"></a></span>
-<span id="cb23-7"><a aria-label="7"></a>rs      <span class="ot">&lt;-</span> <span class="fu">regsubsets</span>(X, y, <span class="at">method =</span> <span class="st">"exhaustive"</span>)</span>
-<span id="cb23-8"><a aria-label="8"></a>rs_sum  <span class="ot">&lt;-</span> <span class="fu">summary</span>(rs)</span>
-<span id="cb23-9"><a aria-label="9"></a>rs_sum<span class="sc">$</span>which</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  (Intercept) bloodclot progindex enzyme liver   age gender alc_mod alc_sev
-1        TRUE     FALSE     FALSE   TRUE FALSE FALSE  FALSE   FALSE   FALSE
-2        TRUE     FALSE      TRUE   TRUE FALSE FALSE  FALSE   FALSE   FALSE
-3        TRUE      TRUE      TRUE   TRUE FALSE FALSE  FALSE   FALSE   FALSE
-4        TRUE      TRUE      TRUE   TRUE FALSE FALSE  FALSE   FALSE    TRUE
-5        TRUE      TRUE      TRUE   TRUE FALSE  TRUE  FALSE   FALSE    TRUE
-6        TRUE      TRUE      TRUE   TRUE  TRUE  TRUE  FALSE   FALSE    TRUE
-7        TRUE      TRUE      TRUE   TRUE  TRUE  TRUE   TRUE   FALSE    TRUE
-8        TRUE      TRUE      TRUE   TRUE  TRUE  TRUE   TRUE    TRUE    TRUE</code></pre>
+<pre><code>  (Intercept) bloodclot progindex enzyme liver   age gender alcoholModerate
+1        TRUE     FALSE     FALSE   TRUE FALSE FALSE  FALSE           FALSE
+2        TRUE     FALSE      TRUE   TRUE FALSE FALSE  FALSE           FALSE
+3        TRUE      TRUE      TRUE   TRUE FALSE FALSE  FALSE           FALSE
+4        TRUE      TRUE      TRUE   TRUE FALSE FALSE  FALSE           FALSE
+5        TRUE      TRUE      TRUE   TRUE FALSE  TRUE  FALSE           FALSE
+6        TRUE      TRUE      TRUE   TRUE  TRUE  TRUE  FALSE           FALSE
+7        TRUE      TRUE      TRUE   TRUE  TRUE  TRUE   TRUE           FALSE
+8        TRUE      TRUE      TRUE   TRUE  TRUE  TRUE   TRUE            TRUE
+  alcoholSevere
+1         FALSE
+2         FALSE
+3         FALSE
+4          TRUE
+5          TRUE
+6          TRUE
+7          TRUE
+8          TRUE</code></pre>
 </div>
 </div>
 </section>
-<section id="aic-across-all-subset-sizes" class="slide level2">
-<h2>AIC Across All Subset Sizes</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>n_obs   <span class="ot">&lt;-</span> <span class="fu">nrow</span>(surgical)</span>
-<span id="cb25-2"><a aria-label="2"></a>aic_all <span class="ot">&lt;-</span> n_obs <span class="sc">*</span> <span class="fu">log</span>(rs_sum<span class="sc">$</span>rss <span class="sc">/</span> n_obs) <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> (<span class="dv">2</span><span class="sc">:</span><span class="dv">9</span>)</span>
-<span id="cb25-3"><a aria-label="3"></a></span>
-<span id="cb25-4"><a aria-label="4"></a><span class="fu">plot</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">9</span>, aic_all, <span class="at">xlab =</span> <span class="st">"p (number of parameters)"</span>, <span class="at">ylab =</span> <span class="st">"AIC"</span>,</span>
-<span id="cb25-5"><a aria-label="5"></a>     <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#003660"</span>, <span class="at">cex =</span> <span class="fl">1.2</span>, <span class="at">type =</span> <span class="st">"b"</span>)</span>
-<span id="cb25-6"><a aria-label="6"></a><span class="fu">points</span>(<span class="fu">which.min</span>(aic_all) <span class="sc">+</span> <span class="dv">1</span>, <span class="fu">min</span>(aic_all),</span>
-<span id="cb25-7"><a aria-label="7"></a>       <span class="at">pch =</span> <span class="dv">8</span>, <span class="at">col =</span> <span class="st">"#C0392B"</span>, <span class="at">cex =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-
+<section id="approach-3-cross-validation-on-best-subsets" class="slide level2">
+<h2>Approach 3: Cross-Validation on Best Subsets</h2>
+<div style="font-size: 0.70em;">
+<p>For each of the 8 best-subset models from <code>regsubsets()</code>, we apply 10-fold CV: fit the model on 9 folds, predict the held-out fold, and average the squared errors. This gives an <strong>out-of-sample prediction error</strong> for each model size.</p>
 </div>
-<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-20-1.png" width="960" class="r-stretch"><div style="font-size: 0.65em;">
-<p>The red star marks the best subset size by AIC. Diminishing returns in AIC improvement beyond this point confirm a parsimonious model is appropriate.</p>
-</div>
-</section>
-<section id="approach-4-cross-validation-on-best-subsets" class="slide level2">
-<h2>Approach 4: Cross-Validation on Best Subsets</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">126</span>)</span>
-<span id="cb26-2"><a aria-label="2"></a>fold   <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">cut</span>(<span class="fu">seq</span>(n), <span class="at">breaks =</span> <span class="dv">10</span>, <span class="at">labels =</span> <span class="cn">FALSE</span>))</span>
-<span id="cb26-3"><a aria-label="3"></a>pse_cv <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA</span>, n, <span class="dv">8</span>)</span>
-<span id="cb26-4"><a aria-label="4"></a></span>
-<span id="cb26-5"><a aria-label="5"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>) {</span>
-<span id="cb26-6"><a aria-label="6"></a>  vars_i <span class="ot">&lt;-</span> <span class="fu">which</span>(rs_sum<span class="sc">$</span>which[i, <span class="sc">-</span><span class="dv">1</span>])</span>
-<span id="cb26-7"><a aria-label="7"></a>  <span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) {</span>
-<span id="cb26-8"><a aria-label="8"></a>    tmp  <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> X[, vars_i], <span class="at">subset =</span> (fold <span class="sc">!=</span> j))</span>
-<span id="cb26-9"><a aria-label="9"></a>    pred <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(X[fold <span class="sc">==</span> j, vars_i, <span class="at">drop =</span> <span class="cn">FALSE</span>] <span class="sc">%*%</span></span>
-<span id="cb26-10"><a aria-label="10"></a>                        <span class="fu">coef</span>(tmp)[<span class="sc">-</span><span class="dv">1</span>]) <span class="sc">+</span> <span class="fu">coef</span>(tmp)[<span class="dv">1</span>]</span>
-<span id="cb26-11"><a aria-label="11"></a>    pse_cv[fold <span class="sc">==</span> j, i] <span class="ot">&lt;-</span> (y[fold <span class="sc">==</span> j] <span class="sc">-</span> pred)<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb26-12"><a aria-label="12"></a>  }</span>
-<span id="cb26-13"><a aria-label="13"></a>}</span>
-<span id="cb26-14"><a aria-label="14"></a></span>
-<span id="cb26-15"><a aria-label="15"></a>cv_means <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(pse_cv, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb26-16"><a aria-label="16"></a><span class="fu">round</span>(cv_means, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.2462 0.1654 0.0812 0.0608 0.0595 0.0597 0.0618 0.0628</code></pre>
 </div>
 </div>
-</section>
-<section id="cv-prediction-error-plot" class="slide level2">
-<h2>CV Prediction Error Plot</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">plot</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">9</span>, cv_means, <span class="at">type =</span> <span class="st">"b"</span>, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#003660"</span>, <span class="at">cex =</span> <span class="fl">1.2</span>,</span>
-<span id="cb28-2"><a aria-label="2"></a>     <span class="at">xlab =</span> <span class="st">"Number of parameters"</span>,</span>
-<span id="cb28-3"><a aria-label="3"></a>     <span class="at">ylab =</span> <span class="st">"CV estimate of prediction error"</span>)</span>
-<span id="cb28-4"><a aria-label="4"></a><span class="fu">points</span>(<span class="fu">which.min</span>(cv_means) <span class="sc">+</span> <span class="dv">1</span>, <span class="fu">min</span>(cv_means),</span>
-<span id="cb28-5"><a aria-label="5"></a>       <span class="at">pch =</span> <span class="dv">8</span>, <span class="at">col =</span> <span class="st">"#C0392B"</span>, <span class="at">cex =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="fragment absolute" data-fragment-index="1" style="border:3px solid #2E86AB; border-radius:4px; background:rgba(46,134,171,0.2);top: 360px; left: 55px; width: 90px; height: 23px; ">
 
 </div>
-<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-22-1.png" width="960" class="r-stretch"><div style="font-size: 0.65em;">
-<div class="fragment">
-<p>CV corroborates the AIC results — a model with ~4–5 parameters gives the lowest estimated prediction error.</p>
+<div class="fragment absolute" data-fragment-index="1" style="font-size:0.50em; color:#1A5276; font-weight:bold; border-left:3px solid #2E86AB; padding-left:8px; line-height:1.5;top: 415px; left: 5px; ">
+<p>CV MSE for the best 1-predictor model</p>
+</div>
+<div class="fragment absolute" data-fragment-index="2" style="border:3px solid #E8A838; border-radius:4px; background:rgba(232,168,56,0.2);top: 360px; left: 149px; width: 90px; height: 23px; ">
+
+</div>
+<div class="fragment absolute" data-fragment-index="2" style="font-size:0.50em; color:#7D5A00; font-weight:bold; border-left:3px solid #E8A838; padding-left:8px; line-height:1.5;top: 450px; left: 149px; ">
+<p>CV MSE for the best 2-predictor model</p>
+</div>
+<div class="fragment absolute" data-fragment-index="3" style="border:3px solid #58A867; border-radius:4px; background:rgba(88,168,103,0.2);top: 360px; left: 425px; width: 90px; height: 23px; ">
+
+</div>
+<div class="fragment absolute" data-fragment-index="3" style="font-size:0.50em; color:#256B38; font-weight:bold; border-left:3px solid #58A867; padding-left:8px; line-height:1.5;top: 485px; left: 425px; ">
+<p>Lowest CV MSE → optimal model: 5 predictors</p>
+</div>
+<div class="fragment" style="font-size: 0.65em;">
+<div style="margin-top: 8em;">
+<p><strong>Result:</strong> The 5-predictor model has the lowest CV MSE (0.0595). The selected predictors are: bloodclot, progindex, enzyme, age, alcohol.</p>
 </div>
 </div>
 </section>
-<section id="approach-5-lasso" class="slide level2">
-<h2>Approach 5: LASSO</h2>
+<section id="approach-4-lasso" class="slide level2">
+<h2>Approach 4: LASSO</h2>
 <div style="font-size: 0.72em;">
 <p>LASSO adds a penalty on the <span class="math inline">\(\ell_1\)</span> norm of the coefficients, shrinking some to exactly zero:</p>
 <p><span class="math display">\[\min_{\boldsymbol\beta} \sum_{i=1}^n \!\left(y_i - \beta_0 - \textstyle\sum_j \beta_j x_{ij}\right)^2 + \lambda \sum_{j=1}^p |\beta_j|\]</span></p>
 <p>Larger <span class="math inline">\(\lambda\)</span> <span class="math inline">\(\rightarrow\)</span> more shrinkage <span class="math inline">\(\rightarrow\)</span> fewer non-zero coefficients.</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-label="1"></a>fit_lasso    <span class="ot">&lt;-</span> <span class="fu">glmnet</span>(X, y, <span class="at">alpha =</span> <span class="dv">1</span>, <span class="at">lambda.min =</span> <span class="dv">0</span>, <span class="at">nlambda =</span> <span class="dv">101</span>)</span>
-<span id="cb29-2"><a aria-label="2"></a>fit_lasso_cv <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(X, y, <span class="at">alpha =</span> <span class="dv">1</span>, <span class="at">lambda.min =</span> <span class="dv">0</span>, <span class="at">nlambda =</span> <span class="dv">101</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>fit_lasso    <span class="ot">&lt;-</span> <span class="fu">glmnet</span>(X, y, <span class="at">alpha =</span> <span class="dv">1</span>, <span class="at">lambda.min =</span> <span class="dv">0</span>, <span class="at">nlambda =</span> <span class="dv">101</span>)</span>
+<span id="cb12-2"><a aria-label="2"></a>fit_lasso_cv <span class="ot">&lt;-</span> <span class="fu">cv.glmnet</span>(X, y, <span class="at">alpha =</span> <span class="dv">1</span>, <span class="at">lambda.min =</span> <span class="dv">0</span>, <span class="at">nlambda =</span> <span class="dv">101</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="lasso-coefficient-path" class="slide level2">
 <h2>LASSO Coefficient Path</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">plot</span>(fit_lasso, <span class="at">xvar =</span> <span class="st">"lambda"</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">8</span>, <span class="dv">0</span>), <span class="at">label =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb30-2"><a aria-label="2"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">log</span>(fit_lasso_cv<span class="sc">$</span>lambda.min), <span class="at">col =</span> <span class="st">"#C0392B"</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
-<span id="cb30-3"><a aria-label="3"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="at">legend =</span> <span class="fu">colnames</span>(X), <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">cex =</span> <span class="fl">0.5</span>,</span>
-<span id="cb30-4"><a aria-label="4"></a>       <span class="at">col =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
-</div>
-<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-24-1.png" width="960" class="r-stretch"><div style="font-size: 0.65em;">
+<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-19-1.png" width="960" class="r-stretch"><div style="font-size: 0.65em;">
 <p>The red dashed line is the CV-optimal <span class="math inline">\(\lambda\)</span>. Variables whose paths hit zero to the right of this line are excluded from the LASSO model.</p>
-</div>
-</section>
-<section id="lasso-cross-validation" class="slide level2">
-<h2>LASSO Cross-Validation</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="fu">plot</span>(fit_lasso_cv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-
-</div>
-<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-25-1.png" width="960" class="r-stretch"><div style="font-size: 0.65em;">
-<div class="fragment">
-<p>Left dashed line: <span class="math inline">\(\lambda_{\min}\)</span> (lowest CV error). Right dashed line: <span class="math inline">\(\lambda_{\text{1se}}\)</span> (simplest model within 1 SE of best). The number at the top is non-zero coefficient count.</p>
-</div>
 </div>
 </section>
 <section id="lasso-coefficients" class="slide level2">
 <h2>LASSO Coefficients</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>lasso_min <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_lasso_cv, <span class="at">s =</span> <span class="st">"lambda.min"</span>)</span>
-<span id="cb32-2"><a aria-label="2"></a>lasso_1se <span class="ot">&lt;-</span> <span class="fu">coef</span>(fit_lasso_cv, <span class="at">s =</span> <span class="st">"lambda.1se"</span>)</span>
-<span id="cb32-3"><a aria-label="3"></a></span>
-<span id="cb32-4"><a aria-label="4"></a><span class="fu">data.frame</span>(</span>
-<span id="cb32-5"><a aria-label="5"></a>  <span class="at">OLS   =</span> <span class="fu">round</span>(<span class="fu">c</span>(<span class="fu">coef</span>(fit_full)), <span class="dv">4</span>),</span>
-<span id="cb32-6"><a aria-label="6"></a>  <span class="at">LASSO_min =</span> <span class="fu">round</span>(<span class="fu">as.vector</span>(lasso_min), <span class="dv">4</span>),</span>
-<span id="cb32-7"><a aria-label="7"></a>  <span class="at">LASSO_1se =</span> <span class="fu">round</span>(<span class="fu">as.vector</span>(lasso_1se), <span class="dv">4</span>),</span>
-<span id="cb32-8"><a aria-label="8"></a>  <span class="at">row.names =</span> <span class="fu">rownames</span>(lasso_min)</span>
-<span id="cb32-9"><a aria-label="9"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>                OLS LASSO_min LASSO_1se
-(Intercept)  3.8641    3.9311    4.1498
-bloodclot    0.0886    0.0850    0.0737
-progindex    0.0134    0.0130    0.0116
-enzyme       0.0179    0.0175    0.0161
-liver        0.0200    0.0149    0.0000
-age         -0.0029   -0.0024   -0.0006
-gender      -0.0253   -0.0066    0.0000
-alc_mod      0.0092    0.0000    0.0000
-alc_sev      0.3458    0.3235    0.2593</code></pre>
+<pre><code>                    OLS LASSO_min
+(Intercept)      3.8641    3.9311
+bloodclot        0.0886    0.0850
+progindex        0.0134    0.0130
+enzyme           0.0179    0.0175
+liver            0.0200    0.0149
+age             -0.0029   -0.0024
+gender          -0.0253   -0.0066
+alcoholModerate  0.0092    0.0000
+alcoholSevere    0.3458    0.3235</code></pre>
 </div>
 </div>
-<div style="font-size: 0.65em;">
+<div style="font-size: 0.60em;">
 <div class="fragment">
-<p>LASSO shrinks small OLS coefficients toward zero. At <span class="math inline">\(\lambda_{\text{1se}}\)</span>, coefficients for weaker predictors may be exactly zero — automatic variable selection.</p>
+<p>LASSO shrinks small OLS coefficients toward zero. Coefficients shrunk to exactly zero are excluded from the model.</p>
 </div>
 </div>
 </section>
@@ -899,6 +742,10 @@ alc_sev      0.3458    0.3235    0.2593</code></pre>
 <h2>Summary of All Methods</h2>
 <div style="font-size: 0.65em;">
 <table class="caption-top">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 70%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Method</th>
@@ -907,38 +754,30 @@ alc_sev      0.3458    0.3235    0.2593</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Backward F test</td>
-<td style="text-align: left;">bloodclot, progindex, enzyme, age, alc_sev</td>
+<td style="text-align: left;">AIC stepwise</td>
+<td style="text-align: left;">bloodclot + progindex + enzyme + age + alcohol</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">AIC backward</td>
-<td style="text-align: left;">see <code>formula(fit_aic)</code></td>
+<td style="text-align: left;">BIC stepwise</td>
+<td style="text-align: left;">bloodclot + progindex + enzyme + alcohol</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">BIC backward</td>
-<td style="text-align: left;">see <code>formula(fit_bic)</code> — fewest variables</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">Exhaustive (AIC)</td>
-<td style="text-align: left;">4–5 variable model</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Cross-validation</td>
-<td style="text-align: left;">Consistent with 4–5 variables</td>
+<td style="text-align: left;">bloodclot, progindex, enzyme, age, alcohol</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">LASSO (<span class="math inline">\(\lambda_{\min}\)</span>)</td>
-<td style="text-align: left;">Most variables, shrunken</td>
+<td style="text-align: left;">Cross-validation</td>
+<td style="text-align: left;">bloodclot, progindex, enzyme, age, alcohol</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">LASSO (<span class="math inline">\(\lambda_{\text{1se}}\)</span>)</td>
-<td style="text-align: left;">Aggressive shrinkage</td>
+<td style="text-align: left;">LASSO (<span class="math inline">\(\lambda_{\min}\)</span>)</td>
+<td style="text-align: left;">bloodclot, progindex, enzyme, liver, age, gender, alcohol</td>
 </tr>
 </tbody>
 </table>
 <div class="fragment">
 <div style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #58A867; margin-top: 0.4em;">
-<p><strong>Consensus:</strong> <code>bloodclot</code>, <code>progindex</code>, <code>enzyme</code>, and <code>alc_sev</code> appear in every parsimonious model. These four predictors are robustly important for predicting log survival time.</p>
+<p><strong>Consensus:</strong> <code>bloodclot</code>, <code>progindex</code>, <code>enzyme</code>, and <code>alcohol</code> appear in every parsimonious model. These four predictors are robustly important for predicting log survival time.</p>
 </div>
 </div>
 </div>
@@ -946,27 +785,15 @@ alc_sev      0.3458    0.3235    0.2593</code></pre>
 <section id="step-6-final-model-and-diagnostics" class="slide level2" data-background-color="#003660">
 <h2>Step 6: Final Model and Diagnostics</h2>
 </section>
-<section id="treating-alcohol-use-as-a-factor" class="slide level2">
-<h2>Treating Alcohol Use as a Factor</h2>
+<section id="final-model" class="slide level2">
+<h2>Final Model</h2>
 <div style="font-size: 0.72em;">
-<p>Instead of two separate dummies <code>alc_mod</code> and <code>alc_sev</code>, encode alcohol use as a <strong>single factor</strong> with three levels. R will create the dummies automatically, using “None” as the reference category.</p>
+<p>Based on consistent agreement across all four selection methods, we fit the final model with <code>bloodclot</code>, <code>progindex</code>, <code>enzyme</code>, and <code>alcohol</code>. Since <code>alcohol</code> has three levels (None, Moderate, Severe), R automatically creates the dummies <code>alcoholModerate</code> and <code>alcoholSevere</code>, using None as the reference.</p>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a>surgical<span class="sc">$</span>alcohol <span class="ot">&lt;-</span> <span class="fu">factor</span>(surgical<span class="sc">$</span>alc_mod <span class="sc">+</span> <span class="dv">2</span><span class="sc">*</span>surgical<span class="sc">$</span>alc_sev,</span>
-<span id="cb34-2"><a aria-label="2"></a>                            <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>,</span>
-<span id="cb34-3"><a aria-label="3"></a>                            <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"None"</span>,<span class="st">"Moderate"</span>,<span class="st">"Severe"</span>))</span>
-<span id="cb34-4"><a aria-label="4"></a><span class="fu">table</span>(surgical<span class="sc">$</span>alcohol)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-    None Moderate   Severe 
-      48       36       24 </code></pre>
-</div>
-</div>
-<div class="fragment">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a>fit_final <span class="ot">&lt;-</span> <span class="fu">lm</span>(log_surv <span class="sc">~</span> bloodclot <span class="sc">+</span> progindex <span class="sc">+</span> enzyme <span class="sc">+</span> alcohol,</span>
-<span id="cb36-2"><a aria-label="2"></a>                <span class="at">data =</span> surgical)</span>
-<span id="cb36-3"><a aria-label="3"></a><span class="fu">round</span>(<span class="fu">coef</span>(<span class="fu">summary</span>(fit_final)), <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a>fit_final <span class="ot">&lt;-</span> <span class="fu">lm</span>(log_surv <span class="sc">~</span> bloodclot <span class="sc">+</span> progindex <span class="sc">+</span> enzyme <span class="sc">+</span> alcohol,</span>
+<span id="cb14-2"><a aria-label="2"></a>                <span class="at">data =</span> surgical)</span>
+<span id="cb14-3"><a aria-label="3"></a><span class="fu">round</span>(<span class="fu">coef</span>(<span class="fu">summary</span>(fit_final)), <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                Estimate Std. Error t value Pr(&gt;|t|)
 (Intercept)       3.7893     0.1118 33.8943   0.0000
@@ -977,98 +804,75 @@ alcoholModerate   0.0152     0.0534  0.2845   0.7766
 alcoholSevere     0.3430     0.0605  5.6680   0.0000</code></pre>
 </div>
 </div>
-</div>
 </section>
 <section id="interpreting-the-final-model" class="slide level2">
 <h2>Interpreting the Final Model</h2>
 <div style="font-size: 0.68em;">
-<p>Working on the <strong>log scale</strong>, a one-unit increase in a predictor multiplies the <strong>median survival time</strong> by <span class="math inline">\(e^{\hat\beta}\)</span>:</p>
+<p><strong>Interpreting log-transformed responses:</strong> When the response is <span class="math inline">\(\log(Y)\)</span>, coefficients represent additive effects on the log scale. Exponentiating converts back to the original scale, where effects become <strong>multiplicative</strong> — <span class="math inline">\(e^{\hat\beta_j}\)</span> is the factor by which <span class="math inline">\(Y\)</span> changes for a one-unit increase in <span class="math inline">\(X_j\)</span>.</p>
+<div class="fragment">
+<p><strong>Converting step</strong> — exponentiate each coefficient:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 31%">
+<col style="width: 41%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Predictor</th>
+<th style="text-align: right;"><span class="math inline">\(\hat\beta\)</span> (log scale)</th>
+<th style="text-align: right;"><span class="math inline">\(e^{\hat\beta}\)</span> (original scale)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">bloodclot</td>
+<td style="text-align: right;">0.0866</td>
+<td style="text-align: right;">1.09</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">enzyme</td>
+<td style="text-align: right;">0.0182</td>
+<td style="text-align: right;">1.018</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">progindex</td>
+<td style="text-align: right;">0.0134</td>
+<td style="text-align: right;">1.013</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alcoholModerate</td>
+<td style="text-align: right;">0.0152</td>
+<td style="text-align: right;">1.015</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alcoholSevere</td>
+<td style="text-align: right;">0.343</td>
+<td style="text-align: right;">1.409</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="interpreting-the-final-model-cont." class="slide level2">
+<h2>Interpreting the Final Model (cont.)</h2>
+<div style="font-size: 0.68em;">
+<p>Using the exponentiated coefficients:</p>
 <div class="fragment">
 <ul>
-<li><p>Each additional point in blood clotting score multiplies median survival by <span class="math inline">\(e^{0.0866} = 1.09\)</span></p></li>
-<li><p>Each additional point in enzyme score multiplies median survival by <span class="math inline">\(e^{0.0182} = 1.018\)</span></p></li>
+<li><p>Each additional point in blood clotting score is associated with survival time <strong>1.09 times higher</strong> (holding all else fixed)</p></li>
+<li><p>Each additional point in enzyme score is associated with survival time <strong>1.018 times higher</strong> (holding all else fixed)</p></li>
 </ul>
-</div>
-<div class="fragment">
-<ul>
-<li><p>Patients with <strong>severe</strong> alcohol use have median survival <span class="math inline">\(e^{0.343} = 1.41\times\)</span> higher than non-drinkers, <strong>after adjusting</strong> for clinical markers</p></li>
-<li><p><strong>Moderate</strong> alcohol use shows little difference from non-drinkers (0.0152)</p></li>
-</ul>
-</div>
-<div class="fragment">
-<div style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #003660; margin-top: 0.3em;">
-<p>The positive severe-alcohol effect is a real pattern in the original surgical data — not necessarily a causal claim. Confounding (e.g., age or type of liver disease) may explain it.</p>
-</div>
 </div>
 </div>
 </section>
 <section id="final-model-residual-diagnostics" class="slide level2">
 <h2>Final Model — Residual Diagnostics</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>))</span>
-<span id="cb38-2"><a aria-label="2"></a><span class="fu">plot</span>(<span class="fu">fitted</span>(fit_final), <span class="fu">residuals</span>(fit_final),</span>
-<span id="cb38-3"><a aria-label="3"></a>     <span class="at">xlab =</span> <span class="st">"Fitted values"</span>, <span class="at">ylab =</span> <span class="st">"Residuals"</span>,</span>
-<span id="cb38-4"><a aria-label="4"></a>     <span class="at">main =</span> <span class="st">"Residuals vs Fitted"</span>,</span>
-<span id="cb38-5"><a aria-label="5"></a>     <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#003660"</span>, <span class="at">cex =</span> <span class="fl">0.7</span>)</span>
-<span id="cb38-6"><a aria-label="6"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"gray50"</span>)</span>
-<span id="cb38-7"><a aria-label="7"></a><span class="fu">qqnorm</span>(<span class="fu">residuals</span>(fit_final), <span class="at">main =</span> <span class="st">"Normal Q-Q"</span>,</span>
-<span id="cb38-8"><a aria-label="8"></a>       <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#003660"</span>, <span class="at">cex =</span> <span class="fl">0.7</span>, <span class="at">ylab =</span> <span class="st">"Residuals"</span>)</span>
-<span id="cb38-9"><a aria-label="9"></a><span class="fu">qqline</span>(<span class="fu">residuals</span>(fit_final))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
-</div>
-<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-30-1.png" width="960" class="r-stretch"><div style="font-size: 0.65em;">
+<img data-src="lec-18_files/figure-revealjs/unnamed-chunk-23-1.png" width="960" class="r-stretch"><div style="font-size: 0.65em;">
 <div class="fragment">
 <p>Residuals are approximately randomly scattered around zero with roughly constant spread. The Q-Q plot is close to the diagonal. The log transformation resolved the original assumption violations.</p>
-</div>
-</div>
-</section>
-<section id="practice" class="slide level2">
-<h2>Practice</h2>
-<div style="font-size: 0.72em;">
-<p>Using the <code>surgical</code> dataset from this lecture:</p>
-<p><strong>(a)</strong> Run <strong>forward selection</strong> using AIC, starting from the intercept-only model. Does it arrive at the same model as backward AIC?</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="fu">step</span>(<span class="fu">lm</span>(log_surv <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> surgical),</span>
-<span id="cb39-2"><a aria-label="2"></a>     <span class="at">scope =</span> <span class="fu">list</span>(<span class="at">upper =</span> <span class="fu">formula</span>(fit_full)),</span>
-<span id="cb39-3"><a aria-label="3"></a>     <span class="at">direction =</span> <span class="st">"forward"</span>, <span class="at">trace =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>(b)</strong> A classmate ran a stepwise selection procedure on <code>fit_full</code> and shared the <strong>first step</strong> of their output. Is this <strong>forward or backward selection</strong>? Explain using <strong>two features</strong> of the output.</p>
-<pre><code>Start:  AIC = -246.12
-log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + alc_mod + alc_sev
-
-           Df  Sum of Sq    RSS      AIC
-- liver     1    0.00105  4.326  -247.98
-- gender    1    0.03481  4.360  -247.03
-- alc_mod   1    0.03997  4.365  -246.90
-&lt;none&gt;                    4.325  -246.12
-- age       1    0.09804  4.423  -245.26
-- alc_sev   1    0.42820  4.754  -237.81</code></pre>
-<p><strong>(c)</strong> Exponentiate the coefficient on <code>alcoholSevere</code> from <code>fit_final</code>. Write one sentence interpreting this value in terms of the <strong>original</strong> survival time (days).</p>
-</div>
-</section>
-<section id="practice-solutions" class="slide level2">
-<h2>Practice: Solutions</h2>
-<div style="font-size: 0.63em;">
-<p><strong>(a)</strong> Forward selection:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a>fit_fwd <span class="ot">&lt;-</span> <span class="fu">step</span>(<span class="fu">lm</span>(log_surv <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> surgical),</span>
-<span id="cb41-2"><a aria-label="2"></a>                <span class="at">scope =</span> <span class="fu">list</span>(<span class="at">upper =</span> <span class="fu">formula</span>(fit_full)),</span>
-<span id="cb41-3"><a aria-label="3"></a>                <span class="at">direction =</span> <span class="st">"forward"</span>, <span class="at">trace =</span> <span class="dv">0</span>)</span>
-<span id="cb41-4"><a aria-label="4"></a><span class="fu">formula</span>(fit_fwd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>log_surv ~ enzyme + progindex + bloodclot + alc_sev + age</code></pre>
-</div>
-</div>
-<div class="fragment">
-<p><strong>(b)</strong> This is <strong>backward selection</strong>. Two clues from the output:</p>
-<ol type="1">
-<li><p><strong>The starting model contains all 8 predictors</strong> — backward selection begins at the full model and removes predictors one at a time. Forward selection would start from <code>log_surv ~ 1</code> (intercept only).</p></li>
-<li><p><strong>Every candidate row is prefixed with <code>−</code></strong> — each option represents <em>removing</em> a predictor. Forward selection would show <code>+</code> rows, since it considers <em>adding</em> one predictor at a time.</p></li>
-</ol>
-<div style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #003660; margin-top: 0.3em;">
-<p>The first variable to drop is <code>liver</code> (lowest AIC after removal: −247.98 vs.&nbsp;current −246.12).</p>
-</div>
-</div>
-<div class="fragment">
-<p><strong>(c)</strong> <code>exp(coef(fit_final)["alcoholSevere"])</code> <span class="math inline">\(\approx\)</span> 1.41: patients with severe alcohol use have a median survival roughly <strong>1.41× longer</strong> (in days) than non-drinkers with the same clinical test scores.</p>
 </div>
 </div>
 </section>
@@ -1076,12 +880,11 @@ log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + alc_mod + alc
 <h2>Summary</h2>
 <div style="font-size: 0.63em;">
 <ul>
-<li class="fragment"><p><strong>Transform first:</strong> Residual plots on the raw survival scale showed non-normality and non-constant variance. Box-Cox confirmed <span class="math inline">\(\lambda \approx 0\)</span>, so we modeled <strong>log(survival)</strong></p></li>
+<li class="fragment"><p><strong>Transform first:</strong> Residual plots on the raw survival scale showed non-normality and non-constant variance. We modeled <strong>log(survival)</strong> to fix this.</p></li>
 <li class="fragment"><p><strong>Explore before modeling:</strong> The scatter matrix and boxplots revealed which predictors seemed most strongly related to log survival before any formal selection</p></li>
-<li class="fragment"><p><strong>Full model as starting point:</strong> Fit all 8 predictors to understand the full picture, then apply variable selection to reduce complexity</p></li>
-<li class="fragment"><p><strong>Multiple selection methods — consistent conclusion:</strong> Backward F, AIC/BIC stepwise, exhaustive search (AIC), 10-fold CV, and LASSO all pointed to <code>bloodclot</code>, <code>progindex</code>, <code>enzyme</code>, and <code>alc_sev</code> as the core predictors</p></li>
-<li class="fragment"><p><strong>Encode factors properly:</strong> Using <code>factor()</code> for alcohol use produces cleaner code and allows a proper group-level F-test</p></li>
-<li class="fragment"><p><strong>Diagnose the final model:</strong> Always verify residual assumptions hold for the <strong>chosen</strong> model — not just the full model — after all transformations are applied</p></li>
+<li class="fragment"><p><strong>Four selection methods, one answer:</strong> AIC/BIC stepwise, exhaustive search, 10-fold CV, and LASSO all agreed. <code>bloodclot</code>, <code>progindex</code>, <code>enzyme</code>, and <code>alcohol</code> are the core predictors</p></li>
+<li class="fragment"><p><strong>LASSO as a continuous alternative:</strong> Unlike stepwise and exhaustive methods, LASSO shrinks coefficients gradually and sets unimportant ones to exactly zero</p></li>
+<li class="fragment"><p><strong>Back-transform to interpret:</strong> Coefficients from a log-transformed model are interpreted by exponentiating. <span class="math inline">\(e^{\hat\beta_j}\)</span> is the multiplicative change in survival time for a one-unit increase in <span class="math inline">\(X_j\)</span></p></li>
 </ul>
 </div>
 </section>

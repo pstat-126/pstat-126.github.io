@@ -5261,14 +5261,14 @@
     "href": "slides/lec-18.html#course-reminders",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Course Reminders",
-    "text": "Course Reminders\n\n\nCheck Canvas for up to date grades"
+    "text": "Course Reminders\n\n\nCheck Canvas for up to date grades\nFinal Exam: Tuesday, December 8th, 12 PM - 3PM\n\nNo MakeUp Exams"
   },
   {
     "objectID": "slides/lec-18.html#learning-objectives",
     "href": "slides/lec-18.html#learning-objectives",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Learning Objectives",
-    "text": "Learning Objectives\nBy the end of this lecture you will be able to:\n\n\nUse Box-Cox to identify an appropriate transformation for a right-skewed response\nConduct exploratory analysis before model fitting\nApply backward elimination, AIC/BIC stepwise selection, exhaustive search, cross-validation, and LASSO for variable selection\nCompare and interpret models chosen by different methods\nEncode a multi-level categorical variable as a factor and interpret the final model"
+    "text": "Learning Objectives\nBy the end of this lecture you will be able to:\n\n\nExplain how \\(k\\)-fold cross-validation estimates prediction error and use CV MSE to select among candidate models\nDescribe LASSO as a penalized regression method that shrinks coefficients and performs variable selection simultaneously\nUse Box-Cox to identify an appropriate response transformation and verify assumptions before modeling\nApply AIC/BIC stepwise selection, exhaustive search, cross-validation, and LASSO to a real dataset and compare their results\nExponentiate coefficients from a log-transformed model and interpret them as multiplicative effects on the original response"
   },
   {
     "objectID": "slides/lec-18.html#the-research-question",
@@ -5282,7 +5282,7 @@
     "href": "slides/lec-18.html#surgical-unit-data",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Surgical Unit Data",
-    "text": "Surgical Unit Data\n\nA hospital surgical unit studied survival after liver surgery. Data were collected on a random sample of 108 patients.\nResponse: Survival time in days (right-skewed — typical for survival data)\nPredictors:\n\n\n\nVariable\nDescription\n\n\n\n\nbloodclot (\\(X_1\\))\nBlood clotting score\n\n\nprogindex (\\(X_2\\))\nPrognostic index\n\n\nenzyme (\\(X_3\\))\nEnzyme function test score\n\n\nliver (\\(X_4\\))\nLiver function test score\n\n\nage (\\(X_5\\))\nAge in years\n\n\ngender (\\(X_6\\))\nGender (0 = male, 1 = female)\n\n\nalc_mod (\\(X_7\\))\nModerate alcohol use (indicator)\n\n\nalc_sev (\\(X_8\\))\nSevere alcohol use (indicator)"
+    "text": "Surgical Unit Data\n\nA hospital surgical unit studied survival after liver surgery. Data collected on 108 patients.\nResponse: Survival time in days (right-skewed)\n\n\n\n\n\nVariable\nDescription\n\n\n\n\nbloodclot\nBlood clotting score\n\n\nprogindex\nPrognostic index\n\n\nenzyme\nEnzyme function test score\n\n\nliver\nLiver function test score\n\n\nage\nAge in years\n\n\ngender\n0 = male, 1 = female\n\n\nalcohol\nAlcohol use: None (ref), Moderate, Severe"
   },
   {
     "objectID": "slides/lec-18.html#create-the-dataset",
@@ -5303,14 +5303,14 @@
     "href": "slides/lec-18.html#initial-fit-original-scale",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Initial Fit — Original Scale",
-    "text": "Initial Fit — Original Scale\n\nfit_raw &lt;- lm(survival ~ bloodclot + progindex + enzyme +\n                liver + age + gender + alc_mod + alc_sev,\n              data = surgical)\n\n\n\n\nClear funnel pattern and heavy tail — equal variance and normality are violated. We need to transform the response."
+    "text": "Initial Fit — Original Scale\n\nfit_raw &lt;- lm(survival ~ bloodclot + progindex + enzyme +\n                liver + age + gender + alc_mod + alc_sev,\n              data = surgical)\n\n\n\n\nCheck-in: Look at both plots. Which regression assumptions do these plots check? Do you see any violations? What do they suggest we should do?"
   },
   {
     "objectID": "slides/lec-18.html#box-cox-finding-the-right-transformation",
     "href": "slides/lec-18.html#box-cox-finding-the-right-transformation",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Box-Cox: Finding the Right Transformation",
-    "text": "Box-Cox: Finding the Right Transformation\n\nBox-Cox searches for the power \\(\\lambda\\) such that \\(Y^{(\\lambda)}\\) satisfies regression assumptions:\n\\[Y^{(\\lambda)} = \\begin{cases} (Y^\\lambda - 1)/\\lambda & \\lambda \\neq 0 \\\\ \\log Y & \\lambda = 0 \\end{cases}\\]\n\n\nboxcox(fit_raw, lambda = seq(-0.5, 0.5, by = 1/20))\n\n\n\n\nThe 95% CI for \\(\\lambda\\) contains 0 — a log transformation is appropriate."
+    "text": "Box-Cox: Finding the Right Transformation\n\nBox-Cox searches for the power \\(\\lambda\\) that best stabilizes variance and normalizes the residuals.\n\n\n\n\nCheck-in: Where does the 95% CI fall on the \\(\\lambda\\) axis? What transformation does this suggest? Notice that \\(\\lambda = 1\\) is not included in the interval. What does that tell us about whether a transformation is necessary?"
   },
   {
     "objectID": "slides/lec-18.html#step-2-exploratory-analysis",
@@ -5331,14 +5331,14 @@
     "href": "slides/lec-18.html#scatter-matrix-continuous-predictors",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Scatter Matrix — Continuous Predictors",
-    "text": "Scatter Matrix — Continuous Predictors\n\npairs(surgical[, c(\"log_surv\",\"bloodclot\",\"progindex\",\"enzyme\",\"liver\",\"age\")],\n      labels = c(\"LnSurv\",\"Bloodclot\",\"Progindex\",\"Enzyme\",\"Liver\",\"Age\"),\n      cex = 0.5, pch = 19, col = \"#003660\")\n\n\n\nlog_surv shows the clearest positive linear relationships with bloodclot, progindex, and enzyme. The relationships with liver and age are weaker."
+    "text": "Scatter Matrix — Continuous Predictors\n\n\nlog_surv shows the clearest positive linear relationships with bloodclot, progindex, and enzyme. The relationships with liver and age are weaker."
   },
   {
     "objectID": "slides/lec-18.html#boxplots-categorical-predictors",
     "href": "slides/lec-18.html#boxplots-categorical-predictors",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Boxplots — Categorical Predictors",
-    "text": "Boxplots — Categorical Predictors\n\npar(mfrow = c(1, 2), mar = c(4, 4, 2, 1))\nboxplot(log_surv ~ gender, data = surgical,\n        names = c(\"Male\", \"Female\"), ylab = \"log(Survival)\",\n        main = \"By Gender\", col = c(\"#003660\",\"#FEBC11\"))\nalc_f &lt;- factor(surgical$alc_mod + 2*surgical$alc_sev,\n                levels = 0:2, labels = c(\"None\",\"Moderate\",\"Severe\"))\nboxplot(surgical$log_surv ~ alc_f, ylab = \"log(Survival)\",\n        main = \"By Alcohol Use\",\n        col = c(\"#f5f5f5\",\"#FEBC11\",\"#C0392B\"))\n\n\n\nSevere alcohol use is associated with noticeably higher log survival time. Gender differences are small."
+    "text": "Boxplots — Categorical Predictors\n\n\nSevere alcohol use is associated with noticeably higher log survival time. Gender differences are small."
   },
   {
     "objectID": "slides/lec-18.html#step-3-fit-the-full-model",
@@ -5352,14 +5352,14 @@
     "href": "slides/lec-18.html#full-model",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Full Model",
-    "text": "Full Model\n\nfit_full &lt;- lm(log_surv ~ bloodclot + progindex + enzyme +\n                 liver + age + gender + alc_mod + alc_sev,\n               data = surgical)\nsummary(fit_full)\n\n\nCall:\nlm(formula = log_surv ~ bloodclot + progindex + enzyme + liver + \n    age + gender + alc_mod + alc_sev, data = surgical)\n\nResiduals:\n     Min       1Q   Median       3Q      Max \n-0.51149 -0.14471 -0.00367  0.15982  0.75262 \n\nCoefficients:\n             Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  3.864138   0.159831  24.176  &lt; 2e-16 ***\nbloodclot    0.088593   0.007147  12.395  &lt; 2e-16 ***\nprogindex    0.013382   0.001048  12.766  &lt; 2e-16 ***\nenzyme       0.017926   0.001144  15.671  &lt; 2e-16 ***\nliver        0.020014   0.016464   1.216   0.2270    \nage         -0.002894   0.001739  -1.664   0.0993 .  \ngender      -0.025258   0.048979  -0.516   0.6072    \nalc_mod      0.009202   0.053127   0.173   0.8628    \nalc_sev      0.345764   0.059978   5.765  9.3e-08 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 0.2386 on 99 degrees of freedom\nMultiple R-squared:  0.8507,    Adjusted R-squared:  0.8386 \nF-statistic:  70.5 on 8 and 99 DF,  p-value: &lt; 2.2e-16"
+    "text": "Full Model\n\nfit_full &lt;- lm(log_surv ~ bloodclot + progindex + enzyme +\n                 liver + age + gender + alcohol,\n               data = surgical)\nsummary(fit_full)\n\n\nCall:\nlm(formula = log_surv ~ bloodclot + progindex + enzyme + liver + \n    age + gender + alcohol, data = surgical)\n\nResiduals:\n     Min       1Q   Median       3Q      Max \n-0.51149 -0.14471 -0.00367  0.15982  0.75262 \n\nCoefficients:\n                 Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)      3.864138   0.159831  24.176  &lt; 2e-16 ***\nbloodclot        0.088593   0.007147  12.395  &lt; 2e-16 ***\nprogindex        0.013382   0.001048  12.766  &lt; 2e-16 ***\nenzyme           0.017926   0.001144  15.671  &lt; 2e-16 ***\nliver            0.020014   0.016464   1.216   0.2270    \nage             -0.002894   0.001739  -1.664   0.0993 .  \ngender          -0.025258   0.048979  -0.516   0.6072    \nalcoholModerate  0.009202   0.053127   0.173   0.8628    \nalcoholSevere    0.345764   0.059978   5.765  9.3e-08 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 0.2386 on 99 degrees of freedom\nMultiple R-squared:  0.8507,    Adjusted R-squared:  0.8386 \nF-statistic:  70.5 on 8 and 99 DF,  p-value: &lt; 2.2e-16"
   },
   {
     "objectID": "slides/lec-18.html#interpreting-the-full-model",
     "href": "slides/lec-18.html#interpreting-the-full-model",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Interpreting the Full Model",
-    "text": "Interpreting the Full Model\n\n\n\n            Estimate Std. Error t value Pr(&gt;|t|)\n(Intercept)   3.8641     0.1598 24.1764   0.0000\nbloodclot     0.0886     0.0071 12.3952   0.0000\nprogindex     0.0134     0.0010 12.7661   0.0000\nenzyme        0.0179     0.0011 15.6709   0.0000\nliver         0.0200     0.0165  1.2156   0.2270\nage          -0.0029     0.0017 -1.6640   0.0993\ngender       -0.0253     0.0490 -0.5157   0.6072\nalc_mod       0.0092     0.0531  0.1732   0.8628\nalc_sev       0.3458     0.0600  5.7648   0.0000\n\n\n\nClearly significant: bloodclot, progindex, enzyme, alc_sev\nNot significant at \\(\\alpha = 0.05\\): liver, age, gender, alc_mod\n\n\n\nWith 8 predictors, the model is complex. Can we find a simpler model that fits just as well? This is the goal of variable selection."
+    "text": "Interpreting the Full Model\n\n\n\n                Estimate Std. Error t value Pr(&gt;|t|)\n(Intercept)       3.8641     0.1598 24.1764   0.0000\nbloodclot         0.0886     0.0071 12.3952   0.0000\nprogindex         0.0134     0.0010 12.7661   0.0000\nenzyme            0.0179     0.0011 15.6709   0.0000\nliver             0.0200     0.0165  1.2156   0.2270\nage              -0.0029     0.0017 -1.6640   0.0993\ngender           -0.0253     0.0490 -0.5157   0.6072\nalcoholModerate   0.0092     0.0531  0.1732   0.8628\nalcoholSevere     0.3458     0.0600  5.7648   0.0000\n\n\n\nClearly significant: bloodclot, progindex, enzyme, alcoholSevere\nNot significant at \\(\\alpha = 0.05\\): liver, age, gender, alcoholModerate\n\n\n\nWith 8 predictors, the model is complex. Can we find a simpler model that fits just as well? This is the goal of variable selection."
   },
   {
     "objectID": "slides/lec-18.html#step-4-variable-selection",
@@ -5373,28 +5373,28 @@
     "href": "slides/lec-18.html#strategy",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Strategy",
-    "text": "Strategy\n\nWe will apply five approaches and compare their results:\n\nBackward elimination using F tests (drop1)\nStepwise backward selection using AIC and BIC (step)\nExhaustive search using AIC (leaps)\nCross-validation on best subsets\nLASSO penalized regression (glmnet)\n\n\n\nNo single method is universally best. When multiple methods agree, we have stronger evidence for a model choice."
+    "text": "Strategy\n\nWe will apply four approaches and compare their results:\n\nStepwise selection using AIC and BIC (step)\nExhaustive search using AIC (leaps)\nCross-validation on best subsets\nLASSO penalized regression (glmnet)\n\n\n\nNo single method is universally best. When multiple methods agree, we have stronger evidence for a model choice."
   },
   {
     "objectID": "slides/lec-18.html#approach-1-backward-elimination-with-f-tests",
     "href": "slides/lec-18.html#approach-1-backward-elimination-with-f-tests",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Approach 1: Backward Elimination with F Tests",
-    "text": "Approach 1: Backward Elimination with F Tests\n\ndrop1(fit, test = \"F\") shows what happens if we drop each predictor one at a time from the current model. We drop the predictor with the largest p-value and repeat.\n\n\ndrop1(fit_full, test = \"F\")\n\nSingle term deletions\n\nModel:\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alc_mod + alc_sev\n          Df Sum of Sq     RSS     AIC  F value  Pr(&gt;F)    \n&lt;none&gt;                  5.6370 -300.90                     \nbloodclot  1    8.7482 14.3851 -201.72 153.6413 &lt; 2e-16 ***\nprogindex  1    9.2795 14.9164 -197.80 162.9726 &lt; 2e-16 ***\nenzyme     1   13.9830 19.6199 -168.20 245.5784 &lt; 2e-16 ***\nliver      1    0.0841  5.7211 -301.30   1.4777 0.22703    \nage        1    0.1577  5.7946 -299.92   2.7690 0.09927 .  \ngender     1    0.0151  5.6521 -302.61   0.2659 0.60723    \nalc_mod    1    0.0017  5.6387 -302.87   0.0300 0.86284    \nalc_sev    1    1.8923  7.5292 -271.64  33.2333 9.3e-08 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\nliver has the largest p-value — drop it and refit."
+    "text": "Approach 1: Backward Elimination with F Tests\n\nBackward elimination applies the extra SS F-test at each step. We identify the weakest predictor from summary(), then set up:\n\nFull model \\(F\\): current model\nRestricted model \\(R\\): current model with that predictor removed\n\nand use anova(fit_R, fit_F) to test \\(H_0\\): the dropped predictor’s coefficient is zero.\n\n\n\nsummary(fit_full) shows liver has the largest p-value. Set up the test:\n\nFull model \\(F\\): log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + alc_mod + alc_sev\nRestricted model \\(R\\): log_surv ~ bloodclot + progindex + enzyme + age + gender + alc_mod + alc_sev\n\n\n\n\n\nfit_b2 &lt;- update(fit_full, . ~ . - liver)\nanova(fit_b2, fit_full)\n\nAnalysis of Variance Table\n\nModel 1: log_surv ~ bloodclot + progindex + enzyme + age + gender + alc_mod + \n    alc_sev\nModel 2: log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alc_mod + alc_sev\n  Res.Df    RSS Df Sum of Sq      F Pr(&gt;F)\n1    100 5.7211                           \n2     99 5.6370  1  0.084137 1.4777  0.227\n\n\n\n\n\nLarge p-value — \\(SSE(R) - SSE(F)\\) is small relative to \\(MSE(F)\\). Dropping liver does not significantly worsen fit. Remove it and repeat."
   },
   {
     "objectID": "slides/lec-18.html#backward-elimination-continuing",
     "href": "slides/lec-18.html#backward-elimination-continuing",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Backward Elimination — Continuing",
-    "text": "Backward Elimination — Continuing\n\nfit_b2 &lt;- update(fit_full, . ~ . - liver)\ndrop1(fit_b2, test = \"F\")\n\nSingle term deletions\n\nModel:\nlog_surv ~ bloodclot + progindex + enzyme + age + gender + alc_mod + \n    alc_sev\n          Df Sum of Sq     RSS     AIC  F value    Pr(&gt;F)    \n&lt;none&gt;                  5.7211 -301.30                       \nbloodclot  1    8.6971 14.4182 -203.47 152.0179 &lt; 2.2e-16 ***\nprogindex  1    9.2653 14.9863 -199.30 161.9491 &lt; 2.2e-16 ***\nenzyme     1   14.0084 19.7295 -169.60 244.8552 &lt; 2.2e-16 ***\nage        1    0.1833  5.9044 -299.90   3.2033   0.07652 .  \ngender     1    0.0275  5.7486 -302.78   0.4801   0.49000    \nalc_mod    1    0.0050  5.7261 -303.21   0.0870   0.76863    \nalc_sev    1    1.9244  7.6455 -271.99  33.6363 7.804e-08 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\nfit_b3 &lt;- update(fit_b2, . ~ . - gender)\ndrop1(fit_b3, test = \"F\")\n\nSingle term deletions\n\nModel:\nlog_surv ~ bloodclot + progindex + enzyme + age + alc_mod + alc_sev\n          Df Sum of Sq     RSS     AIC  F value    Pr(&gt;F)    \n&lt;none&gt;                  5.7486 -302.78                       \nbloodclot  1    8.7020 14.4506 -205.23 152.8917 &lt; 2.2e-16 ***\nprogindex  1    9.2463 14.9949 -201.24 162.4548 &lt; 2.2e-16 ***\nenzyme     1   13.9818 19.7303 -171.60 245.6543 &lt; 2.2e-16 ***\nage        1    0.1849  5.9335 -301.36   3.2493   0.07444 .  \nalc_mod    1    0.0044  5.7530 -304.70   0.0774   0.78146    \nalc_sev    1    1.9133  7.6619 -273.75  33.6165 7.707e-08 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1"
+    "text": "Backward Elimination — Continuing\n\nStep 2: summary(fit_b2) shows gender has the largest p-value. Test dropping it:\n\n\nfit_b3 &lt;- update(fit_b2, . ~ . - gender)\nanova(fit_b3, fit_b2)\n\nAnalysis of Variance Table\n\nModel 1: log_surv ~ bloodclot + progindex + enzyme + age + alc_mod + alc_sev\nModel 2: log_surv ~ bloodclot + progindex + enzyme + age + gender + alc_mod + \n    alc_sev\n  Res.Df    RSS Df Sum of Sq      F Pr(&gt;F)\n1    101 5.7486                           \n2    100 5.7211  1  0.027465 0.4801   0.49\n\n\n\n\nStep 3: summary(fit_b3) shows alc_mod has the largest p-value. Test dropping it:\n\n\nfit_b4 &lt;- update(fit_b3, . ~ . - alc_mod)\nanova(fit_b4, fit_b3)\n\nAnalysis of Variance Table\n\nModel 1: log_surv ~ bloodclot + progindex + enzyme + age + alc_sev\nModel 2: log_surv ~ bloodclot + progindex + enzyme + age + alc_mod + alc_sev\n  Res.Df    RSS Df Sum of Sq      F Pr(&gt;F)\n1    102 5.7530                           \n2    101 5.7486  1 0.0044039 0.0774 0.7815"
   },
   {
     "objectID": "slides/lec-18.html#backward-elimination-final-step",
     "href": "slides/lec-18.html#backward-elimination-final-step",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Backward Elimination — Final Step",
-    "text": "Backward Elimination — Final Step\n\nfit_b4 &lt;- update(fit_b3, . ~ . - alc_mod)\ndrop1(fit_b4, test = \"F\")\n\nSingle term deletions\n\nModel:\nlog_surv ~ bloodclot + progindex + enzyme + age + alc_sev\n          Df Sum of Sq     RSS     AIC  F value    Pr(&gt;F)    \n&lt;none&gt;                  5.7530 -304.70                       \nbloodclot  1    8.6983 14.4513 -207.23 154.2208 &lt; 2.2e-16 ***\nprogindex  1    9.3635 15.1164 -202.37 166.0142 &lt; 2.2e-16 ***\nenzyme     1   13.9836 19.7366 -173.56 247.9292 &lt; 2.2e-16 ***\nage        1    0.1852  5.9382 -303.28   3.2844   0.07289 .  \nalc_sev    1    2.1528  7.9058 -272.37  38.1691 1.342e-08 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\nAll remaining predictors are significant. Backward elimination final model:\n\\[\\texttt{log\\_surv} \\sim \\texttt{bloodclot} + \\texttt{progindex} + \\texttt{enzyme} + \\texttt{age} + \\texttt{alc\\_sev}\\]"
+    "text": "Backward Elimination — Final Step\n\nAll remaining predictors are significant — confirmed by testing each against the current model:\n\n\nanova(update(fit_b4, . ~ . - bloodclot), fit_b4)\n\nAnalysis of Variance Table\n\nModel 1: log_surv ~ progindex + enzyme + age + alc_sev\nModel 2: log_surv ~ bloodclot + progindex + enzyme + age + alc_sev\n  Res.Df    RSS Df Sum of Sq      F    Pr(&gt;F)    \n1    103 14.451                                  \n2    102  5.753  1    8.6983 154.22 &lt; 2.2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nanova(update(fit_b4, . ~ . - age),       fit_b4)\n\nAnalysis of Variance Table\n\nModel 1: log_surv ~ bloodclot + progindex + enzyme + alc_sev\nModel 2: log_surv ~ bloodclot + progindex + enzyme + age + alc_sev\n  Res.Df    RSS Df Sum of Sq      F  Pr(&gt;F)  \n1    103 5.9382                              \n2    102 5.7530  1   0.18524 3.2844 0.07289 .\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\nSmall p-values — dropping any remaining predictor significantly worsens fit. Final model:\n\\[\\texttt{log\\_surv} \\sim \\texttt{bloodclot} + \\texttt{progindex} + \\texttt{enzyme} + \\texttt{age} + \\texttt{alc\\_sev}\\]"
   },
   {
     "objectID": "slides/lec-18.html#approach-2-stepwise-via-aic-and-bic",
@@ -5436,7 +5436,7 @@
     "href": "slides/lec-18.html#cv-prediction-error-plot",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "CV Prediction Error Plot",
-    "text": "CV Prediction Error Plot\n\nplot(2:9, cv_means, type = \"b\", pch = 19, col = \"#003660\", cex = 1.2,\n     xlab = \"Number of parameters\",\n     ylab = \"CV estimate of prediction error\")\npoints(which.min(cv_means) + 1, min(cv_means),\n       pch = 8, col = \"#C0392B\", cex = 2)\n\n\n\n\nCV corroborates the AIC results — a model with ~4–5 parameters gives the lowest estimated prediction error."
+    "text": "CV Prediction Error Plot\n\n\n\nCV corroborates the AIC results — a model with ~4–5 parameters gives the lowest estimated prediction error."
   },
   {
     "objectID": "slides/lec-18.html#approach-5-lasso",
@@ -5450,21 +5450,21 @@
     "href": "slides/lec-18.html#lasso-coefficient-path",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "LASSO Coefficient Path",
-    "text": "LASSO Coefficient Path\n\nplot(fit_lasso, xvar = \"lambda\", xlim = c(-8, 0), label = TRUE)\nabline(v = log(fit_lasso_cv$lambda.min), col = \"#C0392B\", lty = 2, lwd = 2)\nlegend(\"topleft\", legend = colnames(X), lty = 1, cex = 0.5,\n       col = 1:8, bty = \"n\")\n\n\n\nThe red dashed line is the CV-optimal \\(\\lambda\\). Variables whose paths hit zero to the right of this line are excluded from the LASSO model."
+    "text": "LASSO Coefficient Path\n\n\nThe red dashed line is the CV-optimal \\(\\lambda\\). Variables whose paths hit zero to the right of this line are excluded from the LASSO model."
   },
   {
     "objectID": "slides/lec-18.html#lasso-cross-validation",
     "href": "slides/lec-18.html#lasso-cross-validation",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "LASSO Cross-Validation",
-    "text": "LASSO Cross-Validation\n\nplot(fit_lasso_cv)\n\n\n\n\nLeft dashed line: \\(\\lambda_{\\min}\\) (lowest CV error). Right dashed line: \\(\\lambda_{\\text{1se}}\\) (simplest model within 1 SE of best). The number at the top is non-zero coefficient count."
+    "text": "LASSO Cross-Validation\n\nplot(fit_lasso_cv)\n\n\n\n\nThe dashed line marks \\(\\lambda_{\\min}\\), the value with the lowest CV error. The number at the top is the non-zero coefficient count at each \\(\\lambda\\)."
   },
   {
     "objectID": "slides/lec-18.html#lasso-coefficients",
     "href": "slides/lec-18.html#lasso-coefficients",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "LASSO Coefficients",
-    "text": "LASSO Coefficients\n\nlasso_min &lt;- coef(fit_lasso_cv, s = \"lambda.min\")\nlasso_1se &lt;- coef(fit_lasso_cv, s = \"lambda.1se\")\n\ndata.frame(\n  OLS   = round(c(coef(fit_full)), 4),\n  LASSO_min = round(as.vector(lasso_min), 4),\n  LASSO_1se = round(as.vector(lasso_1se), 4),\n  row.names = rownames(lasso_min)\n)\n\n                OLS LASSO_min LASSO_1se\n(Intercept)  3.8641    3.9311    4.1498\nbloodclot    0.0886    0.0850    0.0737\nprogindex    0.0134    0.0130    0.0116\nenzyme       0.0179    0.0175    0.0161\nliver        0.0200    0.0149    0.0000\nage         -0.0029   -0.0024   -0.0006\ngender      -0.0253   -0.0066    0.0000\nalc_mod      0.0092    0.0000    0.0000\nalc_sev      0.3458    0.3235    0.2593\n\n\n\n\nLASSO shrinks small OLS coefficients toward zero. At \\(\\lambda_{\\text{1se}}\\), coefficients for weaker predictors may be exactly zero — automatic variable selection."
+    "text": "LASSO Coefficients\n\n\n                    OLS LASSO_min\n(Intercept)      3.8641    3.9311\nbloodclot        0.0886    0.0850\nprogindex        0.0134    0.0130\nenzyme           0.0179    0.0175\nliver            0.0200    0.0149\nage             -0.0029   -0.0024\ngender          -0.0253   -0.0066\nalcoholModerate  0.0092    0.0000\nalcoholSevere    0.3458    0.3235\n\n\n\n\nLASSO shrinks small OLS coefficients toward zero. Coefficients shrunk to exactly zero are excluded from the model."
   },
   {
     "objectID": "slides/lec-18.html#step-5-comparing-methods",
@@ -5478,7 +5478,7 @@
     "href": "slides/lec-18.html#summary-of-all-methods",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Summary of All Methods",
-    "text": "Summary of All Methods\n\n\n\n\nMethod\nVariables retained\n\n\n\n\nBackward F test\nbloodclot, progindex, enzyme, age, alc_sev\n\n\nAIC backward\nsee formula(fit_aic)\n\n\nBIC backward\nsee formula(fit_bic) — fewest variables\n\n\nExhaustive (AIC)\n4–5 variable model\n\n\nCross-validation\nConsistent with 4–5 variables\n\n\nLASSO (\\(\\lambda_{\\min}\\))\nMost variables, shrunken\n\n\nLASSO (\\(\\lambda_{\\text{1se}}\\))\nAggressive shrinkage\n\n\n\n\n\nConsensus: bloodclot, progindex, enzyme, and alc_sev appear in every parsimonious model. These four predictors are robustly important for predicting log survival time."
+    "text": "Summary of All Methods\n\n\n\n\n\n\n\n\nMethod\nVariables retained\n\n\n\n\nAIC stepwise\nbloodclot + progindex + enzyme + age + alcohol\n\n\nBIC stepwise\nbloodclot + progindex + enzyme + alcohol\n\n\nExhaustive (AIC)\nbloodclot, progindex, enzyme, age, alcohol\n\n\nCross-validation\nbloodclot, progindex, enzyme, age, alcohol\n\n\nLASSO (\\(\\lambda_{\\min}\\))\nbloodclot, progindex, enzyme, liver, age, gender, alcohol\n\n\n\n\n\nConsensus: bloodclot, progindex, enzyme, and alcohol appear in every parsimonious model. These four predictors are robustly important for predicting log survival time."
   },
   {
     "objectID": "slides/lec-18.html#step-6-final-model-and-diagnostics",
@@ -5499,35 +5499,35 @@
     "href": "slides/lec-18.html#interpreting-the-final-model",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Interpreting the Final Model",
-    "text": "Interpreting the Final Model\n\nWorking on the log scale, a one-unit increase in a predictor multiplies the median survival time by \\(e^{\\hat\\beta}\\):\n\n\nEach additional point in blood clotting score multiplies median survival by \\(e^{0.0866} = 1.09\\)\nEach additional point in enzyme score multiplies median survival by \\(e^{0.0182} = 1.018\\)\n\n\n\n\nPatients with severe alcohol use have median survival \\(e^{0.343} = 1.41\\times\\) higher than non-drinkers, after adjusting for clinical markers\nModerate alcohol use shows little difference from non-drinkers (0.0152)\n\n\n\n\nThe positive severe-alcohol effect is a real pattern in the original surgical data — not necessarily a causal claim. Confounding (e.g., age or type of liver disease) may explain it."
+    "text": "Interpreting the Final Model\n\nInterpreting log-transformed responses: When the response is \\(\\log(Y)\\), coefficients represent additive effects on the log scale. Exponentiating converts back to the original scale, where effects become multiplicative — \\(e^{\\hat\\beta_j}\\) is the factor by which \\(Y\\) changes for a one-unit increase in \\(X_j\\).\n\nConverting step — exponentiate each coefficient:\n\n\n\n\n\n\n\n\nPredictor\n\\(\\hat\\beta\\) (log scale)\n\\(e^{\\hat\\beta}\\) (original scale)\n\n\n\n\nbloodclot\n0.0866\n1.09\n\n\nenzyme\n0.0182\n1.018\n\n\nprogindex\n0.0134\n1.013\n\n\nalcoholModerate\n0.0152\n1.015\n\n\nalcoholSevere\n0.343\n1.409"
   },
   {
     "objectID": "slides/lec-18.html#final-model-residual-diagnostics",
     "href": "slides/lec-18.html#final-model-residual-diagnostics",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Final Model — Residual Diagnostics",
-    "text": "Final Model — Residual Diagnostics\n\npar(mfrow = c(1, 2), mar = c(4, 4, 2, 1))\nplot(fitted(fit_final), residuals(fit_final),\n     xlab = \"Fitted values\", ylab = \"Residuals\",\n     main = \"Residuals vs Fitted\",\n     pch = 19, col = \"#003660\", cex = 0.7)\nabline(h = 0, lty = 2, col = \"gray50\")\nqqnorm(residuals(fit_final), main = \"Normal Q-Q\",\n       pch = 19, col = \"#003660\", cex = 0.7, ylab = \"Residuals\")\nqqline(residuals(fit_final))\n\n\n\n\nResiduals are approximately randomly scattered around zero with roughly constant spread. The Q-Q plot is close to the diagonal. The log transformation resolved the original assumption violations."
+    "text": "Final Model — Residual Diagnostics\n\n\n\nResiduals are approximately randomly scattered around zero with roughly constant spread. The Q-Q plot is close to the diagonal. The log transformation resolved the original assumption violations."
   },
   {
     "objectID": "slides/lec-18.html#practice",
     "href": "slides/lec-18.html#practice",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Practice",
-    "text": "Practice\n\nUsing the surgical dataset from this lecture:\n(a) Run forward selection using AIC, starting from the intercept-only model. Does it arrive at the same model as backward AIC?\nstep(lm(log_surv ~ 1, data = surgical),\n     scope = list(upper = formula(fit_full)),\n     direction = \"forward\", trace = 0)\n(b) A classmate ran a stepwise selection procedure on fit_full and shared the first step of their output. Is this forward or backward selection? Explain using two features of the output.\nStart:  AIC = -246.12\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + gender + alc_mod + alc_sev\n\n           Df  Sum of Sq    RSS      AIC\n- liver     1    0.00105  4.326  -247.98\n- gender    1    0.03481  4.360  -247.03\n- alc_mod   1    0.03997  4.365  -246.90\n&lt;none&gt;                    4.325  -246.12\n- age       1    0.09804  4.423  -245.26\n- alc_sev   1    0.42820  4.754  -237.81\n(c) Exponentiate the coefficient on alcoholSevere from fit_final. Write one sentence interpreting this value in terms of the original survival time (days)."
+    "text": "Practice\n\nUsing the surgical dataset from this lecture:\n(a) Run forward selection using AIC, starting from the intercept-only model. Does it arrive at the same model as backward AIC?\nstep(lm(log_surv ~ 1, data = surgical),\n     scope = list(upper = formula(fit_full)),\n     direction = \"forward\", trace = 0)\n(b) A classmate ran a stepwise selection procedure on fit_full and shared the first step of their output. Is this forward or backward selection? Explain using two features of the output.\nStart:  AIC = -246.12\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + gender + alcohol\n\n           Df  Sum of Sq    RSS      AIC\n- liver     1    0.00105  4.326  -247.98\n- gender    1    0.03481  4.360  -247.03\n&lt;none&gt;                    4.325  -246.12\n- age       1    0.09804  4.423  -245.26\n- alcohol   2    0.46817  4.793  -237.09\n(c) Exponentiate the coefficient on alcoholSevere from fit_final. Write one sentence interpreting this value in terms of the original survival time (days)."
   },
   {
     "objectID": "slides/lec-18.html#practice-solutions",
     "href": "slides/lec-18.html#practice-solutions",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Practice: Solutions",
-    "text": "Practice: Solutions\n\n(a) Forward selection:\n\nfit_fwd &lt;- step(lm(log_surv ~ 1, data = surgical),\n                scope = list(upper = formula(fit_full)),\n                direction = \"forward\", trace = 0)\nformula(fit_fwd)\n\nlog_surv ~ enzyme + progindex + bloodclot + alc_sev + age\n\n\n\n(b) This is backward selection. Two clues from the output:\n\nThe starting model contains all 8 predictors — backward selection begins at the full model and removes predictors one at a time. Forward selection would start from log_surv ~ 1 (intercept only).\nEvery candidate row is prefixed with − — each option represents removing a predictor. Forward selection would show + rows, since it considers adding one predictor at a time.\n\n\nThe first variable to drop is liver (lowest AIC after removal: −247.98 vs. current −246.12).\n\n\n\n(c) exp(coef(fit_final)[\"alcoholSevere\"]) \\(\\approx\\) 1.41: patients with severe alcohol use have a median survival roughly 1.41× longer (in days) than non-drinkers with the same clinical test scores."
+    "text": "Practice: Solutions\n\n(a) Forward selection:\n\nfit_fwd &lt;- step(lm(log_surv ~ 1, data = surgical),\n                scope = list(upper = formula(fit_full)),\n                direction = \"forward\", trace = 0)\nformula(fit_fwd)\n\nlog_surv ~ enzyme + progindex + bloodclot + alcohol + age\n\n\n\n(b) This is backward selection. Two clues from the output:\n\nThe starting model contains all 8 predictors — backward selection begins at the full model and removes predictors one at a time. Forward selection would start from log_surv ~ 1 (intercept only).\nEvery candidate row is prefixed with − — each option represents removing a predictor. Forward selection would show + rows, since it considers adding one predictor at a time.\n\n\nThe first variable to drop is liver (lowest AIC after removal: −247.98 vs. current −246.12).\n\n\n\n(c) exp(coef(fit_final)[\"alcoholSevere\"]) \\(\\approx\\) 1.41: patients with severe alcohol use have a median survival roughly 1.41× longer (in days) than non-drinkers with the same clinical test scores."
   },
   {
     "objectID": "slides/lec-18.html#summary",
     "href": "slides/lec-18.html#summary",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Summary",
-    "text": "Summary\n\n\nTransform first: Residual plots on the raw survival scale showed non-normality and non-constant variance. Box-Cox confirmed \\(\\lambda \\approx 0\\), so we modeled log(survival)\nExplore before modeling: The scatter matrix and boxplots revealed which predictors seemed most strongly related to log survival before any formal selection\nFull model as starting point: Fit all 8 predictors to understand the full picture, then apply variable selection to reduce complexity\nMultiple selection methods — consistent conclusion: Backward F, AIC/BIC stepwise, exhaustive search (AIC), 10-fold CV, and LASSO all pointed to bloodclot, progindex, enzyme, and alc_sev as the core predictors\nEncode factors properly: Using factor() for alcohol use produces cleaner code and allows a proper group-level F-test\nDiagnose the final model: Always verify residual assumptions hold for the chosen model — not just the full model — after all transformations are applied"
+    "text": "Summary\n\n\nTransform first: Residual plots on the raw survival scale showed non-normality and non-constant variance. We modeled log(survival) to fix this.\nExplore before modeling: The scatter matrix and boxplots revealed which predictors seemed most strongly related to log survival before any formal selection\nFour selection methods, one answer: AIC/BIC stepwise, exhaustive search, 10-fold CV, and LASSO all agreed. bloodclot, progindex, enzyme, and alcohol are the core predictors\nLASSO as a continuous alternative: Unlike stepwise and exhaustive methods, LASSO shrinks coefficients gradually and sets unimportant ones to exactly zero\nBack-transform to interpret: Coefficients from a log-transformed model are interpreted by exponentiating. \\(e^{\\hat\\beta_j}\\) is the multiplicative change in survival time for a one-unit increase in \\(X_j\\)"
   },
   {
     "objectID": "slides/lec-18.html#questions",
@@ -5548,7 +5548,7 @@
     "href": "slides/lec-18.html#why-cross-validation",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Why Cross-Validation?",
-    "text": "Why Cross-Validation?\n\nTraining error (RSS, \\(R^2\\), AIC) is measured on the same data used to fit the model — it rewards overfitting.\n\nCross-validation estimates how well the model predicts new, unseen observations by repeatedly holding out part of the data.\n\n\n\nAdding a predictor always reduces training RSS. CV MSE can increase when you add a useless predictor — that is the signal we want for model selection."
+    "text": "Why Cross-Validation?\n\nTraining error (RSS, \\(R^2\\), AIC) is measured on the same data used to fit the model. It rewards overfitting.\n\nCross-validation estimates how well the model predicts new, unseen observations by repeatedly holding out part of the data.\n\n\n\nAdding a predictor always reduces training RSS. CV MSE can increase when you add a useless predictor, which is the signal we want for model selection."
   },
   {
     "objectID": "slides/lec-18.html#k-fold-cross-validation",
@@ -5569,7 +5569,7 @@
     "href": "slides/lec-18.html#the-limits-of-subset-selection",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "The Limits of Subset Selection",
-    "text": "The Limits of Subset Selection\n\nStepwise and exhaustive methods pick a discrete subset of predictors — each variable is either fully in or completely out.\n\nPractical problems:\n\nWith \\(p\\) predictors, exhaustive search evaluates \\(2^p\\) models — infeasible for large \\(p\\)\nStepwise procedures are unstable: small changes to the data can flip which variables are selected\nDiscarding a coefficient entirely ignores the possibility that a predictor is mildly informative\n\n\n\n\nLASSO offers a continuous alternative: it shrinks all coefficients toward zero and sets unimportant ones to exactly zero, combining estimation and selection in a single step."
+    "text": "The Limits of Subset Selection\n\nStepwise and exhaustive methods pick a discrete subset of predictors. Each variable is either fully in or completely out.\n\nPractical problems:\n\nWith \\(p\\) predictors, exhaustive search evaluates \\(2^p\\) models — infeasible for large \\(p\\)\nStepwise procedures are unstable: small changes to the data can flip which variables are selected\nDiscarding a coefficient entirely ignores the possibility that a predictor is mildly informative\n\n\n\n\nLASSO offers a continuous alternative: it shrinks all coefficients toward zero and sets unimportant ones to exactly zero, combining estimation and selection in a single step."
   },
   {
     "objectID": "slides/lec-18.html#the-lasso-objective",
@@ -5590,7 +5590,7 @@
     "href": "slides/lec-18.html#choosing-lambda-via-cross-validation",
     "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
     "section": "Choosing \\(\\lambda\\) via Cross-Validation",
-    "text": "Choosing \\(\\lambda\\) via Cross-Validation\n\n\\(\\lambda\\) is not estimated from the data like \\(\\boldsymbol{\\beta}\\) — it is chosen by cross-validation.\ncv.glmnet() procedure:\n\nFit LASSO across a grid of \\(\\lambda\\) values\nFor each \\(\\lambda\\), compute 10-fold CV MSE\nReport two useful choices:\n\n\\(\\lambda_{\\min}\\): the \\(\\lambda\\) with the lowest average CV MSE (best prediction)\n\\(\\lambda_{\\text{1se}}\\): the largest \\(\\lambda\\) within 1 SE of \\(\\lambda_{\\min}\\) (sparser, more conservative)\n\n\n\n\n\\(\\lambda_{\\min}\\) minimizes prediction error. \\(\\lambda_{\\text{1se}}\\) applies the parsimony principle — choose the simplest model that is nearly as good."
+    "text": "Choosing \\(\\lambda\\) via Cross-Validation\n\n\\(\\lambda\\) is not estimated like \\(\\boldsymbol{\\beta}\\) — it is chosen by cross-validation. cv.glmnet() fits LASSO across a grid of \\(\\lambda\\) values and computes 10-fold CV MSE at each.\n\n\n\n\nCheck-in: The dashed line marks the optimal \\(\\lambda\\). What does “optimal” mean here. What exactly is being minimized to choose it?"
   },
   {
     "objectID": "labs/lab-08.html",
@@ -5627,5 +5627,124 @@
       "Labs",
       "Lab 8"
     ]
+  },
+  {
+    "objectID": "slides/lec-18.html#visualizing-k-fold-cv",
+    "href": "slides/lec-18.html#visualizing-k-fold-cv",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Visualizing \\(k\\)-Fold CV",
+    "text": "Visualizing \\(k\\)-Fold CV"
+  },
+  {
+    "objectID": "slides/lec-18.html#lasso-coefficient-paths",
+    "href": "slides/lec-18.html#lasso-coefficient-paths",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "LASSO Coefficient Paths",
+    "text": "LASSO Coefficient Paths\n\n\n\nCheck-in: As \\(\\lambda\\) increases (moving right along the x-axis), which predictors are driven to exactly zero first? Which predictor is most resistant to shrinkage? What does this tell you about which variables matter most for predicting home values?"
+  },
+  {
+    "objectID": "slides/lec-18.html#initial-fit",
+    "href": "slides/lec-18.html#initial-fit",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Initial Fit",
+    "text": "Initial Fit\n\nfit_raw &lt;- lm(survival ~ bloodclot + progindex + enzyme +\n                liver + age + gender + alcohol,\n              data = surgical)\n\n\n\n\nCheck-in: Look at both plots. Which regression assumptions do these plots check? Do you see any violations?"
+  },
+  {
+    "objectID": "slides/lec-18.html#backward-elimination-step-2",
+    "href": "slides/lec-18.html#backward-elimination-step-2",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Backward Elimination — Step 2",
+    "text": "Backward Elimination — Step 2\n\nsummary(fit_b2) shows gender has the largest p-value.\n\nFull model \\(F\\): log_surv ~ bloodclot + progindex + enzyme + age + gender + alc_mod + alc_sev\nRestricted model \\(R\\): log_surv ~ bloodclot + progindex + enzyme + age + alc_mod + alc_sev\n\n\n\nfit_b3 &lt;- update(fit_b2, . ~ . - gender)\nanova(fit_b3, fit_b2)\n\nAnalysis of Variance Table\n\nModel 1: log_surv ~ bloodclot + progindex + enzyme + age + alc_mod + alc_sev\nModel 2: log_surv ~ bloodclot + progindex + enzyme + age + gender + alc_mod + \n    alc_sev\n  Res.Df    RSS Df Sum of Sq      F Pr(&gt;F)\n1    101 5.7486                           \n2    100 5.7211  1  0.027465 0.4801   0.49\n\n\n\n\nsummary(fit_b3) shows alc_mod has the largest p-value.\n\nFull model \\(F\\): log_surv ~ bloodclot + progindex + enzyme + age + alc_mod + alc_sev\nRestricted model \\(R\\): log_surv ~ bloodclot + progindex + enzyme + age + alc_sev\n\n\n\n\n\nfit_b4 &lt;- update(fit_b3, . ~ . - alc_mod)\nanova(fit_b4, fit_b3)\n\nAnalysis of Variance Table\n\nModel 1: log_surv ~ bloodclot + progindex + enzyme + age + alc_sev\nModel 2: log_surv ~ bloodclot + progindex + enzyme + age + alc_mod + alc_sev\n  Res.Df    RSS Df Sum of Sq      F Pr(&gt;F)\n1    102 5.7530                           \n2    101 5.7486  1 0.0044039 0.0774 0.7815"
+  },
+  {
+    "objectID": "slides/lec-18.html#backward-elimination-stopping",
+    "href": "slides/lec-18.html#backward-elimination-stopping",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Backward Elimination — Stopping",
+    "text": "Backward Elimination — Stopping\n\nAll remaining predictors are significant in summary(fit_b4). Confirm by testing one:\n\nFull model \\(F\\): log_surv ~ bloodclot + progindex + enzyme + age + alc_sev\nRestricted model \\(R\\): log_surv ~ bloodclot + progindex + enzyme + alc_sev\n\n\n\nanova(update(fit_b4, . ~ . - age), fit_b4)\n\nAnalysis of Variance Table\n\nModel 1: log_surv ~ bloodclot + progindex + enzyme + alc_sev\nModel 2: log_surv ~ bloodclot + progindex + enzyme + age + alc_sev\n  Res.Df    RSS Df Sum of Sq      F  Pr(&gt;F)  \n1    103 5.9382                              \n2    102 5.7530  1   0.18524 3.2844 0.07289 .\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\n\n\n\nSmall p-value — \\(SSE(R) - SSE(F)\\) is large relative to \\(MSE(F)\\). Dropping age significantly worsens fit. All remaining predictors are retained. Final model:\n\\[\\texttt{log\\_surv} \\sim \\texttt{bloodclot} + \\texttt{progindex} + \\texttt{enzyme} + \\texttt{age} + \\texttt{alc\\_sev}\\]"
+  },
+  {
+    "objectID": "slides/lec-18.html#approach-1-extra-ss-f-test",
+    "href": "slides/lec-18.html#approach-1-extra-ss-f-test",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Approach 1: Extra SS F-Test",
+    "text": "Approach 1: Extra SS F-Test\n\nWe apply the extra SS F-test from Lecture 16. For each predictor \\(X_j\\), we set up:\n\nFull model \\(F\\): all 8 predictors\nRestricted model \\(R\\): all predictors except \\(X_j\\)\n\nand use anova(fit_R, fit_F) to test \\(H_0: \\beta_j = 0\\) given all other predictors.\n\n\n\nTest: does liver contribute given all other predictors?\n\nFull model \\(F\\): log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + alc_mod + alc_sev\nRestricted model \\(R\\): log_surv ~ bloodclot + progindex + enzyme + age + gender + alc_mod + alc_sev\n\n\n\n\n\nfit_no_liver &lt;- update(fit_full, . ~ . - liver)\nanova(fit_no_liver, fit_full)\n\nAnalysis of Variance Table\n\nModel 1: log_surv ~ bloodclot + progindex + enzyme + age + gender + alc_mod + \n    alc_sev\nModel 2: log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alc_mod + alc_sev\n  Res.Df    RSS Df Sum of Sq      F Pr(&gt;F)\n1    100 5.7211                           \n2     99 5.6370  1  0.084137 1.4777  0.227"
+  },
+  {
+    "objectID": "slides/lec-18.html#approach-1-extra-ss-f-test-continued",
+    "href": "slides/lec-18.html#approach-1-extra-ss-f-test-continued",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Approach 1: Extra SS F-Test (continued)",
+    "text": "Approach 1: Extra SS F-Test (continued)\n\nTest: does gender contribute given all other predictors?\n\nFull model \\(F\\): log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + alc_mod + alc_sev\nRestricted model \\(R\\): log_surv ~ bloodclot + progindex + enzyme + liver + age + alc_mod + alc_sev\n\n\n\nfit_no_gender &lt;- update(fit_full, . ~ . - gender)\nanova(fit_no_gender, fit_full)\n\nAnalysis of Variance Table\n\nModel 1: log_surv ~ bloodclot + progindex + enzyme + liver + age + alc_mod + \n    alc_sev\nModel 2: log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alc_mod + alc_sev\n  Res.Df    RSS Df Sum of Sq      F Pr(&gt;F)\n1    100 5.6521                           \n2     99 5.6370  1  0.015141 0.2659 0.6072\n\n\n\n\nTest: does alc_mod contribute given all other predictors?\n\nFull model \\(F\\): log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + alc_mod + alc_sev\nRestricted model \\(R\\): log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + alc_sev\n\n\n\n\n\nfit_no_alcmod &lt;- update(fit_full, . ~ . - alc_mod)\nanova(fit_no_alcmod, fit_full)\n\nAnalysis of Variance Table\n\nModel 1: log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alc_sev\nModel 2: log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alc_mod + alc_sev\n  Res.Df    RSS Df Sum of Sq    F Pr(&gt;F)\n1    100 5.6387                         \n2     99 5.6370  1 0.0017084 0.03 0.8628"
+  },
+  {
+    "objectID": "slides/lec-18.html#approach-1-conclusion",
+    "href": "slides/lec-18.html#approach-1-conclusion",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Approach 1: Conclusion",
+    "text": "Approach 1: Conclusion\n\nliver, gender, and alc_mod each have large p-values — removing any one of them does not significantly increase SSE. We fit the model without all three and confirm the remaining predictors each contribute significantly:\n\n\nfit_b_final &lt;- lm(log_surv ~ bloodclot + progindex + enzyme + age + alc_sev,\n                  data = surgical)\nanova(fit_b_final, fit_full)\n\nAnalysis of Variance Table\n\nModel 1: log_surv ~ bloodclot + progindex + enzyme + age + alc_sev\nModel 2: log_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alc_mod + alc_sev\n  Res.Df   RSS Df Sum of Sq      F Pr(&gt;F)\n1    102 5.753                           \n2     99 5.637  3   0.11601 0.6791 0.5669\n\n\n\n\nThe restricted model retains significant fit. Extra SS F-test selected model:\n\\[\\texttt{log\\_surv} \\sim \\texttt{bloodclot} + \\texttt{progindex} + \\texttt{enzyme} + \\texttt{age} + \\texttt{alc\\_sev}\\]"
+  },
+  {
+    "objectID": "slides/lec-18.html#approach-1-stepwise-via-aic-and-bic",
+    "href": "slides/lec-18.html#approach-1-stepwise-via-aic-and-bic",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Approach 1: Stepwise via AIC and BIC",
+    "text": "Approach 1: Stepwise via AIC and BIC\n\nstep() automates the stepwise procedure. Use \\(k = 2\\) for AIC, \\(k = \\log n\\) for BIC.\n\n\nfit_aic &lt;- step(fit_full, direction = \"backward\")\n\nStart:  AIC=-300.9\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alc_mod + alc_sev\n\n            Df Sum of Sq     RSS     AIC\n- alc_mod    1    0.0017  5.6387 -302.87\n- gender     1    0.0151  5.6521 -302.61\n- liver      1    0.0841  5.7211 -301.30\n&lt;none&gt;                    5.6370 -300.90\n- age        1    0.1577  5.7946 -299.92\n- alc_sev    1    1.8923  7.5292 -271.64\n- bloodclot  1    8.7482 14.3851 -201.72\n- progindex  1    9.2795 14.9164 -197.80\n- enzyme     1   13.9830 19.6199 -168.20\n\nStep:  AIC=-302.87\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alc_sev\n\n            Df Sum of Sq     RSS     AIC\n- gender     1    0.0148  5.6534 -304.59\n- liver      1    0.0874  5.7261 -303.21\n&lt;none&gt;                    5.6387 -302.87\n- age        1    0.1575  5.7962 -301.89\n- alc_sev    1    2.1621  7.8008 -269.81\n- bloodclot  1    8.7480 14.3867 -203.71\n- progindex  1    9.3822 15.0208 -199.05\n- enzyme     1   13.9833 19.6219 -170.19\n\nStep:  AIC=-304.59\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + alc_sev\n\n            Df Sum of Sq     RSS     AIC\n- liver      1    0.0995  5.7530 -304.70\n&lt;none&gt;                    5.6534 -304.59\n- age        1    0.1573  5.8107 -303.62\n- alc_sev    1    2.1562  7.8097 -271.69\n- bloodclot  1    8.7560 14.4094 -205.54\n- progindex  1    9.3691 15.0225 -201.04\n- enzyme     1   13.9745 19.6279 -172.16\n\nStep:  AIC=-304.7\nlog_surv ~ bloodclot + progindex + enzyme + age + alc_sev\n\n            Df Sum of Sq     RSS     AIC\n&lt;none&gt;                    5.7530 -304.70\n- age        1    0.1852  5.9382 -303.28\n- alc_sev    1    2.1528  7.9058 -272.37\n- bloodclot  1    8.6983 14.4513 -207.23\n- progindex  1    9.3635 15.1164 -202.37\n- enzyme     1   13.9836 19.7366 -173.56\n\nAIC(fit_aic)\n\n[1] 3.789725\n\n\n\n\nfit_bic &lt;- step(fit_full, direction = \"backward\",\n                k = log(nrow(surgical)))\n\nStart:  AIC=-276.76\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alc_mod + alc_sev\n\n            Df Sum of Sq     RSS     AIC\n- alc_mod    1    0.0017  5.6387 -281.41\n- gender     1    0.0151  5.6521 -281.15\n- liver      1    0.0841  5.7211 -279.84\n- age        1    0.1577  5.7946 -278.46\n&lt;none&gt;                    5.6370 -276.76\n- alc_sev    1    1.8923  7.5292 -250.18\n- bloodclot  1    8.7482 14.3851 -180.26\n- progindex  1    9.2795 14.9164 -176.35\n- enzyme     1   13.9830 19.6199 -146.75\n\nStep:  AIC=-281.41\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alc_sev\n\n            Df Sum of Sq     RSS     AIC\n- gender     1    0.0148  5.6534 -285.81\n- liver      1    0.0874  5.7261 -284.43\n- age        1    0.1575  5.7962 -283.12\n&lt;none&gt;                    5.6387 -281.41\n- alc_sev    1    2.1621  7.8008 -251.04\n- bloodclot  1    8.7480 14.3867 -184.93\n- progindex  1    9.3822 15.0208 -180.28\n- enzyme     1   13.9833 19.6219 -151.42\n\nStep:  AIC=-285.81\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + alc_sev\n\n            Df Sum of Sq     RSS     AIC\n- liver      1    0.0995  5.7530 -288.61\n- age        1    0.1573  5.8107 -287.53\n&lt;none&gt;                    5.6534 -285.81\n- alc_sev    1    2.1562  7.8097 -255.60\n- bloodclot  1    8.7560 14.4094 -189.45\n- progindex  1    9.3691 15.0225 -184.95\n- enzyme     1   13.9745 19.6279 -156.07\n\nStep:  AIC=-288.61\nlog_surv ~ bloodclot + progindex + enzyme + age + alc_sev\n\n            Df Sum of Sq     RSS     AIC\n- age        1    0.1852  5.9382 -289.87\n&lt;none&gt;                    5.7530 -288.61\n- alc_sev    1    2.1528  7.9058 -258.96\n- bloodclot  1    8.6983 14.4513 -193.81\n- progindex  1    9.3635 15.1164 -188.96\n- enzyme     1   13.9836 19.7366 -160.15\n\nStep:  AIC=-289.87\nlog_surv ~ bloodclot + progindex + enzyme + alc_sev\n\n            Df Sum of Sq     RSS     AIC\n&lt;none&gt;                    5.9382 -289.87\n- alc_sev    1    2.1000  8.0382 -261.85\n- bloodclot  1    8.6838 14.6220 -197.23\n- progindex  1    9.4044 15.3426 -192.03\n- enzyme     1   14.6192 20.5574 -160.43\n\nBIC(fit_bic)\n\n[1] 21.30525\n\n\n\n\n\nBIC (\\(k = \\log n \\approx 4.68\\)) applies a heavier penalty than AIC (\\(k = 2\\)) and tends to select fewer variables."
+  },
+  {
+    "objectID": "slides/lec-18.html#approach-2-exhaustive-search",
+    "href": "slides/lec-18.html#approach-2-exhaustive-search",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Approach 2: Exhaustive Search",
+    "text": "Approach 2: Exhaustive Search\n\nregsubsets() from the leaps package evaluates all \\(2^8 = 256\\) possible subsets and returns the best model (lowest RSS) for each subset size.\n\n\n\n  (Intercept) bloodclot progindex enzyme liver   age gender alcoholModerate\n1        TRUE     FALSE     FALSE   TRUE FALSE FALSE  FALSE           FALSE\n2        TRUE     FALSE      TRUE   TRUE FALSE FALSE  FALSE           FALSE\n3        TRUE      TRUE      TRUE   TRUE FALSE FALSE  FALSE           FALSE\n4        TRUE      TRUE      TRUE   TRUE FALSE FALSE  FALSE           FALSE\n5        TRUE      TRUE      TRUE   TRUE FALSE  TRUE  FALSE           FALSE\n6        TRUE      TRUE      TRUE   TRUE  TRUE  TRUE  FALSE           FALSE\n7        TRUE      TRUE      TRUE   TRUE  TRUE  TRUE   TRUE           FALSE\n8        TRUE      TRUE      TRUE   TRUE  TRUE  TRUE   TRUE            TRUE\n  alcoholSevere\n1         FALSE\n2         FALSE\n3         FALSE\n4          TRUE\n5          TRUE\n6          TRUE\n7          TRUE\n8          TRUE"
+  },
+  {
+    "objectID": "slides/lec-18.html#approach-3-cross-validation-on-best-subsets",
+    "href": "slides/lec-18.html#approach-3-cross-validation-on-best-subsets",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Approach 3: Cross-Validation on Best Subsets",
+    "text": "Approach 3: Cross-Validation on Best Subsets\n\nFor each of the 8 best-subset models from regsubsets(), we apply 10-fold CV: fit the model on 9 folds, predict the held-out fold, and average the squared errors. This gives an out-of-sample prediction error for each model size.\n\n\n\n[1] 0.2462 0.1654 0.0812 0.0608 0.0595 0.0597 0.0618 0.0628\n\n\n\n\n\n\nCV MSE for the best 1-predictor model\n\n\n\n\n\nCV MSE for the best 2-predictor model\n\n\n\n\n\nLowest CV MSE → optimal model: 5 predictors\n\n\n\nResult: The 5-predictor model has the lowest CV MSE (0.0595). The selected predictors are: bloodclot, progindex, enzyme, age, alcohol."
+  },
+  {
+    "objectID": "slides/lec-18.html#approach-4-lasso",
+    "href": "slides/lec-18.html#approach-4-lasso",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Approach 4: LASSO",
+    "text": "Approach 4: LASSO\n\nLASSO adds a penalty on the \\(\\ell_1\\) norm of the coefficients, shrinking some to exactly zero:\n\\[\\min_{\\boldsymbol\\beta} \\sum_{i=1}^n \\!\\left(y_i - \\beta_0 - \\textstyle\\sum_j \\beta_j x_{ij}\\right)^2 + \\lambda \\sum_{j=1}^p |\\beta_j|\\]\nLarger \\(\\lambda\\) \\(\\rightarrow\\) more shrinkage \\(\\rightarrow\\) fewer non-zero coefficients.\n\n\nfit_lasso    &lt;- glmnet(X, y, alpha = 1, lambda.min = 0, nlambda = 101)\nfit_lasso_cv &lt;- cv.glmnet(X, y, alpha = 1, lambda.min = 0, nlambda = 101)"
+  },
+  {
+    "objectID": "slides/lec-18.html#approach-1-stepwise-via-aic",
+    "href": "slides/lec-18.html#approach-1-stepwise-via-aic",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Approach 1: Stepwise via AIC",
+    "text": "Approach 1: Stepwise via AIC\n\nstep() automates backward stepwise selection. At each step it shows the AIC for every candidate variable removal; the algorithm drops the variable that lowers AIC the most.\n\n\nfit_aic &lt;- step(fit_full, direction = \"backward\")\n\nStart:  AIC=-300.9\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alcohol\n\n            Df Sum of Sq     RSS     AIC\n- gender     1    0.0151  5.6521 -302.61\n- liver      1    0.0841  5.7211 -301.30\n&lt;none&gt;                    5.6370 -300.90\n- age        1    0.1577  5.7946 -299.92\n- alcohol    2    2.1638  7.8008 -269.81\n- bloodclot  1    8.7482 14.3851 -201.72\n- progindex  1    9.2795 14.9164 -197.80\n- enzyme     1   13.9830 19.6199 -168.20\n\nStep:  AIC=-302.61\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + alcohol\n\n            Df Sum of Sq     RSS     AIC\n- liver      1    0.0965  5.7486 -302.78\n&lt;none&gt;                    5.6521 -302.61\n- age        1    0.1574  5.8095 -301.64\n- alcohol    2    2.1576  7.8097 -271.69\n- bloodclot  1    8.7552 14.4073 -203.56\n- progindex  1    9.2673 14.9194 -199.78\n- enzyme     1   13.9735 19.6256 -170.17\n\nStep:  AIC=-302.78\nlog_surv ~ bloodclot + progindex + enzyme + age + alcohol\n\n            Df Sum of Sq     RSS     AIC\n&lt;none&gt;                    5.7486 -302.78\n- age        1    0.1849  5.9335 -301.36\n- alcohol    2    2.1572  7.9058 -272.37\n- bloodclot  1    8.7020 14.4506 -205.23\n- progindex  1    9.2463 14.9949 -201.24\n- enzyme     1   13.9818 19.7303 -171.60"
+  },
+  {
+    "objectID": "slides/lec-18.html#approach-1-stepwise-via-bic",
+    "href": "slides/lec-18.html#approach-1-stepwise-via-bic",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Approach 1: Stepwise via BIC",
+    "text": "Approach 1: Stepwise via BIC\n\nPassing k = log(n) switches the penalty to BIC. Because \\(\\log n \\approx 4.68 &gt; 2\\), BIC penalizes complexity more heavily and tends to select fewer variables.\n\n\nfit_bic &lt;- step(fit_full, direction = \"backward\",\n                k = log(nrow(surgical)))\n\nStart:  AIC=-276.76\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alcohol\n\n            Df Sum of Sq     RSS     AIC\n- gender     1    0.0151  5.6521 -281.15\n- liver      1    0.0841  5.7211 -279.84\n- age        1    0.1577  5.7946 -278.46\n&lt;none&gt;                    5.6370 -276.76\n- alcohol    2    2.1638  7.8008 -251.04\n- bloodclot  1    8.7482 14.3851 -180.26\n- progindex  1    9.2795 14.9164 -176.35\n- enzyme     1   13.9830 19.6199 -146.75\n\nStep:  AIC=-281.15\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + alcohol\n\n            Df Sum of Sq     RSS     AIC\n- liver      1    0.0965  5.7486 -284.01\n- age        1    0.1574  5.8095 -282.87\n&lt;none&gt;                    5.6521 -281.15\n- alcohol    2    2.1576  7.8097 -255.60\n- bloodclot  1    8.7552 14.4073 -184.78\n- progindex  1    9.2673 14.9194 -181.01\n- enzyme     1   13.9735 19.6256 -151.40\n\nStep:  AIC=-284.01\nlog_surv ~ bloodclot + progindex + enzyme + age + alcohol\n\n            Df Sum of Sq     RSS     AIC\n- age        1    0.1849  5.9335 -285.27\n&lt;none&gt;                    5.7486 -284.01\n- alcohol    2    2.1572  7.9058 -258.96\n- bloodclot  1    8.7020 14.4506 -189.14\n- progindex  1    9.2463 14.9949 -185.15\n- enzyme     1   13.9818 19.7303 -155.50\n\nStep:  AIC=-285.27\nlog_surv ~ bloodclot + progindex + enzyme + alcohol\n\n            Df Sum of Sq     RSS     AIC\n&lt;none&gt;                    5.9335 -285.27\n- alcohol    2    2.1047  8.0382 -261.85\n- bloodclot  1    8.6877 14.6212 -192.55\n- progindex  1    9.2854 15.2189 -188.23\n- enzyme     1   14.6168 20.5503 -155.79"
+  },
+  {
+    "objectID": "slides/lec-18.html#alcohol-use-as-a-factor",
+    "href": "slides/lec-18.html#alcohol-use-as-a-factor",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Alcohol Use as a Factor",
+    "text": "Alcohol Use as a Factor\n\nAlcohol use was collected as a three-level categorical variable and stored as a factor from the start, using \"None\" as the reference category. R creates the dummies alcoholModerate and alcoholSevere automatically.\n\n\nlevels(surgical$alcohol)\n\n[1] \"None\"     \"Moderate\" \"Severe\"  \n\ntable(surgical$alcohol)\n\n\n    None Moderate   Severe \n      48       36       24 \n\n\n\n\nfit_final &lt;- lm(log_surv ~ bloodclot + progindex + enzyme + alcohol,\n                data = surgical)\nround(coef(summary(fit_final)), 4)\n\n                Estimate Std. Error t value Pr(&gt;|t|)\n(Intercept)       3.7893     0.1118 33.8943   0.0000\nbloodclot         0.0866     0.0071 12.2208   0.0000\nprogindex         0.0134     0.0011 12.6341   0.0000\nenzyme            0.0182     0.0011 15.8515   0.0000\nalcoholModerate   0.0152     0.0534  0.2845   0.7766\nalcoholSevere     0.3430     0.0605  5.6680   0.0000"
+  },
+  {
+    "objectID": "slides/lec-18.html#final-model",
+    "href": "slides/lec-18.html#final-model",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Final Model",
+    "text": "Final Model\n\nBased on consistent agreement across all four selection methods, we fit the final model with bloodclot, progindex, enzyme, and alcohol. Since alcohol has three levels (None, Moderate, Severe), R automatically creates the dummies alcoholModerate and alcoholSevere, using None as the reference.\n\n\nfit_final &lt;- lm(log_surv ~ bloodclot + progindex + enzyme + alcohol,\n                data = surgical)\nround(coef(summary(fit_final)), 4)\n\n                Estimate Std. Error t value Pr(&gt;|t|)\n(Intercept)       3.7893     0.1118 33.8943   0.0000\nbloodclot         0.0866     0.0071 12.2208   0.0000\nprogindex         0.0134     0.0011 12.6341   0.0000\nenzyme            0.0182     0.0011 15.8515   0.0000\nalcoholModerate   0.0152     0.0534  0.2845   0.7766\nalcoholSevere     0.3430     0.0605  5.6680   0.0000"
+  },
+  {
+    "objectID": "slides/lec-18.html#interpreting-the-final-model-cont.",
+    "href": "slides/lec-18.html#interpreting-the-final-model-cont.",
+    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "section": "Interpreting the Final Model (cont.)",
+    "text": "Interpreting the Final Model (cont.)\n\nUsing the exponentiated coefficients:\n\n\nEach additional point in blood clotting score is associated with survival time 1.09 times higher (holding all else fixed)\nEach additional point in enzyme score is associated with survival time 1.018 times higher (holding all else fixed)"
   }
 ]
