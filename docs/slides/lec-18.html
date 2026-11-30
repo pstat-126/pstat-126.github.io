@@ -10,8 +10,8 @@
   <meta name="generator" content="quarto-1.10.18">
 
   <meta name="author" content="Annie Adams">
-  <meta name="dcterms.date" content="2026-12-02">
-  <title>PSTAT 126 – Lecture 18: Multiple Regression — Surgical Unit Case Study</title>
+  <meta name="dcterms.date" content="2026-11-30">
+  <title>PSTAT 126 – Lecture 18: Variable Selection and Surgical Unit Case Study</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -202,7 +202,7 @@
     <div class="slides">
 
 <section id="title-slide" data-background-color="#003660" class="quarto-title-block center">
-  <h1 class="title">Lecture 18: Multiple Regression — Surgical Unit Case Study</h1>
+  <h1 class="title">Lecture 18: Variable Selection and Surgical Unit Case Study</h1>
   <p class="subtitle">PSTAT 126: Linear Regression</p>
 
 <div class="quarto-title-authors">
@@ -216,7 +216,7 @@ Annie Adams
     </div>
 </div>
 
-  <p class="date">2026-12-02</p>
+  <p class="date">2026-11-30</p>
 </section>
 <section id="course-reminders" class="slide level2">
 <h2>Course Reminders</h2>
@@ -272,7 +272,7 @@ Annie Adams
 <li class="fragment">Average across all folds: <span class="math inline">\(\;\text{CV}_{(k)} = \dfrac{1}{k}\displaystyle\sum_{j=1}^k \text{MSE}_j\)</span></li>
 </ol>
 <div class="fragment">
-<p>Choose the model with the <strong>lowest</strong> <span class="math inline">\(\text{CV}_{(k)}\)</span>. <span class="math inline">\(k = 10\)</span> is the standard choice — good bias-variance trade-off.</p>
+<p>Choose the model with the <strong>lowest</strong> <span class="math inline">\(\text{CV}_{(k)}\)</span>. <span class="math inline">\(k = 5\)</span> or <span class="math inline">\(k = 10\)</span> are the standard choice.</p>
 </div>
 </div>
 </section>
@@ -700,7 +700,7 @@ log_surv ~ bloodclot + progindex + enzyme + alcohol
 <div style="font-size: 0.72em;">
 <p>LASSO adds a penalty on the <span class="math inline">\(\ell_1\)</span> norm of the coefficients, shrinking some to exactly zero:</p>
 <p><span class="math display">\[\min_{\boldsymbol\beta} \sum_{i=1}^n \!\left(y_i - \beta_0 - \textstyle\sum_j \beta_j x_{ij}\right)^2 + \lambda \sum_{j=1}^p |\beta_j|\]</span></p>
-<p>Larger <span class="math inline">\(\lambda\)</span> <span class="math inline">\(\rightarrow\)</span> more shrinkage <span class="math inline">\(\rightarrow\)</span> fewer non-zero coefficients.</p>
+<p>Larger <span class="math inline">\(\lambda\)</span> <span class="math inline">\(\rightarrow\)</span> larger shrinking pentalty <span class="math inline">\(\rightarrow\)</span> fewer non-zero coefficients.</p>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>fit_lasso    <span class="ot">&lt;-</span> <span class="fu">glmnet</span>(X, y, <span class="at">alpha =</span> <span class="dv">1</span>, <span class="at">lambda.min =</span> <span class="dv">0</span>, <span class="at">nlambda =</span> <span class="dv">101</span>)</span>
@@ -711,7 +711,7 @@ log_surv ~ bloodclot + progindex + enzyme + alcohol
 <h2>LASSO Coefficient Path</h2>
 
 <img data-src="lec-18_files/figure-revealjs/unnamed-chunk-19-1.png" width="960" class="r-stretch"><div style="font-size: 0.65em;">
-<p>The red dashed line is the CV-optimal <span class="math inline">\(\lambda\)</span>. Variables whose paths hit zero to the right of this line are excluded from the LASSO model.</p>
+<p>The red dashed line is the CV-optimal <span class="math inline">\(\lambda\)</span>.</p>
 </div>
 </section>
 <section id="lasso-coefficients" class="slide level2">
@@ -877,6 +877,23 @@ alcoholSevere     0.3430     0.0605  5.6680   0.0000</code></pre>
 </div>
 </div>
 </section>
+<section id="a-note-on-models" class="slide level2">
+<h2>A Note on Models</h2>
+<div style="font-size: 0.72em;">
+<p>A statistical model is a mathematical tool that summarizes data through a set of assumptions. It is always a simplification since it is an approximation of a complicated reality. A selected model tells us what the finite data are likely to support, not the full truth.</p>
+<div class="fragment">
+<blockquote>
+<p><em>“All models are wrong, but some are useful.”</em> — George Box</p>
+</blockquote>
+</div>
+<div class="fragment">
+<p>In practice, it is common for <strong>multiple models to fit the data almost equally well</strong>. It is rarely the case that sufficient information is available to fully specify the model. Creative, critical, and careful thinking is required to determine the best model.</p>
+</div>
+<div class="fragment">
+<p>The problem is often so complicated that one should not expect to find a final model in a single attempt. Instead, an <strong>iterative approach</strong> involving fitting, diagnostics, and refinement is typically needed.</p>
+</div>
+</div>
+</section>
 <section id="summary" class="slide level2">
 <h2>Summary</h2>
 <div style="font-size: 0.63em;">
@@ -887,6 +904,13 @@ alcoholSevere     0.3430     0.0605  5.6680   0.0000</code></pre>
 <li class="fragment"><p><strong>LASSO as a continuous alternative:</strong> Unlike stepwise and exhaustive methods, LASSO shrinks coefficients gradually and sets unimportant ones to exactly zero</p></li>
 <li class="fragment"><p><strong>Back-transform to interpret:</strong> Coefficients from a log-transformed model are interpreted by exponentiating. <span class="math inline">\(e^{\hat\beta_j}\)</span> is the multiplicative change in survival time for a one-unit increase in <span class="math inline">\(X_j\)</span></p></li>
 </ul>
+</div>
+</section>
+<section id="quiz-4" class="slide level2" data-background-color="#003660">
+<h2>Quiz 4</h2>
+<div style="text-align: center; margin-top: 2em; font-size: 1.2em;">
+<p>Please put away all materials and take out a pencil and your calculator.</p>
+<p>Good luck!</p>
 </div>
 </section>
 <section id="questions" class="slide level2" data-background-color="#003660">

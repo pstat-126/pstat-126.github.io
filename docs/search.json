@@ -5259,28 +5259,28 @@
   {
     "objectID": "slides/lec-18.html#course-reminders",
     "href": "slides/lec-18.html#course-reminders",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Course Reminders",
     "text": "Course Reminders\n\n\nCheck Canvas for up to date grades\nPlease fill out Course Evaluations\nFinal Exam: Tuesday, December 8th, 12 PM - 3PM\n\nNo MakeUp Exams"
   },
   {
     "objectID": "slides/lec-18.html#learning-objectives",
     "href": "slides/lec-18.html#learning-objectives",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Learning Objectives",
     "text": "Learning Objectives\nBy the end of this lecture you will be able to:\n\n\nExplain how \\(k\\)-fold cross-validation estimates prediction error and use CV MSE to select among candidate models\nDescribe LASSO as a penalized regression method that shrinks coefficients and performs variable selection simultaneously\nUse Box-Cox to identify an appropriate response transformation and verify assumptions before modeling\nApply AIC/BIC stepwise selection, exhaustive search, cross-validation, and LASSO to a real dataset and compare their results\nExponentiate coefficients from a log-transformed model and interpret them as multiplicative effects on the original response"
   },
   {
     "objectID": "slides/lec-18.html#the-research-question",
     "href": "slides/lec-18.html#the-research-question",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "The Research Question",
     "text": "The Research Question"
   },
   {
     "objectID": "slides/lec-18.html#surgical-unit-data",
     "href": "slides/lec-18.html#surgical-unit-data",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Surgical Unit Data",
     "text": "Surgical Unit Data\n\nA hospital surgical unit studied survival after liver surgery. Data collected on 108 patients.\nResponse: Survival time in days (right-skewed)\n\n\n\n\n\nVariable\nDescription\n\n\n\n\nbloodclot\nBlood clotting score\n\n\nprogindex\nPrognostic index\n\n\nenzyme\nEnzyme function test score\n\n\nliver\nLiver function test score\n\n\nage\nAge in years\n\n\ngender\n0 = male, 1 = female\n\n\nalcohol\nAlcohol use: None (ref), Moderate, Severe"
   },
@@ -5294,7 +5294,7 @@
   {
     "objectID": "slides/lec-18.html#step-1-can-we-model-survival-directly",
     "href": "slides/lec-18.html#step-1-can-we-model-survival-directly",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Step 1: Can We Model Survival Directly?",
     "text": "Step 1: Can We Model Survival Directly?"
   },
@@ -5308,28 +5308,28 @@
   {
     "objectID": "slides/lec-18.html#box-cox-finding-the-right-transformation",
     "href": "slides/lec-18.html#box-cox-finding-the-right-transformation",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Box-Cox: Finding the Right Transformation",
     "text": "Box-Cox: Finding the Right Transformation\n\nBox-Cox searches for the power \\(\\lambda\\) that best stabilizes variance and normalizes the residuals.\n\n\n\n\nCheck-in: Where does the 95% CI fall on the \\(\\lambda\\) axis? What transformation does this suggest? Notice that \\(\\lambda = 1\\) is not included in the interval. What does that tell us about whether a transformation is necessary?"
   },
   {
     "objectID": "slides/lec-18.html#step-2-exploratory-analysis",
     "href": "slides/lec-18.html#step-2-exploratory-analysis",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Step 2: Exploratory Analysis",
     "text": "Step 2: Exploratory Analysis"
   },
   {
     "objectID": "slides/lec-18.html#log-transform-the-response",
     "href": "slides/lec-18.html#log-transform-the-response",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Log-Transform the Response",
     "text": "Log-Transform the Response\n\nsurgical$log_surv &lt;- log(surgical$survival)\n\n\n\n\nThe log-transformed distribution is approximately symmetric. We will use log_surv as our response for all subsequent modeling."
   },
   {
     "objectID": "slides/lec-18.html#scatter-matrix-continuous-predictors",
     "href": "slides/lec-18.html#scatter-matrix-continuous-predictors",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Scatter Matrix — Continuous Predictors",
     "text": "Scatter Matrix — Continuous Predictors\n\n\nlog_surv shows the clearest positive linear relationships with bloodclot, progindex, and enzyme. The relationships with liver and age are weaker."
   },
@@ -5343,35 +5343,35 @@
   {
     "objectID": "slides/lec-18.html#step-3-fit-the-full-model",
     "href": "slides/lec-18.html#step-3-fit-the-full-model",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Step 3: Fit the Full Model",
     "text": "Step 3: Fit the Full Model"
   },
   {
     "objectID": "slides/lec-18.html#full-model",
     "href": "slides/lec-18.html#full-model",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Full Model",
     "text": "Full Model\n\nfit_full &lt;- lm(log_surv ~ bloodclot + progindex + enzyme +\n                 liver + age + gender + alcohol,\n               data = surgical)\nsummary(fit_full)\n\n\nCall:\nlm(formula = log_surv ~ bloodclot + progindex + enzyme + liver + \n    age + gender + alcohol, data = surgical)\n\nResiduals:\n     Min       1Q   Median       3Q      Max \n-0.51149 -0.14471 -0.00367  0.15982  0.75262 \n\nCoefficients:\n                 Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)      3.864138   0.159831  24.176  &lt; 2e-16 ***\nbloodclot        0.088593   0.007147  12.395  &lt; 2e-16 ***\nprogindex        0.013382   0.001048  12.766  &lt; 2e-16 ***\nenzyme           0.017926   0.001144  15.671  &lt; 2e-16 ***\nliver            0.020014   0.016464   1.216   0.2270    \nage             -0.002894   0.001739  -1.664   0.0993 .  \ngender          -0.025258   0.048979  -0.516   0.6072    \nalcoholModerate  0.009202   0.053127   0.173   0.8628    \nalcoholSevere    0.345764   0.059978   5.765  9.3e-08 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 0.2386 on 99 degrees of freedom\nMultiple R-squared:  0.8507,    Adjusted R-squared:  0.8386 \nF-statistic:  70.5 on 8 and 99 DF,  p-value: &lt; 2.2e-16"
   },
   {
     "objectID": "slides/lec-18.html#interpreting-the-full-model",
     "href": "slides/lec-18.html#interpreting-the-full-model",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Interpreting the Full Model",
     "text": "Interpreting the Full Model\n\n\n\n                Estimate Std. Error t value Pr(&gt;|t|)\n(Intercept)       3.8641     0.1598 24.1764   0.0000\nbloodclot         0.0886     0.0071 12.3952   0.0000\nprogindex         0.0134     0.0010 12.7661   0.0000\nenzyme            0.0179     0.0011 15.6709   0.0000\nliver             0.0200     0.0165  1.2156   0.2270\nage              -0.0029     0.0017 -1.6640   0.0993\ngender           -0.0253     0.0490 -0.5157   0.6072\nalcoholModerate   0.0092     0.0531  0.1732   0.8628\nalcoholSevere     0.3458     0.0600  5.7648   0.0000\n\n\n\nClearly significant: bloodclot, progindex, enzyme, alcoholSevere\nNot significant at \\(\\alpha = 0.05\\): liver, age, gender, alcoholModerate\n\n\n\nWith 8 predictors, the model is complex. Can we find a simpler model that fits just as well? This is the goal of variable selection."
   },
   {
     "objectID": "slides/lec-18.html#step-4-variable-selection",
     "href": "slides/lec-18.html#step-4-variable-selection",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Step 4: Variable Selection",
     "text": "Step 4: Variable Selection"
   },
   {
     "objectID": "slides/lec-18.html#strategy",
     "href": "slides/lec-18.html#strategy",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Strategy",
     "text": "Strategy\n\nWe will apply four approaches and compare their results:\n\nStepwise selection using AIC and BIC (step)\nExhaustive search using AIC (leaps)\nCross-validation on best subsets\nLASSO penalized regression (glmnet)\n\n\n\nNo single method is universally best. When multiple methods agree, we have stronger evidence for a model choice."
   },
@@ -5448,9 +5448,9 @@
   {
     "objectID": "slides/lec-18.html#lasso-coefficient-path",
     "href": "slides/lec-18.html#lasso-coefficient-path",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "LASSO Coefficient Path",
-    "text": "LASSO Coefficient Path\n\n\nThe red dashed line is the CV-optimal \\(\\lambda\\). Variables whose paths hit zero to the right of this line are excluded from the LASSO model."
+    "text": "LASSO Coefficient Path\n\n\nThe red dashed line is the CV-optimal \\(\\lambda\\)."
   },
   {
     "objectID": "slides/lec-18.html#lasso-cross-validation",
@@ -5462,28 +5462,28 @@
   {
     "objectID": "slides/lec-18.html#lasso-coefficients",
     "href": "slides/lec-18.html#lasso-coefficients",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "LASSO Coefficients",
     "text": "LASSO Coefficients\n\n\n                    OLS LASSO_min\n(Intercept)      3.8641    3.9311\nbloodclot        0.0886    0.0850\nprogindex        0.0134    0.0130\nenzyme           0.0179    0.0175\nliver            0.0200    0.0149\nage             -0.0029   -0.0024\ngender          -0.0253   -0.0066\nalcoholModerate  0.0092    0.0000\nalcoholSevere    0.3458    0.3235\n\n\n\n\nLASSO shrinks small OLS coefficients toward zero. Coefficients shrunk to exactly zero are excluded from the model."
   },
   {
     "objectID": "slides/lec-18.html#step-5-comparing-methods",
     "href": "slides/lec-18.html#step-5-comparing-methods",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Step 5: Comparing Methods",
     "text": "Step 5: Comparing Methods"
   },
   {
     "objectID": "slides/lec-18.html#summary-of-all-methods",
     "href": "slides/lec-18.html#summary-of-all-methods",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Summary of All Methods",
     "text": "Summary of All Methods\n\n\n\n\n\n\n\n\nMethod\nVariables retained\n\n\n\n\nAIC stepwise\nbloodclot + progindex + enzyme + age + alcohol\n\n\nBIC stepwise\nbloodclot + progindex + enzyme + alcohol\n\n\nExhaustive (AIC)\nbloodclot, progindex, enzyme, age, alcohol\n\n\nCross-validation\nbloodclot, progindex, enzyme, age, alcohol\n\n\nLASSO (\\(\\lambda_{\\min}\\))\nbloodclot, progindex, enzyme, liver, age, gender, alcohol\n\n\n\n\n\nConsensus: bloodclot, progindex, enzyme, and alcohol appear in every parsimonious model. These four predictors are robustly important for predicting log survival time."
   },
   {
     "objectID": "slides/lec-18.html#step-6-final-model-and-diagnostics",
     "href": "slides/lec-18.html#step-6-final-model-and-diagnostics",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Step 6: Final Model and Diagnostics",
     "text": "Step 6: Final Model and Diagnostics"
   },
@@ -5497,14 +5497,14 @@
   {
     "objectID": "slides/lec-18.html#interpreting-the-final-model",
     "href": "slides/lec-18.html#interpreting-the-final-model",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Interpreting the Final Model",
     "text": "Interpreting the Final Model\n\nInterpreting log-transformed responses: When the response is \\(\\log(Y)\\), coefficients represent additive effects on the log scale. Exponentiating converts back to the original scale, where effects become multiplicative — \\(e^{\\hat\\beta_j}\\) is the factor by which \\(Y\\) changes for a one-unit increase in \\(X_j\\).\n\nConverting step — exponentiate each coefficient:\n\n\n\n\n\n\n\n\nPredictor\n\\(\\hat\\beta\\) (log scale)\n\\(e^{\\hat\\beta}\\) (original scale)\n\n\n\n\nbloodclot\n0.0866\n1.09\n\n\nenzyme\n0.0182\n1.018\n\n\nprogindex\n0.0134\n1.013\n\n\nalcoholModerate\n0.0152\n1.015\n\n\nalcoholSevere\n0.343\n1.409"
   },
   {
     "objectID": "slides/lec-18.html#final-model-residual-diagnostics",
     "href": "slides/lec-18.html#final-model-residual-diagnostics",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Final Model — Residual Diagnostics",
     "text": "Final Model — Residual Diagnostics\n\n\n\nResiduals are approximately randomly scattered around zero with roughly constant spread. The Q-Q plot is close to the diagonal. The log transformation resolved the original assumption violations."
   },
@@ -5525,56 +5525,56 @@
   {
     "objectID": "slides/lec-18.html#summary",
     "href": "slides/lec-18.html#summary",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Summary",
     "text": "Summary\n\n\nTransform first: Residual plots on the raw survival scale showed non-normality and non-constant variance. We modeled log(survival) to fix this.\nExplore before modeling: The scatter matrix and boxplots revealed which predictors seemed most strongly related to log survival before any formal selection\nFour selection methods, one answer: AIC/BIC stepwise, exhaustive search, 10-fold CV, and LASSO all agreed. bloodclot, progindex, enzyme, and alcohol are the core predictors\nLASSO as a continuous alternative: Unlike stepwise and exhaustive methods, LASSO shrinks coefficients gradually and sets unimportant ones to exactly zero\nBack-transform to interpret: Coefficients from a log-transformed model are interpreted by exponentiating. \\(e^{\\hat\\beta_j}\\) is the multiplicative change in survival time for a one-unit increase in \\(X_j\\)"
   },
   {
     "objectID": "slides/lec-18.html#questions",
     "href": "slides/lec-18.html#questions",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Questions?",
     "text": "Questions?\n\nAnnie Adams aradams@ucsb.edu\nOffice Hours: Tuesday 10 – 11 AM on Zoom\nCourse Website"
   },
   {
     "objectID": "slides/lec-18.html#cross-validation-review",
     "href": "slides/lec-18.html#cross-validation-review",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Cross-Validation Review",
     "text": "Cross-Validation Review"
   },
   {
     "objectID": "slides/lec-18.html#why-cross-validation",
     "href": "slides/lec-18.html#why-cross-validation",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Why Cross-Validation?",
     "text": "Why Cross-Validation?\n\nTraining error (RSS, \\(R^2\\), AIC) is measured on the same data used to fit the model. It rewards overfitting.\n\nCross-validation estimates how well the model predicts new, unseen observations by repeatedly holding out part of the data.\n\n\n\nAdding a predictor always reduces training RSS. CV MSE can increase when you add a useless predictor, which is the signal we want for model selection."
   },
   {
     "objectID": "slides/lec-18.html#k-fold-cross-validation",
     "href": "slides/lec-18.html#k-fold-cross-validation",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "\\(k\\)-Fold Cross-Validation",
-    "text": "\\(k\\)-Fold Cross-Validation\n\nProcedure:\n\nRandomly partition the \\(n\\) observations into \\(k\\) equal folds\nFor each fold \\(j = 1, \\ldots, k\\): fit the model on the other \\(k - 1\\) folds, then predict the held-out fold\nCompute fold \\(j\\)’s mean squared error: \\(\\;\\text{MSE}_j = \\dfrac{1}{|j|}\\displaystyle\\sum_{i \\in \\text{fold } j}(Y_i - \\hat{Y}_i)^2\\)\nAverage across all folds: \\(\\;\\text{CV}_{(k)} = \\dfrac{1}{k}\\displaystyle\\sum_{j=1}^k \\text{MSE}_j\\)\n\n\nChoose the model with the lowest \\(\\text{CV}_{(k)}\\). \\(k = 10\\) is the standard choice — good bias-variance trade-off."
+    "text": "\\(k\\)-Fold Cross-Validation\n\nProcedure:\n\nRandomly partition the \\(n\\) observations into \\(k\\) equal folds\nFor each fold \\(j = 1, \\ldots, k\\): fit the model on the other \\(k - 1\\) folds, then predict the held-out fold\nCompute fold \\(j\\)’s mean squared error: \\(\\;\\text{MSE}_j = \\dfrac{1}{|j|}\\displaystyle\\sum_{i \\in \\text{fold } j}(Y_i - \\hat{Y}_i)^2\\)\nAverage across all folds: \\(\\;\\text{CV}_{(k)} = \\dfrac{1}{k}\\displaystyle\\sum_{j=1}^k \\text{MSE}_j\\)\n\n\nChoose the model with the lowest \\(\\text{CV}_{(k)}\\). \\(k = 5\\) or \\(k = 10\\) are the standard choice."
   },
   {
     "objectID": "slides/lec-18.html#lasso-penalized-regression",
     "href": "slides/lec-18.html#lasso-penalized-regression",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "LASSO: Penalized Regression",
     "text": "LASSO: Penalized Regression"
   },
   {
     "objectID": "slides/lec-18.html#the-limits-of-subset-selection",
     "href": "slides/lec-18.html#the-limits-of-subset-selection",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "The Limits of Subset Selection",
     "text": "The Limits of Subset Selection\n\nStepwise and exhaustive methods pick a discrete subset of predictors. Each variable is either fully in or completely out.\n\nPractical problems:\n\nWith \\(p\\) predictors, exhaustive search evaluates \\(2^p\\) models — infeasible for large \\(p\\)\nStepwise procedures are unstable: small changes to the data can flip which variables are selected\nDiscarding a coefficient entirely ignores the possibility that a predictor is mildly informative\n\n\n\n\nLASSO offers a continuous alternative: it shrinks all coefficients toward zero and sets unimportant ones to exactly zero, combining estimation and selection in a single step."
   },
   {
     "objectID": "slides/lec-18.html#the-lasso-objective",
     "href": "slides/lec-18.html#the-lasso-objective",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "The LASSO Objective",
     "text": "The LASSO Objective\n\nOLS minimizes RSS alone:\n\\[\\min_{\\boldsymbol{\\beta}} \\sum_{i=1}^n \\left(y_i - \\beta_0 - \\sum_{j=1}^p \\beta_j x_{ij}\\right)^2\\]\nLASSO adds an \\(\\ell_1\\) penalty on the coefficient magnitudes:\n\\[\\min_{\\boldsymbol{\\beta}} \\underbrace{\\sum_{i=1}^n \\!\\left(y_i - \\beta_0 - \\sum_{j=1}^p \\beta_j x_{ij}\\right)^2}_{\\text{residual sum of squares}} + \\;\\lambda \\underbrace{\\sum_{j=1}^p |\\beta_j|}_{\\ell_1 \\text{ penalty}}\\]\n\n\n\\(\\lambda \\geq 0\\) is a tuning parameter controlling the amount of shrinkage\n\\(\\lambda = 0\\): LASSO reduces to OLS\n\\(\\lambda \\to \\infty\\): all slope estimates shrink to zero"
   },
@@ -5588,7 +5588,7 @@
   {
     "objectID": "slides/lec-18.html#choosing-lambda-via-cross-validation",
     "href": "slides/lec-18.html#choosing-lambda-via-cross-validation",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Choosing \\(\\lambda\\) via Cross-Validation",
     "text": "Choosing \\(\\lambda\\) via Cross-Validation\n\n\\(\\lambda\\) is not estimated like \\(\\boldsymbol{\\beta}\\) — it is chosen by cross-validation. cv.glmnet() fits LASSO across a grid of \\(\\lambda\\) values and computes 10-fold CV MSE at each.\n\n\n\n\nCheck-in: The dashed line marks the optimal \\(\\lambda\\). What does “optimal” mean here. What exactly is being minimized to choose it?"
   },
@@ -5631,21 +5631,21 @@
   {
     "objectID": "slides/lec-18.html#visualizing-k-fold-cv",
     "href": "slides/lec-18.html#visualizing-k-fold-cv",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Visualizing \\(k\\)-Fold CV",
     "text": "Visualizing \\(k\\)-Fold CV"
   },
   {
     "objectID": "slides/lec-18.html#lasso-coefficient-paths",
     "href": "slides/lec-18.html#lasso-coefficient-paths",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "LASSO Coefficient Paths",
     "text": "LASSO Coefficient Paths\n\n\n\nCheck-in: As \\(\\lambda\\) increases (moving right along the x-axis), which predictors are driven to exactly zero first? Which predictor is most resistant to shrinkage? What does this tell you about which variables matter most for predicting home values?"
   },
   {
     "objectID": "slides/lec-18.html#initial-fit",
     "href": "slides/lec-18.html#initial-fit",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Initial Fit",
     "text": "Initial Fit\n\nfit_raw &lt;- lm(survival ~ bloodclot + progindex + enzyme +\n                liver + age + gender + alcohol,\n              data = surgical)\n\n\n\n\nCheck-in: Look at both plots. Which regression assumptions do these plots check? Do you see any violations?"
   },
@@ -5694,35 +5694,35 @@
   {
     "objectID": "slides/lec-18.html#approach-2-exhaustive-search",
     "href": "slides/lec-18.html#approach-2-exhaustive-search",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Approach 2: Exhaustive Search",
     "text": "Approach 2: Exhaustive Search\n\nregsubsets() from the leaps package evaluates all \\(2^8 = 256\\) possible subsets and returns the best model (lowest RSS) for each subset size.\n\n\n\n  (Intercept) bloodclot progindex enzyme liver   age gender alcoholModerate\n1        TRUE     FALSE     FALSE   TRUE FALSE FALSE  FALSE           FALSE\n2        TRUE     FALSE      TRUE   TRUE FALSE FALSE  FALSE           FALSE\n3        TRUE      TRUE      TRUE   TRUE FALSE FALSE  FALSE           FALSE\n4        TRUE      TRUE      TRUE   TRUE FALSE FALSE  FALSE           FALSE\n5        TRUE      TRUE      TRUE   TRUE FALSE  TRUE  FALSE           FALSE\n6        TRUE      TRUE      TRUE   TRUE  TRUE  TRUE  FALSE           FALSE\n7        TRUE      TRUE      TRUE   TRUE  TRUE  TRUE   TRUE           FALSE\n8        TRUE      TRUE      TRUE   TRUE  TRUE  TRUE   TRUE            TRUE\n  alcoholSevere\n1         FALSE\n2         FALSE\n3         FALSE\n4          TRUE\n5          TRUE\n6          TRUE\n7          TRUE\n8          TRUE"
   },
   {
     "objectID": "slides/lec-18.html#approach-3-cross-validation-on-best-subsets",
     "href": "slides/lec-18.html#approach-3-cross-validation-on-best-subsets",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Approach 3: Cross-Validation on Best Subsets",
     "text": "Approach 3: Cross-Validation on Best Subsets\n\nFor each of the 8 best-subset models from regsubsets(), we apply 10-fold CV: fit the model on 9 folds, predict the held-out fold, and average the squared errors. This gives an out-of-sample prediction error for each model size.\n\n\n\n[1] 0.2462 0.1654 0.0812 0.0608 0.0595 0.0597 0.0618 0.0628\n\n\n\n\n\n\nCV MSE for the best 1-predictor model\n\n\n\n\n\nCV MSE for the best 2-predictor model\n\n\n\n\n\nLowest CV MSE → optimal model: 5 predictors\n\n\n\nResult: The 5-predictor model has the lowest CV MSE (0.0595). The selected predictors are: bloodclot, progindex, enzyme, age, alcohol."
   },
   {
     "objectID": "slides/lec-18.html#approach-4-lasso",
     "href": "slides/lec-18.html#approach-4-lasso",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Approach 4: LASSO",
-    "text": "Approach 4: LASSO\n\nLASSO adds a penalty on the \\(\\ell_1\\) norm of the coefficients, shrinking some to exactly zero:\n\\[\\min_{\\boldsymbol\\beta} \\sum_{i=1}^n \\!\\left(y_i - \\beta_0 - \\textstyle\\sum_j \\beta_j x_{ij}\\right)^2 + \\lambda \\sum_{j=1}^p |\\beta_j|\\]\nLarger \\(\\lambda\\) \\(\\rightarrow\\) more shrinkage \\(\\rightarrow\\) fewer non-zero coefficients.\n\n\nfit_lasso    &lt;- glmnet(X, y, alpha = 1, lambda.min = 0, nlambda = 101)\nfit_lasso_cv &lt;- cv.glmnet(X, y, alpha = 1, lambda.min = 0, nlambda = 101)"
+    "text": "Approach 4: LASSO\n\nLASSO adds a penalty on the \\(\\ell_1\\) norm of the coefficients, shrinking some to exactly zero:\n\\[\\min_{\\boldsymbol\\beta} \\sum_{i=1}^n \\!\\left(y_i - \\beta_0 - \\textstyle\\sum_j \\beta_j x_{ij}\\right)^2 + \\lambda \\sum_{j=1}^p |\\beta_j|\\]\nLarger \\(\\lambda\\) \\(\\rightarrow\\) larger shrinking pentalty \\(\\rightarrow\\) fewer non-zero coefficients.\n\n\nfit_lasso    &lt;- glmnet(X, y, alpha = 1, lambda.min = 0, nlambda = 101)\nfit_lasso_cv &lt;- cv.glmnet(X, y, alpha = 1, lambda.min = 0, nlambda = 101)"
   },
   {
     "objectID": "slides/lec-18.html#approach-1-stepwise-via-aic",
     "href": "slides/lec-18.html#approach-1-stepwise-via-aic",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Approach 1: Stepwise via AIC",
     "text": "Approach 1: Stepwise via AIC\n\nstep() automates backward stepwise selection. At each step it shows the AIC for every candidate variable removal; the algorithm drops the variable that lowers AIC the most.\n\n\nfit_aic &lt;- step(fit_full, direction = \"backward\")\n\nStart:  AIC=-300.9\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alcohol\n\n            Df Sum of Sq     RSS     AIC\n- gender     1    0.0151  5.6521 -302.61\n- liver      1    0.0841  5.7211 -301.30\n&lt;none&gt;                    5.6370 -300.90\n- age        1    0.1577  5.7946 -299.92\n- alcohol    2    2.1638  7.8008 -269.81\n- bloodclot  1    8.7482 14.3851 -201.72\n- progindex  1    9.2795 14.9164 -197.80\n- enzyme     1   13.9830 19.6199 -168.20\n\nStep:  AIC=-302.61\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + alcohol\n\n            Df Sum of Sq     RSS     AIC\n- liver      1    0.0965  5.7486 -302.78\n&lt;none&gt;                    5.6521 -302.61\n- age        1    0.1574  5.8095 -301.64\n- alcohol    2    2.1576  7.8097 -271.69\n- bloodclot  1    8.7552 14.4073 -203.56\n- progindex  1    9.2673 14.9194 -199.78\n- enzyme     1   13.9735 19.6256 -170.17\n\nStep:  AIC=-302.78\nlog_surv ~ bloodclot + progindex + enzyme + age + alcohol\n\n            Df Sum of Sq     RSS     AIC\n&lt;none&gt;                    5.7486 -302.78\n- age        1    0.1849  5.9335 -301.36\n- alcohol    2    2.1572  7.9058 -272.37\n- bloodclot  1    8.7020 14.4506 -205.23\n- progindex  1    9.2463 14.9949 -201.24\n- enzyme     1   13.9818 19.7303 -171.60"
   },
   {
     "objectID": "slides/lec-18.html#approach-1-stepwise-via-bic",
     "href": "slides/lec-18.html#approach-1-stepwise-via-bic",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Approach 1: Stepwise via BIC",
     "text": "Approach 1: Stepwise via BIC\n\nPassing k = log(n) switches the penalty to BIC. Because \\(\\log n \\approx 4.68 &gt; 2\\), BIC penalizes complexity more heavily and tends to select fewer variables.\n\n\nfit_bic &lt;- step(fit_full, direction = \"backward\",\n                k = log(nrow(surgical)))\n\nStart:  AIC=-276.76\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + gender + \n    alcohol\n\n            Df Sum of Sq     RSS     AIC\n- gender     1    0.0151  5.6521 -281.15\n- liver      1    0.0841  5.7211 -279.84\n- age        1    0.1577  5.7946 -278.46\n&lt;none&gt;                    5.6370 -276.76\n- alcohol    2    2.1638  7.8008 -251.04\n- bloodclot  1    8.7482 14.3851 -180.26\n- progindex  1    9.2795 14.9164 -176.35\n- enzyme     1   13.9830 19.6199 -146.75\n\nStep:  AIC=-281.15\nlog_surv ~ bloodclot + progindex + enzyme + liver + age + alcohol\n\n            Df Sum of Sq     RSS     AIC\n- liver      1    0.0965  5.7486 -284.01\n- age        1    0.1574  5.8095 -282.87\n&lt;none&gt;                    5.6521 -281.15\n- alcohol    2    2.1576  7.8097 -255.60\n- bloodclot  1    8.7552 14.4073 -184.78\n- progindex  1    9.2673 14.9194 -181.01\n- enzyme     1   13.9735 19.6256 -151.40\n\nStep:  AIC=-284.01\nlog_surv ~ bloodclot + progindex + enzyme + age + alcohol\n\n            Df Sum of Sq     RSS     AIC\n- age        1    0.1849  5.9335 -285.27\n&lt;none&gt;                    5.7486 -284.01\n- alcohol    2    2.1572  7.9058 -258.96\n- bloodclot  1    8.7020 14.4506 -189.14\n- progindex  1    9.2463 14.9949 -185.15\n- enzyme     1   13.9818 19.7303 -155.50\n\nStep:  AIC=-285.27\nlog_surv ~ bloodclot + progindex + enzyme + alcohol\n\n            Df Sum of Sq     RSS     AIC\n&lt;none&gt;                    5.9335 -285.27\n- alcohol    2    2.1047  8.0382 -261.85\n- bloodclot  1    8.6877 14.6212 -192.55\n- progindex  1    9.2854 15.2189 -188.23\n- enzyme     1   14.6168 20.5503 -155.79"
   },
@@ -5736,15 +5736,29 @@
   {
     "objectID": "slides/lec-18.html#final-model",
     "href": "slides/lec-18.html#final-model",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Final Model",
     "text": "Final Model\n\nBased on consistent agreement across all four selection methods, we fit the final model with bloodclot, progindex, enzyme, and alcohol. Since alcohol has three levels (None, Moderate, Severe), R automatically creates the dummies alcoholModerate and alcoholSevere, using None as the reference.\n\n\nfit_final &lt;- lm(log_surv ~ bloodclot + progindex + enzyme + alcohol,\n                data = surgical)\nround(coef(summary(fit_final)), 4)\n\n                Estimate Std. Error t value Pr(&gt;|t|)\n(Intercept)       3.7893     0.1118 33.8943   0.0000\nbloodclot         0.0866     0.0071 12.2208   0.0000\nprogindex         0.0134     0.0011 12.6341   0.0000\nenzyme            0.0182     0.0011 15.8515   0.0000\nalcoholModerate   0.0152     0.0534  0.2845   0.7766\nalcoholSevere     0.3430     0.0605  5.6680   0.0000"
   },
   {
     "objectID": "slides/lec-18.html#interpreting-the-final-model-cont.",
     "href": "slides/lec-18.html#interpreting-the-final-model-cont.",
-    "title": "Lecture 18: Multiple Regression — Surgical Unit Case Study",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
     "section": "Interpreting the Final Model (cont.)",
     "text": "Interpreting the Final Model (cont.)\n\nUsing the exponentiated coefficients:\n\n\nEach additional point in blood clotting score is associated with survival time 1.09 times higher (holding all else fixed)\nEach additional point in enzyme score is associated with survival time 1.018 times higher (holding all else fixed)"
+  },
+  {
+    "objectID": "slides/lec-18.html#a-note-on-models",
+    "href": "slides/lec-18.html#a-note-on-models",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
+    "section": "A Note on Models",
+    "text": "A Note on Models\n\nA statistical model is a mathematical tool that summarizes data through a set of assumptions. It is always a simplification since it is an approximation of a complicated reality. A selected model tells us what the finite data are likely to support, not the full truth.\n\n\n“All models are wrong, but some are useful.” — George Box\n\n\n\nIn practice, it is common for multiple models to fit the data almost equally well. It is rarely the case that sufficient information is available to fully specify the model. Creative, critical, and careful thinking is required to determine the best model.\n\n\nThe problem is often so complicated that one should not expect to find a final model in a single attempt. Instead, an iterative approach involving fitting, diagnostics, and refinement is typically needed."
+  },
+  {
+    "objectID": "slides/lec-18.html#quiz-4",
+    "href": "slides/lec-18.html#quiz-4",
+    "title": "Lecture 18: Variable Selection and Surgical Unit Case Study",
+    "section": "Quiz 4",
+    "text": "Quiz 4\n\nPlease put away all materials and take out a pencil and your calculator.\nGood luck!"
   }
 ]

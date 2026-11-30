@@ -1,9 +1,9 @@
 ---
-title: "Lecture 18: Multiple Regression — Surgical Unit Case Study"
+title: "Lecture 18: Variable Selection and Surgical Unit Case Study"
 subtitle: "PSTAT 126: Linear Regression"
 author: "Annie Adams"
 institute: "UC Santa Barbara"
-date: "12/02/2026"
+date: "11/30/2026"
 format:
   revealjs:
     theme: [default, ../styles.scss]
@@ -91,7 +91,7 @@ Adding a predictor always reduces training RSS. CV MSE can **increase** when you
 :::
 
 ::: {.fragment}
-Choose the model with the **lowest** $\text{CV}_{(k)}$.  $k = 10$ is the standard choice — good bias-variance trade-off.
+Choose the model with the **lowest** $\text{CV}_{(k)}$.  $k = 5$ or $k = 10$ are the standard choice.
 :::
 
 :::
@@ -165,11 +165,14 @@ X_bos <- scale(model.matrix(~ crim + nox + rm + age + dis + ptratio + lstat + ta
 y_bos <- Boston$medv
 fit_path <- glmnet(X_bos, y_bos, alpha = 1)
 
-par(mar = c(4, 4, 2, 1))
-plot(fit_path, xvar = "lambda", label = FALSE, sign.lambda = -1,
-     ylim = range(as.matrix(fit_path$beta)),
-     xlab = expression(log(lambda) ~ "(increasing" %->% ")"),
-     ylab = "Standardized coefficient")
+par(mar = c(4, 4, 0.5, 1))
+matplot(log(fit_path$lambda), t(as.matrix(fit_path$beta)),
+        type = "l", lty = 1,
+        xlim = range(log(fit_path$lambda)),
+        ylim = range(as.matrix(fit_path$beta)),
+        xlab = expression(log(lambda) ~ "(increasing" %->% ")"),
+        ylab = "Standardized coefficient",
+        col = seq_len(nrow(fit_path$beta)))
 legend("topleft", legend = rownames(fit_path$beta), lty = 1,
        col = seq_len(nrow(fit_path$beta)), bty = "n", cex = 0.62)
 ```
@@ -590,7 +593,7 @@ LASSO adds a penalty on the $\ell_1$ norm of the coefficients, shrinking some to
 
 $$\min_{\boldsymbol\beta} \sum_{i=1}^n \!\left(y_i - \beta_0 - \textstyle\sum_j \beta_j x_{ij}\right)^2 + \lambda \sum_{j=1}^p |\beta_j|$$
 
-Larger $\lambda$ $\rightarrow$ more shrinkage $\rightarrow$ fewer non-zero coefficients.
+Larger $\lambda$ $\rightarrow$ larger shrinking pentalty $\rightarrow$ fewer non-zero coefficients.
 
 :::
 
@@ -609,15 +612,21 @@ fit_lasso_cv <- cv.glmnet(X, y, alpha = 1, lambda.min = 0, nlambda = 101)
 #| echo: false
 #| eval: true
 #| fig-height: 4.2
-plot(fit_lasso, xvar = "lambda", label = TRUE, sign.lambda = -1,
-     ylim = range(as.matrix(fit_lasso$beta)))
-abline(v = -log(fit_lasso_cv$lambda.min), col = "#C0392B", lty = 2, lwd = 2)
+op <- par(mar = c(5.1, 4.1, 0.1, 2.1))
+matplot(log(fit_lasso$lambda), t(as.matrix(fit_lasso$beta)),
+        type = "l", lty = 1,
+        xlim = range(log(fit_lasso$lambda)),
+        ylim = range(as.matrix(fit_lasso$beta)),
+        xlab = "Log Lambda", ylab = "Coefficients",
+        col = seq_len(nrow(fit_lasso$beta)))
+par(op)
+abline(v = log(fit_lasso_cv$lambda.min), col = "#C0392B", lty = 2, lwd = 2)
 legend("topleft", legend = colnames(X), lty = 1, cex = 0.5,
        col = 1:8, bty = "n")
 ```
 
 ::: {style="font-size: 0.65em;"}
-The red dashed line is the CV-optimal $\lambda$. Variables whose paths hit zero to the right of this line are excluded from the LASSO model.
+The red dashed line is the CV-optimal $\lambda$. 
 :::
 
 ---
@@ -764,6 +773,29 @@ Residuals are approximately randomly scattered around zero with roughly constant
 
 ---
 
+## A Note on Models
+
+::: {style="font-size: 0.72em;"}
+
+A statistical model is a mathematical tool that summarizes data through a set of assumptions. It is always a simplification since it is an approximation of a complicated reality. A selected model tells us what the finite data are likely to support, not the full truth.
+
+::: {.fragment}
+> *"All models are wrong, but some are useful."*
+> — George Box
+:::
+
+
+::: {.fragment}
+In practice, it is common for **multiple models to fit the data almost equally well**. It is rarely the case that sufficient information is available to fully specify the model. Creative, critical, and careful thinking is required to determine the best model. 
+:::
+
+::: {.fragment}
+The problem is often so complicated that one should not expect to find a final model in a single attempt. Instead, an **iterative approach** involving fitting, diagnostics, and refinement is typically needed.
+:::
+
+:::
+
+---
 
 ## Summary
 
@@ -786,6 +818,15 @@ Residuals are approximately randomly scattered around zero with roughly constant
 
 :::
 
+---
+
+## Quiz 4 {background-color="#003660"}
+
+::: {style="text-align: center; margin-top: 2em; font-size: 1.2em;"}
+Please put away all materials and take out a pencil and your calculator.
+
+Good luck!
+:::
 ---
 
 ## Questions? {background-color="#003660"}
