@@ -28,6 +28,7 @@ library(glmnet)
 
 ::: {style="font-size: 0.90em;"}
 - Check Canvas for up to date grades
+- Please fill out [Course Evaluations](https://my-ucsb.bluera.com/)
 - Final Exam: Tuesday, December 8^th^, 12 PM - 3PM 
      - No MakeUp Exams
 
