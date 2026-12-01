@@ -1,0 +1,360 @@
+---
+title: "Final Formula Sheet"
+subtitle: "PSTAT 126: Linear Regression"
+date: today
+date-format: "[Fall 2026]"
+format:
+  pdf:
+    toc: false
+    geometry: margin=1in
+    fontsize: 11.9pt
+---
+
+## 1. The Simple Linear Regression Model
+
+$$y_i = \beta_0 + \beta_1 x_i + \varepsilon_i, \qquad \varepsilon_i \overset{\text{iid}}{\sim} N(0, \sigma^2)$$
+
+| Symbol | Meaning |
+|:-------|:--------|
+| $y_i$ | Observed response for unit $i$ |
+| $x_i$ | Predictor for unit $i$ |
+| $\beta_0$ | Intercept |
+| $\beta_1$ | Slope|
+| $\varepsilon_i$ | Random error |
+| $\sigma^2$ | Error variance |
+
+**Implied distribution:** Under normality, $\quad Y_i \sim N(\beta_0 + \beta_1 X_i,\ \sigma^2)$
+
+**Model implications:**
+
+$$\mathbb{E}(Y_i) = \beta_0 + \beta_1 X_i \qquad \text{Var}(Y_i) = \sigma^2 \qquad \text{Cov}(Y_i, Y_j) = 0 \text{ for } i \neq j$$
+
+---
+
+## 2. OLS Estimation
+
+### Key Quantities
+
+$$S_{xx} = \sum_{i=1}^n (x_i - \bar{x})^2 = \sum_{i=1}^n x_i^2 - n\bar{x}^2$$
+
+$$S_{xy} = \sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y}) = \sum_{i=1}^n x_i y_i - n\bar{x}\bar{y}$$
+
+### OLS Estimators
+
+$$\widehat{\beta}_1 = \frac{S_{xy}}{S_{xx}} = \frac{\displaystyle\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\displaystyle\sum_{i=1}^n (x_i - \bar{x})^2}$$
+
+$$\widehat{\beta}_0 = \bar{y} - \widehat{\beta}_1\bar{x}$$
+
+### Fitted Values and Residuals
+
+$$\widehat{y}_i = \widehat{\beta}_0 + \widehat{\beta}_1 x_i \qquad e_i = y_i - \widehat{y}_i$$
+
+
+
+
+## 3. Properties of OLS Residuals
+
+$$\sum_{i=1}^n e_i = 0 \qquad \sum_{i=1}^n \widehat{y}_i = \sum_{i=1}^n y_i \qquad \sum_{i=1}^n x_i e_i = 0 \qquad \sum_{i=1}^n \widehat{y}_i e_i = 0$$
+
+The fitted line always passes through $(\bar{x},\ \bar{y})$.
+
+
+
+## 4. Variances of the OLS Estimators
+
+
+
+**Variances:**
+$$\text{Var}(\widehat{\beta}_1) = \frac{\sigma^2}{S_{xx}} \qquad \text{Var}(\widehat{\beta}_0) = \sigma^2\!\left(\frac{1}{n} + \frac{\bar{x}^2}{S_{xx}}\right)$$
+
+
+
+
+## 5. Estimating Error Variance
+
+**Residual Sum of Squares:**
+$$\text{RSS} = \sum_{i=1}^n e_i^2 = \sum_{i=1}^n (y_i - \widehat{y}_i)^2$$
+
+**Mean Square Error (unbiased estimator of $\sigma^2$):**
+$$\widehat{\sigma}^2 = \text{MSE} = \frac{\text{RSS}}{n - 2}, \qquad \mathbb{E}(\widehat{\sigma}^2) = \sigma^2$$
+
+**Residual standard deviation:**
+$$\widehat{\sigma} = \sqrt{\frac{\text{RSS}}{n-2}}$$
+
+**Standard errors:**
+$$\text{SE}(\widehat{\beta}_1) = \frac{\widehat{\sigma}}{\sqrt{S_{xx}}} \qquad \text{SE}(\widehat{\beta}_0) = \widehat{\sigma}\sqrt{\frac{1}{n} + \frac{\bar{x}^2}{S_{xx}}}$$
+
+**MLE of $\sigma^2$ (biased):** $\quad\widehat{\sigma}^2_{\text{MLE}} = \dfrac{\text{RSS}}{n}$
+
+
+
+## 6. Sampling Distributions
+
+**Under the normality assumption** $(\varepsilon_i \overset{iid}{\sim} N(0,\sigma^2))$:
+
+$$\widehat{\beta}_1 \sim N\!\left(\beta_1,\ \frac{\sigma^2}{S_{xx}}\right) \qquad \widehat{\beta}_0 \sim N\!\left(\beta_0,\ \sigma^2\!\left(\frac{1}{n} + \frac{\bar{X}^2}{S_{xx}}\right)\right)$$
+
+$$\frac{\text{RSS}}{\sigma^2} \sim \chi^2_{n-2}$$
+
+**$t$-pivots** (replacing $\sigma^2$ with $\text{MSE}$):
+
+$$\frac{\widehat{\beta}_1 - \beta_1}{(\text{MSE}/S_{xx})^{1/2}} \sim t_{n-2} \qquad \frac{\widehat{\beta}_0 - \beta_0}{\left[\text{MSE}\!\left(\dfrac{1}{n} + \dfrac{\bar{X}^2}{S_{xx}}\right)\right]^{1/2}} \sim t_{n-2}$$
+
+
+
+## 7. Confidence Intervals
+
+**$100(1-\alpha)\%$ CI for $\beta_1$:**
+$$\widehat{\beta}_1 \;\pm\; t_{1-\alpha/2,\; n-2} \cdot \text{SE}(\widehat{\beta}_1)$$
+
+**$100(1-\alpha)\%$ CI for $\beta_0$:**
+$$\widehat{\beta}_0 \;\pm\; t_{1-\alpha/2,\; n-2} \cdot \text{SE}(\widehat{\beta}_0)$$
+
+
+
+## 8. Hypothesis Tests
+
+**Test statistic for $H_0: \beta_1 = \beta_{10}$:**
+$$t^* = \frac{\widehat{\beta}_1 - \beta_{10}}{(\text{MSE}/S_{xx})^{1/2}} \sim t_{n-2} \text{ under } H_0$$
+
+**Test statistic for $H_0: \beta_0 = \beta_{00}$:**
+$$t^* = \frac{\widehat{\beta}_0 - \beta_{00}}{\text{SE}(\widehat{\beta}_0)} \sim t_{n-2} \text{ under } H_0$$
+
+**Decision rules at significance level $\alpha$:**
+
+| Hypotheses | Reject $H_0$ if |
+|:-----------|:----------------|
+| $H_1: \beta_j \neq \beta_{j0}$ (two-sided) | $|t^*| > t_{1-\alpha/2,\; n-2}$ |
+| $H_1: \beta_j > \beta_{j0}$ (right-sided) | $t^* > t_{1-\alpha,\; n-2}$ |
+| $H_1: \beta_j < \beta_{j0}$ (left-sided) | $t^* < -t_{1-\alpha,\; n-2}$ |
+
+
+
+## 9. Prediction Intervals
+
+**Point estimate at a new input $x^*$:**
+$$\widehat{Y}^* = \widehat{\beta}_0 + \widehat{\beta}_1 x^*$$
+
+**Variance of fitted value:**
+$$\text{Var}(\widehat{Y}^*) = \sigma^2\!\left(\frac{1}{n} + \frac{(x^* - \bar{X})^2}{S_{xx}}\right)$$
+
+**$100(1-\alpha)\%$ CI for mean response** $E(Y \mid X = x^*)$:
+$$\widehat{Y}^* \;\pm\; t_{1-\alpha/2,\; n-2}\sqrt{\text{MSE}\!\left(\frac{1}{n} + \frac{(x^*-\bar{X})^2}{S_{xx}}\right)}$$
+
+**$100(1-\alpha)\%$ Prediction interval** for a new individual $Y^*$:
+$$\widehat{Y}^* \;\pm\; t_{1-\alpha/2,\; n-2}\sqrt{\text{MSE}\!\left(1 + \frac{1}{n} + \frac{(x^*-\bar{X})^2}{S_{xx}}\right)}$$
+
+
+
+## 10. Analysis of Variance (ANOVA)
+
+**Sums of squares decomposition:** $\quad\text{SST} = \text{SSR} + \text{SSE}$
+
+$$\text{SST} = \sum_{i=1}^n (Y_i - \bar{Y})^2 \qquad \text{SSR} = \sum_{i=1}^n (\widehat{Y}_i - \bar{Y})^2 = \widehat{\beta}_1^2\, S_{xx} \qquad \text{SSE} = \sum_{i=1}^n (Y_i - \widehat{Y}_i)^2$$
+\newpage
+**ANOVA Table:**
+
+| Source | df | SS | MS | $\mathbb{E}(\text{MS})$ |
+|:-------|:--:|:--:|:--:|:------------------------|
+| Model  | $1$   | SSR | $\text{MSR} = \text{SSR}/1$ | $\sigma^2 + \beta_1^2 S_{xx}$ |
+| Error  | $n-2$ | SSE | $\text{MSE} = \text{SSE}/(n-2)$ | $\sigma^2$ |
+| Total  | $n-1$ | SST | | |
+
+**F-statistic for $H_0: \beta_1 = 0$:**
+$$F^* = \frac{\text{MSR}}{\text{MSE}} = \frac{\text{SSR}/1}{\text{SSE}/(n-2)} \;\overset{H_0}{\sim}\; F(1,\; n-2)$$
+
+Reject $H_0$ if $F^* > F(1-\alpha;\; 1,\; n-2)$.
+
+**Connection to the $t$-test:** $\quad F^* = (t^*)^2$
+
+
+
+## 11. R^2^
+
+$$R^2 = \frac{\text{SSR}}{\text{SST}} = 1 - \frac{\text{SSE}}{\text{SST}} \;\in\; [0, 1]$$
+
+## 12. F Test for Lack of Fit
+
+*Requires replicated observations (multiple $Y$ values at the same $X$).*
+
+**Notation:** $c$ = number of distinct $X$ values; $n_j$ = replicates at group $j$; $\bar{Y}_j$ = group mean.
+
+$$\text{SSPE} = \sum_{j=1}^c \sum_{i=1}^{n_j} (Y_{ij} - \bar{Y}_j)^2, \qquad df_{PE} = n - c$$
+
+$$\text{SSLF} = \sum_{j=1}^c n_j(\bar{Y}_j - \widehat{Y}_j)^2, \qquad df_{LF} = c - 2$$
+
+$$\text{SSE}(R) = \text{SSPE} + \text{SSLF}$$
+
+**Lack of Fit F-statistic:**
+$$F^* = \frac{\text{MSLF}}{\text{MSPE}} = \frac{\text{SSLF}/(c-2)}{\text{SSPE}/(n-c)} \;\overset{H_0}{\sim}\; F_{c-2,\; n-c}$$
+
+Reject $H_0$ (reject linearity) if $F^* > F(1-\alpha;\; c-2,\; n-c)$.
+\newpage
+
+**Expanded ANOVA Table:**
+
+| Source | df | SS | MS |
+|:-------|:--:|:--:|:--:|
+| Model | $1$ | SSR | MSR |
+| Error | $n-2$ | SSE | MSE |
+| $\quad$ Lack of fit | $c-2$ | SSLF | MSLF |
+| $\quad$ Pure error | $n-c$ | SSPE | MSPE |
+| Total | $n-1$ | SST | |
+
+
+## 13. Multiple Linear Regression Model
+
+**General linear regression model** with $p-1$ predictors and $p$ parameters:
+
+$$Y_i = \beta_0 + \beta_1 X_{i1} + \beta_2 X_{i2} + \cdots + \beta_{p-1} X_{i,p-1} + \epsilon_i, \quad i = 1, \ldots, n$$
+
+**Assumptions:**  $E(\epsilon_i)=0$, $\text{Var}(\epsilon_i)=\sigma^2$; $\epsilon_i \overset{iid}{\sim} N(0,\sigma^2)$ 
+
+**Model implications:** $\quad E(Y_i) = \beta_0 + \beta_1 X_{i1} + \cdots + \beta_{p-1}X_{i,p-1} \qquad \text{Var}(Y_i) = \sigma^2$
+
+
+## 14. Matrix Form of MLR
+
+$$\mathbf{Y}_{n \times 1} = \mathbf{X}_{n \times p}\,\boldsymbol{\beta}_{p \times 1} + \boldsymbol{\epsilon}_{n \times 1}$$
+
+where $\mathbf{X}$ is the **design matrix** with a leading column of 1s:
+
+$$\mathbf{X} = \begin{pmatrix} 1 & X_{11} & \cdots & X_{1,p-1} \\ \vdots & \vdots & \ddots & \vdots \\ 1 & X_{n1} & \cdots & X_{n,p-1} \end{pmatrix}$$
+
+**RSS in matrix form:**
+$$\text{RSS} = (\mathbf{Y} - \mathbf{X}\boldsymbol{\beta})^T(\mathbf{Y} - \mathbf{X}\boldsymbol{\beta})$$
+
+**Normal equations:**
+$$\mathbf{X}^T\mathbf{X}\,\boldsymbol{\beta} = \mathbf{X}^T\mathbf{Y}$$
+
+**LS estimate** (when $\mathbf{X}$ has full column rank):
+$$\mathbf{b} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{Y}$$
+
+**Fitted values and residuals:**
+$$\hat{\mathbf{Y}} = \mathbf{X}\mathbf{b} \qquad \mathbf{e} = \mathbf{Y} - \hat{\mathbf{Y}}$$
+
+**Properties of $\mathbf{b}$** under $E(\boldsymbol{\epsilon})=\mathbf{0}$, $\text{Cov}(\boldsymbol{\epsilon})=\sigma^2\mathbf{I}$:
+
+$$E(\mathbf{b}) = \boldsymbol{\beta} \qquad \text{Cov}(\mathbf{b}) = \sigma^2(\mathbf{X}^T\mathbf{X})^{-1}$$
+
+Under normality: $\;\mathbf{b} \sim N\!\left(\boldsymbol{\beta},\; \sigma^2(\mathbf{X}^T\mathbf{X})^{-1}\right)$
+
+**Standard error of $b_k$:**
+$$SE(b_k) = \sqrt{\text{MSE} \cdot \left[(\mathbf{X}^T\mathbf{X})^{-1}\right]_{kk}}$$
+
+where $\left[(\mathbf{X}^T\mathbf{X})^{-1}\right]_{kk}$ is the $k$-th diagonal entry of $(\mathbf{X}^T\mathbf{X})^{-1}$.
+
+**2×2 matrix inverse:**
+$$\mathbf{A} = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \implies \mathbf{A}^{-1} = \frac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$$
+
+## 15. MLR — ANOVA
+
+**Sums of squares** (same definitions as SLR):
+$$\text{SSTO} = \sum_{i=1}^n (Y_i-\bar{Y})^2 \qquad \text{SSR} = \sum_{i=1}^n (\hat{Y}_i-\bar{Y})^2 \qquad \text{SSE} = \sum_{i=1}^n (Y_i-\hat{Y}_i)^2 = \mathbf{e}^T\mathbf{e}$$
+
+**Degrees of freedom**:
+
+| Source | df |
+|:------:|:--:|
+| Regression | $p - 1$ |
+| Error | $n - p$ |
+| Total | $n - 1$ |
+
+**MLR ANOVA Table:**
+
+| Source | df | SS | MS | $F^*$ |
+|:------:|:--:|:--:|:--:|:-----:|
+| Regression | $p-1$ | SSR | $\text{MSR}=\text{SSR}/(p-1)$ | $\text{MSR}/\text{MSE}$ |
+| Error | $n-p$ | SSE | $\text{MSE}=\text{SSE}/(n-p)$ | |
+| Total | $n-1$ | SSTO | | |
+
+**Estimating $\sigma^2$:**
+$$\text{MSE} = \frac{\text{SSE}}{n-p}, \qquad \hat{\sigma} = \sqrt{\text{MSE}}$$
+
+**Overall F-test** $H_0: \beta_1 = \cdots = \beta_{p-1} = 0$ vs. $H_a$: at least one $\beta_j \neq 0$:
+$$F^* = \frac{\text{MSR}}{\text{MSE}} = \frac{\text{SSR}/(p-1)}{\text{SSE}/(n-p)} \;\overset{H_0}{\sim}\; F(p-1,\; n-p)$$
+
+Reject $H_0$ if $F^* > F(1-\alpha;\; p-1,\; n-p)$.
+
+**$R^2$ and Adjusted $R^2$:**
+$$R^2 = \frac{\text{SSR}}{\text{SSTO}} = 1 - \frac{\text{SSE}}{\text{SSTO}}$$
+
+$$R^2_{\text{adj}} = 1 - \frac{\text{MSE}}{\text{MSTO}} = 1 - \frac{\text{SSE}/(n-p)}{\text{SSTO}/(n-1)} = 1 - (1-R^2)\frac{n-1}{n-p}$$
+
+
+## 16. MLR — Inference on Individual Coefficients
+
+**Sampling distribution:**
+$$\frac{b_k - \beta_k}{SE(b_k)} \sim t_{n-p} $$
+
+**$100(1-\alpha)\%$ CI for $\beta_k$:**
+$$b_k \;\pm\; t_{1-\alpha/2,\; n-p} \cdot SE(b_k)$$
+
+**$t$-test for $H_0: \beta_k = 0$:**
+$$t^* = \frac{b_k}{SE(b_k)}$$
+
+Reject $H_0$ if $|t^*| > t_{1-\alpha/2,\; n-p}$.
+
+## 17. MLR — Confidence and Prediction Intervals
+
+**Point estimate** at a new predictor vector $\mathbf{X}_h = (1,\, X_{h1},\ldots,X_{h,p-1})^T$:
+$$\hat{Y}_h = \mathbf{X}_h^T\mathbf{b}$$
+
+**$100(1-\alpha)\%$ CI for mean response** $E(Y_h)$:
+$$\hat{Y}_h \;\pm\; t_{1-\alpha/2,\; n-p} \cdot SE(\hat{Y}_h)$$
+
+**$100(1-\alpha)\%$ Prediction interval** for a new individual $Y_h^*$:
+$$\hat{Y}_h \;\pm\; t_{1-\alpha/2,\; n-p} \cdot SE(\text{pred})$$
+
+where the prediction standard error combines estimation uncertainty and individual variability:
+$$SE^2(\text{pred}) = \text{MSE} + SE^2(\hat{Y}_h)$$
+
+\newpage
+
+
+## 18. Extra Sum of Squares and Sequential / Partial SS
+
+**Extra sum of squares** (comparing nested models $R \subset F$):
+$$SSR(F) - SSR(R) = SSE(R) - SSE(F)$$
+
+**Extra SS F-test:**
+$$F^* = \frac{(SSE(R) - SSE(F))\,/\,(df_R - df_F)}{SSE(F)\,/\,df_F} \;\overset{H_0}{\sim}\; F_{df_R - df_F,\; df_F}$$
+
+Reject $H_0$ if $F^* > F(1-\alpha;\; df_R - df_F,\; df_F)$.
+
+**Sequential SS (Type I):**
+$$SSR(X_2 \mid X_1) = SSE(X_1) - SSE(X_1,X_2)$$
+$$SSR(X_3 \mid X_1,X_2) = SSE(X_1,X_2) - SSE(X_1,X_2,X_3)$$
+
+SSTO decomposition: $\quad\text{SSTO} = SSR(X_1) + SSR(X_2\mid X_1) + SSR(X_3\mid X_1,X_2) + SSE(X_1,X_2,X_3)$
+
+**Partial SS (Type III):**
+$$SSR(X_k \mid \text{all other } X\text{'s})$$
+
+## 19. Model Selection Criteria
+
+**AIC** *(Akaike Information Criterion)*:
+$$\text{AIC} = n\log\!\left(\frac{SSE}{n}\right) + 2p$$
+
+**BIC** *(Bayesian Information Criterion)*:
+$$\text{BIC} = n\log\!\left(\frac{SSE}{n}\right) + \log(n)\cdot p$$
+\newpage
+
+## 20. Cross-Validation
+
+
+**$k$-fold cross-validation** — partition $n$ observations into $k$ equal folds:
+
+For each fold $j = 1,\ldots,k$: fit on the other $k-1$ folds, compute
+$$\text{MSE}_j = \frac{1}{|j|}\sum_{i \in \text{fold }j}(Y_i - \hat{Y}_i)^2$$
+
+Average across folds:
+$$\text{CV}_{(k)} = \frac{1}{k}\sum_{j=1}^k \text{MSE}_j$$
+
+## 21. LASSO
+
+**LASSO** adds an $\ell_1$ penalty to RSS, shrinking coefficients and setting unimportant ones to exactly zero:
+
+$$\min_{\boldsymbol{\beta}} \sum_{i=1}^n \!\left(y_i - \beta_0 - \sum_{j=1}^p \beta_j x_{ij}\right)^2 + \lambda \sum_{j=1}^p |\beta_j|$$
+
+

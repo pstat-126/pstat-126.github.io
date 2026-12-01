@@ -84,6 +84,8 @@ website:
             href: exams/midterm-formula-sheet.qmd
           - text: "Final"
             href: exams/final.qmd
+          - text: "Final Formula Sheet"
+            href: exams/final-formula-sheet.qmd
 
   page-footer:
     left: "© 2026, PSTAT 126 — University of California, Santa Barbara"
