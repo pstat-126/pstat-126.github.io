@@ -1,0 +1,854 @@
+---
+title: "Lecture 19: Final Review"
+subtitle: "PSTAT 126: Linear Regression"
+author: "Annie Adams"
+institute: "UC Santa Barbara"
+date: "12/02/2026"
+format:
+  revealjs:
+    theme: [default, ../styles.scss]
+    slide-number: true
+    preview-links: auto
+    footer: "PSTAT 126 — Fall 2026 · UC Santa Barbara"
+    logo: ""
+    chalkboard: true
+    title-slide-attributes:
+      data-background-color: "#003660"
+---
+
+```{r}
+#| include: false
+library(countdown)
+```
+
+## Course Reminders
+
+::: {style="font-size: 0.90em;"}
+- **Final Exam:** Tuesday, December 8^th^, 12 PM – 3 PM
+  - Covers Lectures 1–18 (comprehensive)
+  - Bring a charged calculator and your Access Card
+  - Formula sheet will be provided
+- Please fill out [Course Evaluations](https://my-ucsb.bluera.com/) if you haven't already
+- No more office hours after Thursday — check Canvas for any updates
+:::
+
+---
+## Quiz 3 Review {background-color="#003660"}
+
+
+## Course Review {background-color="#003660"}
+
+---
+
+## Simple Linear Regression {background-color="#003660"}
+
+---
+
+## SLR Model and OLS Estimation {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+The **simple linear regression model** assumes a linear relationship between a single predictor $X$ and response $Y$:
+
+$$Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i, \qquad \varepsilon_i \overset{iid}{\sim} N(0, \sigma^2)$$
+
+**Ordinary Least Squares** chooses $\widehat\beta_0$ and $\widehat\beta_1$ to minimize the residual sum of squares $\sum (Y_i - \hat Y_i)^2$. The closed-form solution is:
+
+$$\widehat{\beta}_1 = \frac{S_{xy}}{S_{xx}} \qquad \widehat{\beta}_0 = \bar{y} - \widehat{\beta}_1 \bar{x}$$
+
+The fitted line always passes through $(\bar{x}, \bar{y})$.
+
+**Interpretation:** $\widehat\beta_1$ is the estimated change in the mean of $Y$ for a one-unit increase in $X$.
+
+ $\widehat\beta_0$ is the estimated mean response when $X = 0$ (meaningful only if 0 is in the range of the data).
+
+:::
+
+---
+
+## Properties of OLS Estimators
+
+::: {style="font-size: 0.72em;"}
+
+Under the SLR model assumptions, OLS estimators have four key properties:
+
+**1. Linearity:** $\widehat\beta_0$ and $\widehat\beta_1$ are linear combinations of $Y_1, \ldots, Y_n$ with weights that depend only on $x$.
+
+**2. Unbiasedness:** $E(\widehat\beta_0) = \beta_0$ and $E(\widehat\beta_1) = \beta_1$ — the estimators are correct on average.
+
+**3. Known variances:** The exact sampling variability of the estimators is:
+$$\text{Var}(\widehat\beta_1) = \frac{\sigma^2}{S_{xx}} \qquad \text{Var}(\widehat\beta_0) = \sigma^2\!\left(\frac{1}{n} + \frac{\bar{x}^2}{S_{xx}}\right)$$
+
+**4. Gauss-Markov (BLUE):** Among all **l**inear **u**nbiased **e**stimators, OLS has the smallest variance — it is the **B**est **L**inear **U**nbiased **E**stimator.
+
+
+:::
+
+---
+
+## Residuals and Estimating $\sigma^2$ 
+
+::: {style="font-size: 0.52em;"}
+
+**Residuals** are the observed minus fitted values: $e_i = Y_i - \widehat{Y}_i$. They are our best proxy for the unobservable errors $\varepsilon_i$.
+
+OLS residuals satisfy five properties:
+
+-  $\sum e_i = 0$
+-  $\sum \widehat{y}_i = \sum y_i$
+-  $\sum x_i e_i = 0$
+-  $\sum \widehat{y}_i e_i = 0$
+-  the fitted line passes through $(\bar x, \bar y)$.
+
+We estimate the error variance $\sigma^2$ using the **mean squared error**:
+
+$$\widehat\sigma^2 = \text{MSE} = \frac{\text{SSE}}{n-2} = \frac{\sum e_i^2}{n-2}$$
+
+MSE is unbiased: $E(\text{MSE}) = \sigma^2$. We divide by $n - 2$ because two parameters ($\beta_0, \beta_1$) were estimated. Plugging MSE into the variance formulas gives the standard errors $SE(\widehat\beta_0)$ and $SE(\widehat\beta_1)$.
+
+:::
+
+---
+
+## Inference: $t$-Tests and Confidence Intervals {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+Under normality, the OLS estimators follow $t$-distributions after standardizing with the estimated standard error:
+
+$$\frac{\widehat\beta_1 - \beta_1}{SE(\widehat\beta_1)} \sim t_{n-2}$$
+
+This gives us two inferential tools:
+
+**Hypothesis test** for $H_0: \beta_1 = 0$ : Tells us if $X$ has a linear relationship with $Y$?
+$$t^* = \frac{\widehat\beta_1}{SE(\widehat\beta_1)}, \quad \text{reject } H_0 \text{ if } |t^*| > t_{1-\alpha/2,\, n-2}$$
+
+**Confidence interval** for $\beta_1$:
+$$\widehat\beta_1 \pm t_{1-\alpha/2,\, n-2} \cdot SE(\widehat\beta_1)$$
+
+A CI captures our uncertainty about where the true slope lies. Rejecting $H_0$ is equivalent to 0 falling outside the 95% CI.
+
+:::
+
+---
+
+## CI for Mean Response vs. Prediction Interval {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+Both intervals are centered at $\widehat{Y}^* = \widehat\beta_0 + \widehat\beta_1 x^*$, but they answer different questions.
+
+**CI for $E(Y \mid X = x^*)$** — how precisely do we know the *mean* response at $x^*$?
+
+$$\widehat{Y}^* \pm t_{1-\alpha/2,\,n-2} \sqrt{\text{MSE}\!\left(\frac{1}{n} + \frac{(x^* - \bar{x})^2}{S_{xx}}\right)}$$
+
+**Prediction interval for a new $Y^*$** — where will a *single future observation* at $x^*$ fall?
+
+$$\widehat{Y}^* \pm t_{1-\alpha/2,\,n-2} \sqrt{\text{MSE}\!\left(1 + \frac{1}{n} + \frac{(x^* - \bar{x})^2}{S_{xx}}\right)}$$
+
+The extra $+1$ under the radical accounts for individual variability around the mean, so the **PI is always wider** than the CI. Both intervals widen as $x^*$ moves away from $\bar{x}$.
+
+:::
+
+---
+
+## ANOVA and $R^2$ {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+The **ANOVA decomposition** partitions total variability into explained and unexplained parts:
+
+$$\underbrace{\text{SST}}_{n-1} = \underbrace{\text{SSR}}_{1} + \underbrace{\text{SSE}}_{n-2}$$
+
+The **overall F-test** tests $H_0: \beta_1 = 0$ using the ratio of explained to unexplained mean squares:
+
+$$F^* = \frac{\text{MSR}}{\text{MSE}} = \frac{\text{SSR}/1}{\text{SSE}/(n-2)} \overset{H_0}{\sim} F_{1,\,n-2}$$
+
+
+**$R^2$** measures the proportion of variability in $Y$ explained by the linear relationship with $X$:
+
+$$R^2 = \frac{\text{SSR}}{\text{SST}} = 1 - \frac{\text{SSE}}{\text{SST}} \in [0, 1]$$
+
+
+:::
+
+---
+
+## Model Diagnostics {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+Regression inference is only valid when the model assumptions hold. We check them with **residual plots** after fitting the model.
+
+| Plot | Assumption checked | Violation |
+|:-----|:------------------|:---------|
+| Residuals vs. $X$ (or $\hat Y$) | Linearity | Curve or pattern |
+| Residuals vs. $X$ (or $\hat Y$) | Constant variance | Fan / megaphone shape |
+| Normal Q-Q | Normality of errors | Points diverge from diagonal |
+| Scale-location | Constant variance | Trend in $\sqrt{|e_i|}$ |
+
+Violations suggest remedies: a **nonlinear pattern** → transform a predictor or add a polynomial term; a **fan shape** → transform $Y$ (e.g., $\log Y$).
+
+Diagnostics must be checked *before* drawing conclusions because a model that violates assumptions produces unreliable tests and intervals.
+
+:::
+
+---
+
+## Lack of Fit Test {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+When we have **replicated observations** (multiple $Y$ values at the same $X$), we can formally test whether the linear model fits, decomposing SSE into two parts:
+
+$$\text{SSE} = \underbrace{\text{SSPE}}_{\text{pure error}} + \underbrace{\text{SSLF}}_{\text{lack of fit}}$$
+
+- **SSPE** measures within-group variability (variability that no model can explain)
+- **SSLF** measures how far group means deviate from the fitted line
+
+**The test:**
+$$F^* = \frac{\text{SSLF}/(c-2)}{\text{SSPE}/(n-c)} \overset{H_0}{\sim} F_{c-2,\,n-c}$$
+
+where $c$ is the number of distinct $X$ values. A large $F^*$ means the linear model does *not* adequately describe the data and therefore the relationship between $X$ and $E(Y)$ is nonlinear.
+
+:::
+
+---
+
+##  Multiple Linear Regression {background-color="#003660"}
+
+---
+
+## MLR Model and Interpretation {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+**Multiple linear regression** extends SLR to $p - 1$ predictors:
+
+$$Y_i = \beta_0 + \beta_1 X_{i1} + \beta_2 X_{i2} + \cdots + \beta_{p-1} X_{i,p-1} + \varepsilon_i$$
+
+The key interpretation change from SLR: each slope $\beta_j$ is the expected change in $Y$ for a one-unit increase in $X_j$ **holding all other predictors fixed**. This "partial" interpretation is what allows us isolate the effect of each variable while controlling for the others.
+
+The design matrix $\mathbf{X}$ stacks all predictor values (with a leading column of 1s), and the OLS estimator in matrix form is:
+
+$$\mathbf{b} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{Y}$$
+
+This has the same properties as in SLR: unbiased, minimum variance (Gauss-Markov), and $\text{Cov}(\mathbf{b}) = \sigma^2 (\mathbf{X}^T\mathbf{X})^{-1}$.
+
+:::
+
+---
+
+## MLR ANOVA and Adjusted $R^2$ {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+The ANOVA decomposition and overall F-test extend directly to MLR, now with $p - 1$ predictors:
+
+$$F^* = \frac{\text{SSR}/(p-1)}{\text{SSE}/(n-p)} \overset{H_0}{\sim} F_{p-1,\, n-p}$$
+
+This tests $H_0: \beta_1 = \cdots = \beta_{p-1} = 0$ — that *none* of the predictors are linearly related to $Y$.
+
+**The problem with $R^2$ in MLR:** Adding any predictor, no matter how useless, can only increase $R^2$. It is not a reliable tool for model comparison.
+
+**Adjusted $R^2$** penalizes for model complexity:
+
+$$R^2_{\text{adj}} = 1 - \frac{\text{SSE}/(n-p)}{\text{SST}/(n-1)} = 1 - (1 - R^2)\frac{n-1}{n-p}$$
+
+It can *decrease* when a predictor adds less explanatory power than it costs in degrees of freedom.
+
+:::
+
+---
+
+## Extra Sum of Squares and Partial F-Test {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+Often we want to test whether a **subset of predictors** is worth including, after already having other predictors in the model. We compare a **full model** to a **reduced model** using the extra sum of squares:
+
+$$\text{Extra SS} = \text{SSE}(R) - \text{SSE}(F)$$
+
+This measures the additional variability explained when we add the new predictors to the reduced model.
+
+**Partial F-test:**
+$$F^* = \frac{(\text{SSE}(R) - \text{SSE}(F))\,/\,(df_R - df_F)}{\text{SSE}(F)\,/\,df_F}$$
+
+A significant $F^*$ means the extra predictors *collectively* improve the fit beyond what the reduced model already explains. 
+
+:::
+
+---
+
+## MLR Inference: Individual Tests and Intervals {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+**Individual $t$-tests** test whether each predictor contributes after controlling for all others. The test statistic and CI have the same form as SLR, but now use $n - p$ degrees of freedom:
+
+$$t^* = \frac{b_k}{SE(b_k)} \sim t_{n-p} \qquad SE(b_k) = \sqrt{\text{MSE} \cdot [(\mathbf{X}^T\mathbf{X})^{-1}]_{kk}}$$
+
+**CI and PI at a new predictor vector $\mathbf{X}_h$:** The point estimate is $\hat{Y}_h = \mathbf{X}_h^T \mathbf{b}$.
+
+$$\text{CI for } E(Y_h): \quad \hat{Y}_h \pm t_{1-\alpha/2,\,n-p} \cdot SE(\hat{Y}_h)$$
+
+$$\text{PI for new } Y_h^*: \quad \hat{Y}_h \pm t_{1-\alpha/2,\,n-p} \cdot \sqrt{\text{MSE} + SE^2(\hat{Y}_h)}$$
+
+The same logic as SLR applies: the PI is always wider because it accounts for individual variability on top of estimation uncertainty.
+
+:::
+
+---
+
+## Variable Selection {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+With $p - 1$ predictors, there are $2^{p-1}$ possible subsets. We need principled criteria to compare them. All of the following penalize for model complexity:
+
+**AIC** (Akaike): $\;\text{AIC} = n\log(\text{SSE}/n) + 2p$ — penalizes each parameter by 2.
+
+**BIC** (Bayesian): $\;\text{BIC} = n\log(\text{SSE}/n) + \log(n) \cdot p$ — heavier penalty; tends to pick simpler models.
+
+**Stepwise selection** uses these criteria to search through models automatically.  Forward sections starts with the intercept and adds one variable at a time, backward selection starts with all predictors and removes one at a time. Stepwise is fast but searches a path, not all $2^{p-1}$ models. 
+
+**Exhaustive search** (`regsubsets`) evaluates all subsets but becomes infeasible for large $p$.
+
+A key caution: stepwise results are unstable. Small data changes can flip which variables are selected. When methods agree, the evidence is stronger.
+
+:::
+
+---
+
+## Cross-Validation {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+All of AIC, BIC, and adjusted $R^2$ estimate prediction error from the training data. **Cross-validation** directly estimates out-of-sample performance by holding out data.
+
+**$k$-fold CV procedure:**
+
+1. Randomly split the $n$ observations into $k$ equal folds
+2. For each fold $j$: train on the other $k-1$ folds, predict the held-out fold
+3. Compute $\text{MSE}_j = \frac{1}{|j|}\sum_{i \in \text{fold }j}(Y_i - \hat Y_i)^2$
+4. Average: $\;\text{CV}_{(k)} = \frac{1}{k}\sum_{j=1}^k \text{MSE}_j$
+
+Select the model with the **lowest CV MSE**. The standard choice is $k = 5$ or $k = 10$.
+
+:::
+
+---
+
+## LASSO {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+Stepwise and exhaustive selection make hard in-or-out decisions. **LASSO** (Least Absolute Shrinkage and Selection Operator) offers a continuous alternative by ading an $\ell_1$ penalty to the RSS objective,
+
+$$\min_{\boldsymbol\beta} \sum_{i=1}^n \!\left(y_i - \beta_0 - \sum_j \beta_j x_{ij}\right)^2 + \lambda \sum_{j=1}^p |\beta_j|$$
+
+which simultaneously **shrinks** all coefficients toward zero and sets unimportant ones to **exactly zero**, performing estimation and selection in one step.
+
+The tuning parameter $\lambda$ controls the strength of the penalty: $\lambda = 0$ gives OLS; $\lambda \to \infty$ sets all slopes to zero. $\lambda$ is chosen by cross-validation.
+
+A key practical advantage: LASSO scales to large $p$ where exhaustive search is infeasible, and its coefficient path (how estimates shrink as $\lambda$ increases) reveals which predictors are most important.
+
+:::
+
+
+
+---
+
+## MLR Model Setup {background-color="#003660"}
+
+---
+
+## Practice: MLR Interpretation and Matrix Calculation {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+Researchers model a student's exam score ($Y$) using hours studied ($X_1$) and hours slept the night before ($X_2$). They fit:
+
+$$\widehat{Y} = 30 + 5X_1 + 4X_2$$
+
+on $n = 25$ students, with $\widehat{\sigma}^2 = \text{MSE} = 16$.
+
+The design matrix for three students is:
+
+$$\mathbf{X} = \begin{pmatrix} 1 & 3 & 7 \\ 1 & 5 & 6 \\ 1 & 4 & 8 \end{pmatrix} \qquad \mathbf{X}^T\mathbf{X} = \begin{pmatrix} 3 & 12 & 21 \\ 12 & 50 & 83 \\ 21 & 83 & 149 \end{pmatrix} \qquad (\mathbf{X}^T\mathbf{X})^{-1}_{33} = 0.25$$
+
+**(a)** Interpret $\widehat{\beta}_1 = 5$ in context.
+
+**(b)** Predict the score for a student who studies 4 hours and sleeps 7 hours.
+
+**(c)** Compute $SE(b_2)$.
+
+**(d)** Construct a 95% CI for $\beta_2$. Use $t_{0.975,\,22} = 2.074$.
+
+:::
+
+```{r}
+#| echo: false
+#| eval: true
+countdown::countdown(
+  minutes = 6,
+  play_sound = TRUE,
+  color_border              = "#FEBC11",
+  color_text                = "#003660",
+  color_running_background  = "#003660",
+  color_running_text        = "#FFFFFF",
+  color_finished_background = "#FEBC11",
+  color_finished_text       = "#003660",
+  font_size = "2em"
+)
+```
+
+---
+
+## Solution: MLR Interpretation and Matrix Calculation {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+**(a)** Holding hours slept fixed, each additional hour studied is associated with a 5-point increase in predicted exam score, on average.
+
+::: {.fragment}
+**(b)** $\widehat{Y} = 30 + 5(4) + 4(7) = 30 + 20 + 28 = \mathbf{78}$ points
+:::
+
+::: {.fragment}
+**(c)** $SE(b_2) = \sqrt{\text{MSE} \cdot [(\mathbf{X}^T\mathbf{X})^{-1}]_{33}} = \sqrt{16 \times 0.25} = \sqrt{4} = \mathbf{2.0}$
+:::
+
+::: {.fragment}
+**(d)** $\widehat{\beta}_2 \pm t_{0.975,\,22} \cdot SE(b_2) = 4 \pm 2.074(2.0) = 4 \pm 4.148 = \mathbf{(-0.148,\ 8.148)}$
+
+Since the interval contains 0, we do not have significant evidence at $\alpha = 0.05$ that $\beta_2 \neq 0$ after controlling for study hours.
+:::
+
+:::
+
+---
+
+## MLR ANOVA {background-color="#003660"}
+
+---
+
+## Practice: MLR ANOVA Table and F-Test {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+A researcher fits an MLR model with $p - 1 = 3$ predictors on $n = 30$ observations. The partial ANOVA table is:
+
+| Source | df | SS | MS | F |
+|:-------|:--:|---:|:--:|:-:|
+| Regression | ? | 540 | ? | ? |
+| Error | ? | 180 | ? | |
+| Total | ? | ? | | |
+
+Critical value: $F(0.95;\; 3,\; 26) = 2.98$.
+
+**(a)** Fill in all missing values in the ANOVA table.
+
+**(b)** Compute $R^2$ and adjusted $R^2$.
+
+**(c)** State the hypotheses and conclusion of the overall F-test at $\alpha = 0.05$.
+
+:::
+
+```{r}
+#| echo: false
+#| eval: true
+countdown::countdown(
+  minutes = 5,
+  play_sound = TRUE,
+  color_border              = "#FEBC11",
+  color_text                = "#003660",
+  color_running_background  = "#003660",
+  color_running_text        = "#FFFFFF",
+  color_finished_background = "#FEBC11",
+  color_finished_text       = "#003660",
+  font_size = "2em"
+)
+```
+
+---
+
+## Solution: MLR ANOVA Table and F-Test {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+**(a)** Completed ANOVA table: $p - 1 = 3$, error $df = n - p = 30 - 4 = 26$, Total $df = 29$
+
+| Source | df | SS | MS | F |
+|:-------|:--:|---:|:--:|:-:|
+| Regression | 3 | 540 | 180 | 26.0 |
+| Error | 26 | 180 | 6.92 | |
+| Total | 29 | 720 | | |
+
+::: {.fragment}
+**(b)**
+$$R^2 = \frac{540}{720} = 0.75 \qquad R^2_{\text{adj}} = 1 - \frac{180/26}{720/29} = 1 - \frac{6.923}{24.828} = 1 - 0.279 = \mathbf{0.721}$$
+:::
+
+::: {.fragment}
+**(c)** $H_0: \beta_1 = \beta_2 = \beta_3 = 0$ vs. $H_a$: at least one $\beta_j \neq 0$.
+
+$F^* = 26.0 > 2.98$, so we **reject $H_0$**. At least one predictor has a significant linear relationship with the response.
+:::
+
+:::
+
+---
+
+## Extra Sum of Squares {background-color="#003660"}
+
+---
+
+## Practice: Partial F-Test {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+A biologist fits two nested models predicting plant height ($Y$) from soil nutrients. The full model includes $X_1$ (nitrogen), $X_2$ (phosphorus), and $X_3$ (potassium) with $n = 40$ observations.
+
+$$\text{Full model: } SSE(X_1,X_2,X_3) = 220, \quad df = 36$$
+$$\text{Reduced model: } SSE(X_1) = 310, \quad df = 38$$
+
+Critical value: $F(0.95;\; 2,\; 36) = 3.26$.
+
+**(a)** State the hypotheses being tested.
+
+**(b)** Compute the extra sum of squares and its degrees of freedom.
+
+**(c)** Compute the partial F-statistic and state your conclusion.
+
+:::
+
+```{r}
+#| echo: false
+#| eval: true
+countdown::countdown(
+  minutes = 5,
+  play_sound = TRUE,
+  color_border              = "#FEBC11",
+  color_text                = "#003660",
+  color_running_background  = "#003660",
+  color_running_text        = "#FFFFFF",
+  color_finished_background = "#FEBC11",
+  color_finished_text       = "#003660",
+  font_size = "2em"
+)
+```
+
+---
+
+## Solution: Partial F-Test {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+**(a)** $H_0: \beta_2 = \beta_3 = 0$ (phosphorus and potassium add nothing beyond nitrogen) vs. $H_a$: at least one is nonzero.
+
+::: {.fragment}
+**(b)** Extra SS $= SSE(X_1) - SSE(X_1,X_2,X_3) = 310 - 220 = 90$
+
+Extra $df = 38 - 36 = 2$
+:::
+
+::: {.fragment}
+**(c)** $$F^* = \frac{(SSE(R) - SSE(F))/2}{SSE(F)/36} = \frac{90/2}{220/36} = \frac{45}{6.11} = 7.36$$
+
+Since $F^* = 7.36 > 3.26$, we **reject $H_0$**. After accounting for nitrogen, phosphorus and potassium together provide significant additional explanatory power.
+:::
+
+:::
+
+---
+
+## Confidence and Prediction Intervals in MLR {background-color="#003660"}
+
+---
+
+## Practice: CI and PI in MLR {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+A real estate model predicts log house price ($Y$) from square footage ($X_1$, thousands) and number of bedrooms ($X_2$). With $n = 50$, $p = 3$:
+
+$$\widehat{Y}_h = \mathbf{X}_h^T \mathbf{b} = 4.80 \qquad SE(\widehat{Y}_h) = 0.08 \qquad \text{MSE} = 0.0225$$
+
+Critical value: $t_{0.975,\,47} = 2.012$.
+
+**(a)** Compute a 95% **CI for the mean** log price of all homes with these characteristics.
+
+**(b)** Compute a 95% **prediction interval** for the log price of a single new home.
+
+**(c)** Why is the prediction interval always wider than the confidence interval?
+
+:::
+
+```{r}
+#| echo: false
+#| eval: true
+countdown::countdown(
+  minutes = 5,
+  play_sound = TRUE,
+  color_border              = "#FEBC11",
+  color_text                = "#003660",
+  color_running_background  = "#003660",
+  color_running_text        = "#FFFFFF",
+  color_finished_background = "#FEBC11",
+  color_finished_text       = "#003660",
+  font_size = "2em"
+)
+```
+
+---
+
+## Solution: CI and PI in MLR {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+**(a)** $SE(\widehat{Y}_h) = 0.08$
+
+$$\widehat{Y}_h \pm t_{0.975,\,47} \cdot SE(\widehat{Y}_h) = 4.80 \pm 2.012(0.08) = 4.80 \pm 0.161 = \mathbf{(4.639,\ 4.961)}$$
+
+::: {.fragment}
+**(b)** $SE(\text{pred}) = \sqrt{\text{MSE} + SE^2(\widehat{Y}_h)} = \sqrt{0.0225 + 0.0064} = \sqrt{0.0289} = 0.17$
+
+$$\widehat{Y}_h \pm t_{0.975,\,47} \cdot SE(\text{pred}) = 4.80 \pm 2.012(0.17) = 4.80 \pm 0.342 = \mathbf{(4.458,\ 5.142)}$$
+:::
+
+::: {.fragment}
+**(c)** The PI accounts for two sources of uncertainty: (1) uncertainty in estimating the mean response $E(Y_h)$ and (2) the natural variability of an individual observation around the mean. The CI only reflects source (1), so the PI is always wider.
+:::
+
+:::
+
+---
+
+## Variable Selection {background-color="#003660"}
+
+---
+
+## Practice: AIC, BIC, and Stepwise Selection {.smaller}
+
+::: {style="font-size: 0.72em;"}
+
+A researcher fits six candidate MLR models on $n = 50$ observations and records the SSE and number of parameters $p$ for each.
+
+| Model | $p$ | SSE |
+|:------|:---:|----:|
+| $X_1$ | 2 | 480 |
+| $X_1, X_2$ | 3 | 420 |
+| $X_1, X_2, X_3$ | 4 | 390 |
+| $X_1, X_2, X_3, X_4$ | 5 | 385 |
+| $X_1, X_2, X_4$ | 4 | 395 |
+| $X_2, X_3$ | 3 | 460 |
+
+**(a)** Using the formula $\text{AIC} = n\log(SSE/n) + 2p$, compute AIC for all six models and identify the best.
+
+**(b)** Why might BIC select a simpler model than AIC? ($\log(50) \approx 3.91$)
+
+**(c)** A backward stepwise procedure starts with all four predictors and uses AIC. It considers removing one variable at a time — from part (a), which variable would it drop first?
+
+:::
+
+```{r}
+#| echo: false
+#| eval: true
+countdown::countdown(
+  minutes = 6,
+  play_sound = TRUE,
+  color_border              = "#FEBC11",
+  color_text                = "#003660",
+  color_running_background  = "#003660",
+  color_running_text        = "#FFFFFF",
+  color_finished_background = "#FEBC11",
+  color_filled_background   = "#FEBC11",
+  color_finished_text       = "#003660",
+  font_size = "2em"
+)
+```
+
+---
+
+## Solution: AIC, BIC, and Stepwise Selection {.smaller}
+
+::: {style="font-size: 0.65em;"}
+
+**(a)** $\text{AIC} = 50\log(SSE/50) + 2p$:
+
+| Model | $p$ | SSE | AIC |
+|:------|:---:|----:|----:|
+| $X_1$ | 2 | 480 | $50\log(9.60) + 4 = 112.7$ |
+| $X_1, X_2$ | 3 | 420 | $50\log(8.40) + 6 = 108.8$ |
+| **$X_1, X_2, X_3$** | **4** | **390** | **$50\log(7.80) + 8 = 108.5$** |
+| $X_1, X_2, X_3, X_4$ | 5 | 385 | $50\log(7.70) + 10 = 109.9$ |
+| $X_1, X_2, X_4$ | 4 | 395 | $50\log(7.90) + 8 = 108.8$ |
+| $X_2, X_3$ | 3 | 460 | $50\log(9.20) + 6 = 113.6$ |
+
+Best model by AIC: **$X_1, X_2, X_3$** (AIC = 108.5).
+
+::: {.fragment}
+**(b)** BIC replaces the $2p$ penalty with $\log(n) \cdot p = 3.91p$. The larger penalty penalizes additional parameters more heavily, favoring simpler models.
+:::
+
+::: {.fragment}
+**(c)** Starting from the full model $\{X_1, X_2, X_3, X_4\}$ (AIC = 109.9), backward stepwise drops $X_4$ first because removing it gives the model $\{X_1, X_2, X_3\}$ with the lowest AIC (108.5) among the three-predictor subsets.
+:::
+
+:::
+
+---
+
+## Cross-Validation {background-color="#003660"}
+
+---
+
+## Practice: $k$-Fold Cross-Validation {.smaller}
+
+::: {style="font-size: 0.75em;"}
+
+A data analyst evaluates three candidate models using 5-fold cross-validation on a dataset of $n = 100$ observations. The CV MSE from each fold is:
+
+| | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|:--|:------:|:------:|:------:|:------:|:------:|
+| Model A | 12.4 | 11.8 | 13.2 | 10.9 | 12.7 |
+| Model B | 10.1 | 9.8 | 10.5 | 11.2 | 9.4 |
+| Model C | 9.6 | 10.0 | 9.9 | 10.8 | 15.3 |
+
+**(a)** Compute $\text{CV}_{(5)}$ for each model.
+
+**(b)** Which model would you select?
+
+**(c)** Why do we prefer cross-validation over in-sample metrics like $R^2$ for model selection?
+
+:::
+
+```{r}
+#| echo: false
+#| eval: true
+countdown::countdown(
+  minutes = 4,
+  play_sound = TRUE,
+  color_border              = "#FEBC11",
+  color_text                = "#003660",
+  color_running_background  = "#003660",
+  color_running_text        = "#FFFFFF",
+  color_finished_background = "#FEBC11",
+  color_finished_text       = "#003660",
+  font_size = "2em"
+)
+```
+
+---
+
+## Solution: $k$-Fold Cross-Validation {.smaller}
+
+::: {style="font-size: 0.75em;"}
+
+**(a)** Average across folds:
+
+$$\text{CV}_{(5)}^A = \frac{12.4 + 11.8 + 13.2 + 10.9 + 12.7}{5} = \frac{61.0}{5} = \mathbf{12.2}$$
+
+$$\text{CV}_{(5)}^B = \frac{10.1 + 9.8 + 10.5 + 11.2 + 9.4}{5} = \frac{51.0}{5} = \mathbf{10.2}$$
+
+$$\text{CV}_{(5)}^C = \frac{9.6 + 10.0 + 9.9 + 10.8 + 15.3}{5} = \frac{55.6}{5} = \mathbf{11.1}$$
+
+::: {.fragment}
+**(b)** Select **Model B** — it has the lowest CV MSE (10.2).
+:::
+
+::: {.fragment}
+**(c)** In-sample metrics (like $R^2$ or training RSS) are computed on the same data used to fit the model. Adding predictors always reduces training RSS even if they carry no signal. CV estimates how well the model predicts **unseen** observations, which is the quantity we actually care about for prediction.
+:::
+
+:::
+
+---
+
+## LASSO {background-color="#003660"}
+
+---
+
+## Practice: LASSO Concepts and Interpretation {.smaller}
+
+::: {style="font-size: 0.75em;"}
+
+A LASSO regression is fit on a dataset with $p - 1 = 6$ predictors. After selecting $\lambda$ via 10-fold cross-validation, the estimated coefficients are:
+
+| Predictor | OLS estimate | LASSO estimate |
+|:----------|------------:|---------------:|
+| $X_1$ | 3.2 | 2.8 |
+| $X_2$ | 0.4 | 0.0 |
+| $X_3$ | −1.9 | −1.6 |
+| $X_4$ | 0.1 | 0.0 |
+| $X_5$ | 2.5 | 2.1 |
+| $X_6$ | 0.3 | 0.0 |
+
+**(a)** How many predictors did LASSO select? Which were excluded?
+
+**(b)** Compare the LASSO and OLS estimates for $X_1$. What does this illustrate about LASSO?
+
+**(c)** How is $\lambda$ chosen in practice? What happens as $\lambda \to \infty$?
+
+:::
+
+```{r}
+#| echo: false
+#| eval: true
+countdown::countdown(
+  minutes = 4,
+  play_sound = TRUE,
+  color_border              = "#FEBC11",
+  color_text                = "#003660",
+  color_running_background  = "#003660",
+  color_running_text        = "#FFFFFF",
+  color_finished_background = "#FEBC11",
+  color_finished_text       = "#003660",
+  font_size = "2em"
+)
+```
+
+---
+
+## Solution: LASSO Concepts and Interpretation {.smaller}
+
+::: {style="font-size: 0.75em;"}
+
+**(a)** LASSO selected **3 predictors**: $X_1$, $X_3$, and $X_5$. Predictors $X_2$, $X_4$, and $X_6$ were excluded (coefficients set exactly to zero).
+
+::: {.fragment}
+**(b)** The OLS estimate for $X_1$ is 3.2 but LASSO shrinks it to 2.8. This illustrates LASSO's **shrinkage** property: even retained predictors are pulled toward zero, trading a small increase in bias for a reduction in variance.
+:::
+
+::: {.fragment}
+**(c)** $\lambda$ is chosen by cross-validation — typically `cv.glmnet()` fits LASSO across a grid of $\lambda$ values and selects the one minimizing CV MSE.
+
+As $\lambda \to \infty$, the $\ell_1$ penalty dominates and all slope estimates are driven to zero (intercept-only model). As $\lambda \to 0$, LASSO reduces to OLS.
+:::
+
+:::
+
+---
+
+
+
+
+## Good Luck on the Final! {background-color="#003660"}
+
+::: {style="text-align: center; margin-top: 1.5em; font-size: 0.95em;"}
+
+**Final Exam: Tuesday, December 8^th^, 12 PM – 3 PM**
+
+Covers Lectures 1–18. Formula sheet provided. Bring a charged, working calculator and your access card.
+
+Good luck! You got this! 
+
+:::
+
+---
+
+
+## Thank you for a great quarter!  {background-color="#003660"}
+
+Please please please fill out [Course Evaluations](https://my-ucsb.bluera.com/)!!
