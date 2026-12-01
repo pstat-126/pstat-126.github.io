@@ -80,10 +80,8 @@ website:
             href: labs/lab-08.qmd
       - section: "Exams"
         contents:
-          - text: "Midterm"
+          - text: "Midterm Formula Sheet"
             href: exams/midterm-formula-sheet.qmd
-          - text: "Final"
-            href: exams/final.qmd
           - text: "Final Formula Sheet"
             href: exams/final-formula-sheet.qmd
 
