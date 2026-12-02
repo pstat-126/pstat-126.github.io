@@ -465,44 +465,6 @@ Annie Adams
 <p>A key practical advantage: LASSO scales to large <span class="math inline">\(p\)</span> where exhaustive search is infeasible, and its coefficient path (how estimates shrink as <span class="math inline">\(\lambda\)</span> increases) reveals which predictors are most important.</p>
 </div>
 </section>
-<section id="mlr-model-setup" class="slide level2" data-background-color="#003660">
-<h2>MLR Model Setup</h2>
-</section>
-<section id="practice-mlr-interpretation-and-matrix-calculation" class="slide level2 smaller">
-<h2>Practice: MLR Interpretation and Matrix Calculation</h2>
-<div style="font-size: 0.72em;">
-<p>Researchers model a student’s exam score (<span class="math inline">\(Y\)</span>) using hours studied (<span class="math inline">\(X_1\)</span>) and hours slept the night before (<span class="math inline">\(X_2\)</span>). They fit:</p>
-<p><span class="math display">\[\widehat{Y} = 30 + 5X_1 + 4X_2\]</span></p>
-<p>on <span class="math inline">\(n = 25\)</span> students, with <span class="math inline">\(\widehat{\sigma}^2 = \text{MSE} = 16\)</span>.</p>
-<p>The design matrix for three students is:</p>
-<p><span class="math display">\[\mathbf{X} = \begin{pmatrix} 1 &amp; 3 &amp; 7 \\ 1 &amp; 5 &amp; 6 \\ 1 &amp; 4 &amp; 8 \end{pmatrix} \qquad \mathbf{X}^T\mathbf{X} = \begin{pmatrix} 3 &amp; 12 &amp; 21 \\ 12 &amp; 50 &amp; 83 \\ 21 &amp; 83 &amp; 149 \end{pmatrix} \qquad (\mathbf{X}^T\mathbf{X})^{-1}_{33} = 0.25\]</span></p>
-<p><strong>(a)</strong> Interpret <span class="math inline">\(\widehat{\beta}_1 = 5\)</span> in context.</p>
-<p><strong>(b)</strong> Predict the score for a student who studies 4 hours and sleeps 7 hours.</p>
-<p><strong>(c)</strong> Compute <span class="math inline">\(SE(b_2)\)</span>.</p>
-<p><strong>(d)</strong> Construct a 95% CI for <span class="math inline">\(\beta_2\)</span>. Use <span class="math inline">\(t_{0.975,\,22} = 2.074\)</span>.</p>
-</div>
-<div class="cell">
-<div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_2f2faf87" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
-</div>
-</div>
-</section>
-<section id="solution-mlr-interpretation-and-matrix-calculation" class="slide level2 smaller">
-<h2>Solution: MLR Interpretation and Matrix Calculation</h2>
-<div style="font-size: 0.72em;">
-<p><strong>(a)</strong> Holding hours slept fixed, each additional hour studied is associated with a 5-point increase in predicted exam score, on average.</p>
-<div class="fragment">
-<p><strong>(b)</strong> <span class="math inline">\(\widehat{Y} = 30 + 5(4) + 4(7) = 30 + 20 + 28 = \mathbf{78}\)</span> points</p>
-</div>
-<div class="fragment">
-<p><strong>(c)</strong> <span class="math inline">\(SE(b_2) = \sqrt{\text{MSE} \cdot [(\mathbf{X}^T\mathbf{X})^{-1}]_{33}} = \sqrt{16 \times 0.25} = \sqrt{4} = \mathbf{2.0}\)</span></p>
-</div>
-<div class="fragment">
-<p><strong>(d)</strong> <span class="math inline">\(\widehat{\beta}_2 \pm t_{0.975,\,22} \cdot SE(b_2) = 4 \pm 2.074(2.0) = 4 \pm 4.148 = \mathbf{(-0.148,\ 8.148)}\)</span></p>
-<p>Since the interval contains 0, we do not have significant evidence at <span class="math inline">\(\alpha = 0.05\)</span> that <span class="math inline">\(\beta_2 \neq 0\)</span> after controlling for study hours.</p>
-</div>
-</div>
-</section>
 <section id="mlr-anova" class="slide level2" data-background-color="#003660">
 <h2>MLR ANOVA</h2>
 </section>
@@ -551,7 +513,7 @@ Annie Adams
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_7e09771e" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_53b167dd" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -617,7 +579,7 @@ Annie Adams
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_1f9486a7" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_e7eeae35" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -648,7 +610,7 @@ Annie Adams
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_ce401d20" minutes="3" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_785b9343" minutes="3" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -709,7 +671,7 @@ Annie Adams
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_e089a7eb" minutes="5" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_dd58b60b" minutes="5" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -813,7 +775,7 @@ Annie Adams
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_e4b8c124" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_83fbe388" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -885,7 +847,7 @@ Annie Adams
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_dc151fd4" minutes="2" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_a7ced0e3" minutes="2" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
