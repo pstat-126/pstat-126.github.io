@@ -308,51 +308,12 @@ Diagnostics must be checked *before* drawing conclusions because a model that vi
 
 :::
 
----
 
-## Lack of Fit Test {.smaller}
-
-::: {style="font-size: 0.72em;"}
-
-When we have **replicated observations** (multiple $Y$ values at the same $X$), we can formally test whether the linear model fits, decomposing SSE into two parts:
-
-$$\text{SSE} = \underbrace{\text{SSPE}}_{\text{pure error}} + \underbrace{\text{SSLF}}_{\text{lack of fit}}$$
-
-- **SSPE** measures within-group variability (variability that no model can explain)
-- **SSLF** measures how far group means deviate from the fitted line
-
-**The test:**
-$$F^* = \frac{\text{SSLF}/(c-2)}{\text{SSPE}/(n-c)} \overset{H_0}{\sim} F_{c-2,\,n-c}$$
-
-where $c$ is the number of distinct $X$ values. A large $F^*$ means the linear model does *not* adequately describe the data and therefore the relationship between $X$ and $E(Y)$ is nonlinear.
-
-:::
-
----
 
 ##  Multiple Linear Regression {background-color="#003660"}
 
 ---
 
-## MLR Model and Interpretation {.smaller}
-
-::: {style="font-size: 0.72em;"}
-
-**Multiple linear regression** extends SLR to $p - 1$ predictors:
-
-$$Y_i = \beta_0 + \beta_1 X_{i1} + \beta_2 X_{i2} + \cdots + \beta_{p-1} X_{i,p-1} + \varepsilon_i$$
-
-The key interpretation change from SLR: each slope $\beta_j$ is the expected change in $Y$ for a one-unit increase in $X_j$ **holding all other predictors fixed**. This "partial" interpretation is what allows us isolate the effect of each variable while controlling for the others.
-
-The design matrix $\mathbf{X}$ stacks all predictor values (with a leading column of 1s), and the OLS estimator in matrix form is:
-
-$$\mathbf{b} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{Y}$$
-
-This has the same properties as in SLR: unbiased, minimum variance (Gauss-Markov), and $\text{Cov}(\mathbf{b}) = \sigma^2 (\mathbf{X}^T\mathbf{X})^{-1}$.
-
-:::
-
----
 
 ## MLR ANOVA and Adjusted $R^2$ {.smaller}
 
