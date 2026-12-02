@@ -224,7 +224,7 @@ This schedule will be updated as the quarter progresses. Topics, readings, and d
     <tr>
       <td class="date-cell">Wed, Dec 2</td>
       <td class="topic-cell"> Course Wrap Up
-      <td><a class="badge-slide" href="">Slides</a></td>
+      <td><a class="badge-slide" href="slides/lec-19.qmd">Slides</a></td>
 
       <td></td>
       <td></td>

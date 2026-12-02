@@ -160,14 +160,120 @@ Annie Adams
 <ul>
 <li><strong>Final Exam:</strong> Tuesday, December 8<sup>th</sup>, 12 PM – 3 PM
 <ul>
-<li>Covers Lectures 1–18 (comprehensive)</li>
+<li>Covers Lectures 1–18</li>
 <li>Bring a charged calculator and your Access Card</li>
 <li>Formula sheet will be provided</li>
 </ul></li>
 <li>Please fill out <a href="https://my-ucsb.bluera.com/">Course Evaluations</a> if you haven’t already</li>
-<li>No more office hours after Thursday — check Canvas for any updates</li>
+<li>No office hours during finals week</li>
 </ul>
 </div>
+</section>
+<section id="q1-true-or-false" class="slide level2 smaller">
+<h2>Q1: True or False</h2>
+<div style="font-size: 0.72em;">
+<p><strong>(a)</strong> Adding any predictor always increases or leaves unchanged <span class="math inline">\(R^2\)</span>.</p>
+<div class="fragment">
+<p><strong>TRUE.</strong> Since <span class="math inline">\(R^2 = 1 - SSE/SSTO\)</span> and SSTO is fixed, <span class="math inline">\(R^2\)</span> rises whenever SSE falls. Least squares can always set a new coefficient to zero and match the smaller model exactly, so SSE can only stay the same or decrease.</p>
+</div>
+<p><strong>(b)</strong> A predictor non-significant in MLR must also be non-significant in SLR.</p>
+<div class="fragment">
+<p><strong>FALSE.</strong> The <span class="math inline">\(t\)</span>-test in MLR measures the <em>partial</em> effect of <span class="math inline">\(X_2\)</span> holding <span class="math inline">\(X_1\)</span> fixed. If <span class="math inline">\(X_1\)</span> and <span class="math inline">\(X_2\)</span> are correlated, <span class="math inline">\(X_1\)</span> may already explain most of what <span class="math inline">\(X_2\)</span> would explain, making <span class="math inline">\(X_2\)</span> appear non-significant in the full model. In a simple regression of <span class="math inline">\(Y\)</span> on <span class="math inline">\(X_2\)</span> alone, that shared variation is credited to <span class="math inline">\(X_2\)</span> and it may be strongly significant.</p>
+</div>
+<p><strong>(c)</strong> Degrees of freedom for <span class="math inline">\(t\)</span>-tests in MLR is <span class="math inline">\(n - p\)</span>, not <span class="math inline">\(n - 2\)</span>.</p>
+<div class="fragment">
+<p><strong>TRUE.</strong> MLR estimates <span class="math inline">\(p\)</span> parameters <span class="math inline">\((\beta_0, \beta_1, \ldots, \beta_{p-1})\)</span>, leaving <span class="math inline">\(n - p\)</span> degrees of freedom for error. SLR is simply the special case <span class="math inline">\(p = 2\)</span>, giving <span class="math inline">\(df = n - 2\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="q2-sequential-vs.-partial-ss" class="slide level2 smaller">
+<h2>Q2: Sequential vs.&nbsp;Partial SS</h2>
+<div style="font-size: 0.72em;">
+<p><strong>(a)</strong> What is the difference between <span class="math inline">\(SSR(X_2 \mid X_1)\)</span> and <span class="math inline">\(SSR(X_2 \mid X_1, X_3)\)</span>?</p>
+<div class="fragment">
+<p><span class="math inline">\(SSR(X_2 \mid X_1)\)</span> conditions only on <span class="math inline">\(X_1\)</span> and measures how much <span class="math inline">\(X_2\)</span> adds after <span class="math inline">\(X_1\)</span> alone ( sequential (Type I)), where order matters.</p>
+<p><span class="math inline">\(SSR(X_2 \mid X_1, X_3)\)</span> conditions on <em>all other predictors simultaneously</em> and measures <span class="math inline">\(X_2\)</span>’s unique contribution after every other variable is already in the model (partial (Type III)), where order does not matter.</p>
+</div>
+<p><strong>(b)</strong> Given <span class="math inline">\(SSR(X_1) = 620\)</span> and <span class="math inline">\(SSR(X_1, X_2) = 850\)</span>, compute <span class="math inline">\(SSR(X_2 \mid X_1)\)</span>.</p>
+<div class="fragment">
+<p><span class="math display">\[SSR(X_2 \mid X_1) = SSR(X_1, X_2) - SSR(X_1) = 850 - 620 = \mathbf{230}\]</span></p>
+</div>
+</div>
+</section>
+<section id="q3-aic-model-selection" class="slide level2 smaller">
+<h2>Q3: AIC Model Selection</h2>
+<div style="font-size: 0.72em;">
+<p>Three models were fit on the same dataset:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Predictors</th>
+<th style="text-align: center;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: right;">SSE</th>
+<th style="text-align: right;">AIC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">intercept only</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">820</td>
+<td style="text-align: right;">90.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">age (<span class="math inline">\(X_1\)</span>)</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">580</td>
+<td style="text-align: right;">82.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">age + BMI (<span class="math inline">\(X_1, X_2\)</span>)</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">352</td>
+<td style="text-align: right;">72.3</td>
+</tr>
+</tbody>
+</table>
+<p>Which model does AIC select, and why?</p>
+<div class="fragment">
+<p><strong>Model C</strong> (AIC = 72.3). It has the lowest AIC of the three candidates. Even though it is the most complex, the reduction in SSE from adding BMI is large enough to more than offset the additional parameter penalty.</p>
+</div>
+</div>
+</section>
+<section id="q4-partial-f-test" class="slide level2 smaller">
+<h2>Q4: Partial F-Test</h2>
+<div style="font-size: 0.72em;">
+<p>Using the models from Q3, test whether adding BMI (<span class="math inline">\(X_2\)</span>) significantly improves fit beyond age alone. Critical value: <span class="math inline">\(F(0.95;\, 1,\, 22) = 4.30\)</span>.</p>
+<p><strong>(a)</strong> Compute <span class="math inline">\(F^*\)</span>.</p>
+<div class="fragment">
+<p><span class="math display">\[F^* = \frac{(SSE_B - SSE_C)\,/\,(df_B - df_C)}{SSE_C\,/\,df_C} = \frac{(580 - 352)\,/\,1}{352\,/\,22} = \frac{228}{16} = \mathbf{14.25}\]</span></p>
+</div>
+<p><strong>(b)</strong> State your conclusion.</p>
+<div class="fragment">
+<p>Since <span class="math inline">\(F^* = 14.25 &gt; 4.30\)</span>, we <strong>reject</strong> <span class="math inline">\(H_0: \beta_2 = 0\)</span>. There is sufficient evidence at <span class="math inline">\(\alpha = 0.05\)</span> that adding BMI produces a statistically significant improvement in fit beyond age alone.</p>
+</div>
+</div>
+</section>
+<section id="q5-stepwise-selection" class="slide level2 smaller">
+<h2>Q5: Stepwise Selection</h2>
+<div style="font-size: 0.72em;">
+<p>An analyst runs <code>step()</code> in R on a model with predictors <span class="math inline">\(X_1, X_2, X_3, X_4\)</span>.</p>
+<p><strong>(a)</strong> The output begins with the full model <code>Y ~ X1 + X2 + X3 + X4</code> and each row shows the effect of removing one predictor. What direction of stepwise selection is this?</p>
+<div class="fragment">
+<p><strong>Backward selection.</strong> The algorithm starts with the full model and considers removing one predictor at a time.</p>
+</div>
+<p><strong>(b)</strong> At the final step, the current model is <code>Y ~ X1 + X2 + X4</code> with AIC = 89.9. Removing <span class="math inline">\(X_4\)</span> gives AIC = 90.6, removing <span class="math inline">\(X_1\)</span> gives 95.4, removing <span class="math inline">\(X_2\)</span> gives 100.6. What does the algorithm do, and what is the final selected model?</p>
+<div class="fragment">
+<p>Every possible removal raises AIC above 89.9, so the stopping condition is met since no removal improves the criterion. The algorithm returns <strong><code>Y ~ X1 + X2 + X4</code></strong> as the final selected model.</p>
+</div>
+</div>
+</section>
+<section id="course-review" class="slide level2" data-background-color="#003660">
+<h2>Course Review</h2>
 </section>
 <section id="simple-linear-regression" class="slide level2" data-background-color="#003660">
 <h2>Simple Linear Regression</h2>
@@ -401,7 +507,7 @@ Annie Adams
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_405534f4" minutes="6" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_4e8f6ba1" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -469,7 +575,7 @@ Annie Adams
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_7fcaffe6" minutes="5" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_167cef7f" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -530,12 +636,12 @@ Annie Adams
 <p><span class="math display">\[\text{Full model: } SSE(X_1,X_2,X_3) = 220, \quad df = 36\]</span> <span class="math display">\[\text{Reduced model: } SSE(X_1) = 310, \quad df = 38\]</span></p>
 <p>Critical value: <span class="math inline">\(F(0.95;\; 2,\; 36) = 3.26\)</span>.</p>
 <p><strong>(a)</strong> State the hypotheses being tested.</p>
-<p><strong>(b)</strong> Compute the extra sum of squares and its degrees of freedom.</p>
+<p><strong>(b)</strong> Compute the extra sum of squares.</p>
 <p><strong>(c)</strong> Compute the partial F-statistic and state your conclusion.</p>
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_3a9cc5b3" minutes="5" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_d4104d8c" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -545,7 +651,6 @@ Annie Adams
 <p><strong>(a)</strong> <span class="math inline">\(H_0: \beta_2 = \beta_3 = 0\)</span> (phosphorus and potassium add nothing beyond nitrogen) vs.&nbsp;<span class="math inline">\(H_a\)</span>: at least one is nonzero.</p>
 <div class="fragment">
 <p><strong>(b)</strong> Extra SS <span class="math inline">\(= SSE(X_1) - SSE(X_1,X_2,X_3) = 310 - 220 = 90\)</span></p>
-<p>Extra <span class="math inline">\(df = 38 - 36 = 2\)</span></p>
 </div>
 <div class="fragment">
 <p><strong>(c)</strong> <span class="math display">\[F^* = \frac{(SSE(R) - SSE(F))/2}{SSE(F)/36} = \frac{90/2}{220/36} = \frac{45}{6.11} = 7.36\]</span></p>
@@ -564,11 +669,10 @@ Annie Adams
 <p>Critical value: <span class="math inline">\(t_{0.975,\,47} = 2.012\)</span>.</p>
 <p><strong>(a)</strong> Compute a 95% <strong>CI for the mean</strong> log price of all homes with these characteristics.</p>
 <p><strong>(b)</strong> Compute a 95% <strong>prediction interval</strong> for the log price of a single new home.</p>
-<p><strong>(c)</strong> Why is the prediction interval always wider than the confidence interval?</p>
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_63df6063" minutes="5" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_6edf0075" minutes="3" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -577,22 +681,21 @@ Annie Adams
 <div style="font-size: 0.72em;">
 <p><strong>(a)</strong> <span class="math inline">\(SE(\widehat{Y}_h) = 0.08\)</span></p>
 <p><span class="math display">\[\widehat{Y}_h \pm t_{0.975,\,47} \cdot SE(\widehat{Y}_h) = 4.80 \pm 2.012(0.08) = 4.80 \pm 0.161 = \mathbf{(4.639,\ 4.961)}\]</span></p>
+<p>We are 95% confident that the <strong>mean</strong> log price of all homes with these characteristics is between 4.639 and 4.961.</p>
 <div class="fragment">
 <p><strong>(b)</strong> <span class="math inline">\(SE(\text{pred}) = \sqrt{\text{MSE} + SE^2(\widehat{Y}_h)} = \sqrt{0.0225 + 0.0064} = \sqrt{0.0289} = 0.17\)</span></p>
 <p><span class="math display">\[\widehat{Y}_h \pm t_{0.975,\,47} \cdot SE(\text{pred}) = 4.80 \pm 2.012(0.17) = 4.80 \pm 0.342 = \mathbf{(4.458,\ 5.142)}\]</span></p>
-</div>
-<div class="fragment">
-<p><strong>(c)</strong> The PI accounts for two sources of uncertainty: (1) uncertainty in estimating the mean response <span class="math inline">\(E(Y_h)\)</span> and (2) the natural variability of an individual observation around the mean. The CI only reflects source (1), so the PI is always wider.</p>
+<p>We are 95% confident that the log price of a <strong>single new home</strong> with these characteristics will fall between 4.458 and 5.142.</p>
 </div>
 </div>
 </section>
 <section id="variable-selection-1" class="slide level2" data-background-color="#003660">
 <h2>Variable Selection</h2>
 </section>
-<section id="practice-aic-bic-and-stepwise-selection" class="slide level2 smaller">
-<h2>Practice: AIC, BIC, and Stepwise Selection</h2>
+<section id="practice-aic-bic-and-variable-selection" class="slide level2 smaller">
+<h2>Practice: AIC, BIC, and Variable Selection</h2>
 <div style="font-size: 0.72em;">
-<p>A researcher fits six candidate MLR models on <span class="math inline">\(n = 50\)</span> observations and records the SSE and number of parameters <span class="math inline">\(p\)</span> for each.</p>
+<p>A researcher fits four candidate models on <span class="math inline">\(n = 40\)</span> observations (<span class="math inline">\(\log(40) \approx 3.69\)</span>):</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -605,56 +708,40 @@ Annie Adams
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(X_1\)</span></td>
 <td style="text-align: center;">2</td>
-<td style="text-align: right;">480</td>
+<td style="text-align: right;">320</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(X_1, X_2\)</span></td>
 <td style="text-align: center;">3</td>
-<td style="text-align: right;">420</td>
+<td style="text-align: right;">260</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(X_1, X_2, X_3\)</span></td>
 <td style="text-align: center;">4</td>
-<td style="text-align: right;">390</td>
+<td style="text-align: right;">245</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(X_1, X_2, X_3, X_4\)</span></td>
 <td style="text-align: center;">5</td>
-<td style="text-align: right;">385</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(X_1, X_2, X_4\)</span></td>
-<td style="text-align: center;">4</td>
-<td style="text-align: right;">395</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(X_2, X_3\)</span></td>
-<td style="text-align: center;">3</td>
-<td style="text-align: right;">460</td>
+<td style="text-align: right;">243</td>
 </tr>
 </tbody>
 </table>
-<p><strong>(a)</strong> Using the formula <span class="math inline">\(\text{AIC} = n\log(SSE/n) + 2p\)</span>, compute AIC for all six models and identify the best.</p>
-<p><strong>(b)</strong> Why might BIC select a simpler model than AIC? (<span class="math inline">\(\log(50) \approx 3.91\)</span>)</p>
-<p><strong>(c)</strong> A backward stepwise procedure starts with all four predictors and uses AIC. It considers removing one variable at a time — from part (a), which variable would it drop first?</p>
+<p><strong>(a)</strong> Compute AIC <span class="math inline">\(= n\log(SSE/n) + 2p\)</span> for all four models. Which model does AIC select?</p>
+<p><strong>(b)</strong> Without computing BIC, predict whether BIC will select the same model or a simpler one. Explain.</p>
+<p><strong>(c)</strong> A backward stepwise procedure drops <span class="math inline">\(X_4\)</span> at the first step. Does this mean <span class="math inline">\(X_4\)</span> has no relationship with <span class="math inline">\(Y\)</span>? Explain.</p>
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_3c3fa60c" minutes="6" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_a218897c" minutes="5" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
-<section id="solution-aic-bic-and-stepwise-selection" class="slide level2 smaller">
-<h2>Solution: AIC, BIC, and Stepwise Selection</h2>
+<section id="solution-aic-bic-and-variable-selection" class="slide level2 smaller">
+<h2>Solution: AIC, BIC, and Variable Selection</h2>
 <div style="font-size: 0.65em;">
-<p><strong>(a)</strong> <span class="math inline">\(\text{AIC} = 50\log(SSE/50) + 2p\)</span>:</p>
+<p><strong>(a)</strong> <span class="math inline">\(\text{AIC} = 40\log(SSE/40) + 2p\)</span>:</p>
 <table class="caption-top">
-<colgroup>
-<col style="width: 31%">
-<col style="width: 22%">
-<col style="width: 22%">
-<col style="width: 22%">
-</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Model</th>
@@ -667,47 +754,35 @@ Annie Adams
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(X_1\)</span></td>
 <td style="text-align: center;">2</td>
-<td style="text-align: right;">480</td>
-<td style="text-align: right;"><span class="math inline">\(50\log(9.60) + 4 = 112.7\)</span></td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;"><span class="math inline">\(40\log(8.0) + 4 = 87.3\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(X_1, X_2\)</span></td>
-<td style="text-align: center;">3</td>
-<td style="text-align: right;">420</td>
-<td style="text-align: right;"><span class="math inline">\(50\log(8.40) + 6 = 108.8\)</span></td>
+<td style="text-align: left;"><strong><span class="math inline">\(X_1, X_2\)</span></strong></td>
+<td style="text-align: center;"><strong>3</strong></td>
+<td style="text-align: right;"><strong>260</strong></td>
+<td style="text-align: right;"><strong><span class="math inline">\(40\log(6.5) + 6 = 83.6\)</span></strong></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong><span class="math inline">\(X_1, X_2, X_3\)</span></strong></td>
-<td style="text-align: center;"><strong>4</strong></td>
-<td style="text-align: right;"><strong>390</strong></td>
-<td style="text-align: right;"><strong><span class="math inline">\(50\log(7.80) + 8 = 108.5\)</span></strong></td>
+<td style="text-align: left;"><span class="math inline">\(X_1, X_2, X_3\)</span></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;"><span class="math inline">\(40\log(6.125) + 8 = 85.0\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(X_1, X_2, X_3, X_4\)</span></td>
 <td style="text-align: center;">5</td>
-<td style="text-align: right;">385</td>
-<td style="text-align: right;"><span class="math inline">\(50\log(7.70) + 10 = 109.9\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(X_1, X_2, X_4\)</span></td>
-<td style="text-align: center;">4</td>
-<td style="text-align: right;">395</td>
-<td style="text-align: right;"><span class="math inline">\(50\log(7.90) + 8 = 108.8\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(X_2, X_3\)</span></td>
-<td style="text-align: center;">3</td>
-<td style="text-align: right;">460</td>
-<td style="text-align: right;"><span class="math inline">\(50\log(9.20) + 6 = 113.6\)</span></td>
+<td style="text-align: right;">243</td>
+<td style="text-align: right;"><span class="math inline">\(40\log(6.075) + 10 = 86.9\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>Best model by AIC: <strong><span class="math inline">\(X_1, X_2, X_3\)</span></strong> (AIC = 108.5).</p>
+<p>AIC selects <strong><span class="math inline">\(X_1, X_2\)</span></strong> — adding <span class="math inline">\(X_3\)</span> reduces SSE only slightly, not enough to offset the extra parameter penalty.</p>
 <div class="fragment">
-<p><strong>(b)</strong> BIC replaces the <span class="math inline">\(2p\)</span> penalty with <span class="math inline">\(\log(n) \cdot p = 3.91p\)</span>. The larger penalty penalizes additional parameters more heavily, favoring simpler models.</p>
+<p><strong>(b)</strong> BIC will select the <strong>same or simpler</strong> model. Its penalty is <span class="math inline">\(\log(40) \cdot p \approx 3.69p &gt; 2p\)</span>, so it punishes complexity more than AIC. It cannot select a <em>more complex</em> model than AIC on the same data.</p>
 </div>
 <div class="fragment">
-<p><strong>(c)</strong> Starting from the full model <span class="math inline">\(\{X_1, X_2, X_3, X_4\}\)</span> (AIC = 109.9), backward stepwise drops <span class="math inline">\(X_4\)</span> first because removing it gives the model <span class="math inline">\(\{X_1, X_2, X_3\}\)</span> with the lowest AIC (108.5) among the three-predictor subsets.</p>
+<p><strong>(c)</strong> Not necessarily. Stepwise tests whether <span class="math inline">\(X_4\)</span> contributes <strong>after</strong> <span class="math inline">\(X_1, X_2, X_3\)</span> are already in the model. <span class="math inline">\(X_4\)</span> may be redundant given the others, but it could still have a marginal relationship with <span class="math inline">\(Y\)</span> on its own, or matter in a different subset.</p>
 </div>
 </div>
 </section>
@@ -762,7 +837,7 @@ Annie Adams
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_a140fa3a" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_08e28590" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -777,7 +852,7 @@ Annie Adams
 <p><strong>(b)</strong> Select <strong>Model B</strong> — it has the lowest CV MSE (10.2).</p>
 </div>
 <div class="fragment">
-<p><strong>(c)</strong> In-sample metrics (like <span class="math inline">\(R^2\)</span> or training RSS) are computed on the same data used to fit the model. Adding predictors always reduces training RSS even if they carry no signal. CV estimates how well the model predicts <strong>unseen</strong> observations, which is the quantity we actually care about for prediction.</p>
+<p><strong>(c)</strong> In-sample metrics like <span class="math inline">\(R^2\)</span> and training RSS are computed on the <strong>same data used to fit the model</strong>, so they always improve (or stay the same) when you add a predictor — even a useless one. This means they reward overfitting. CV gets around this by holding out data the model never saw during training. Because the held-out fold was not used to estimate the coefficients, the prediction errors it produces are honest estimates of how the model will perform on new data. That out-of-sample error can <strong>increase</strong> when you add a useless predictor, which is exactly the signal we need for model selection.</p>
 </div>
 </div>
 </section>
@@ -787,68 +862,63 @@ Annie Adams
 <section id="practice-lasso-concepts-and-interpretation" class="slide level2 smaller">
 <h2>Practice: LASSO Concepts and Interpretation</h2>
 <div style="font-size: 0.75em;">
-<p>A LASSO regression is fit on a dataset with <span class="math inline">\(p - 1 = 6\)</span> predictors. After selecting <span class="math inline">\(\lambda\)</span> via 10-fold cross-validation, the estimated coefficients are:</p>
+<p>Two methods were used to estimate coefficients for a model with <span class="math inline">\(p - 1 = 6\)</span> predictors. The results are shown below, but the column labels have been removed:</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
 <th style="text-align: left;">Predictor</th>
-<th style="text-align: right;">OLS estimate</th>
-<th style="text-align: right;">LASSO estimate</th>
+<th style="text-align: right;">Column A</th>
+<th style="text-align: right;">Column B</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(X_1\)</span></td>
-<td style="text-align: right;">3.2</td>
 <td style="text-align: right;">2.8</td>
+<td style="text-align: right;">3.2</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(X_2\)</span></td>
-<td style="text-align: right;">0.4</td>
 <td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.4</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(X_3\)</span></td>
-<td style="text-align: right;">−1.9</td>
 <td style="text-align: right;">−1.6</td>
+<td style="text-align: right;">−1.9</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(X_4\)</span></td>
-<td style="text-align: right;">0.1</td>
 <td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.1</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(X_5\)</span></td>
-<td style="text-align: right;">2.5</td>
 <td style="text-align: right;">2.1</td>
+<td style="text-align: right;">2.5</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(X_6\)</span></td>
-<td style="text-align: right;">0.3</td>
 <td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.3</td>
 </tr>
 </tbody>
 </table>
-<p><strong>(a)</strong> How many predictors did LASSO select? Which were excluded?</p>
-<p><strong>(b)</strong> Compare the LASSO and OLS estimates for <span class="math inline">\(X_1\)</span>. What does this illustrate about LASSO?</p>
-<p><strong>(c)</strong> How is <span class="math inline">\(\lambda\)</span> chosen in practice? What happens as <span class="math inline">\(\lambda \to \infty\)</span>?</p>
+<p><strong>(a)</strong> Which column is OLS and which is LASSO? How can you tell?</p>
+<p><strong>(b)</strong> How many predictors did LASSO select? Which were excluded?</p>
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_933bc19b" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_8eabd15e" minutes="2" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
 <section id="solution-lasso-concepts-and-interpretation" class="slide level2 smaller">
 <h2>Solution: LASSO Concepts and Interpretation</h2>
 <div style="font-size: 0.75em;">
-<p><strong>(a)</strong> LASSO selected <strong>3 predictors</strong>: <span class="math inline">\(X_1\)</span>, <span class="math inline">\(X_3\)</span>, and <span class="math inline">\(X_5\)</span>. Predictors <span class="math inline">\(X_2\)</span>, <span class="math inline">\(X_4\)</span>, and <span class="math inline">\(X_6\)</span> were excluded (coefficients set exactly to zero).</p>
+<p><strong>(a)</strong> <strong>Column A is LASSO, Column B is OLS.</strong> Two features give it away: (1) LASSO sets some coefficients to <em>exactly</em> zero (<span class="math inline">\(X_2\)</span>, <span class="math inline">\(X_4\)</span>, <span class="math inline">\(X_6\)</span>). OLS never produces exact zeros. (2) Every non-zero LASSO estimate is smaller in magnitude than the corresponding OLS estimate, because the <span class="math inline">\(\ell_1\)</span> penalty shrinks all coefficients toward zero.</p>
 <div class="fragment">
-<p><strong>(b)</strong> The OLS estimate for <span class="math inline">\(X_1\)</span> is 3.2 but LASSO shrinks it to 2.8. This illustrates LASSO’s <strong>shrinkage</strong> property: even retained predictors are pulled toward zero, trading a small increase in bias for a reduction in variance.</p>
-</div>
-<div class="fragment">
-<p><strong>(c)</strong> <span class="math inline">\(\lambda\)</span> is chosen by cross-validation — typically <code>cv.glmnet()</code> fits LASSO across a grid of <span class="math inline">\(\lambda\)</span> values and selects the one minimizing CV MSE.</p>
-<p>As <span class="math inline">\(\lambda \to \infty\)</span>, the <span class="math inline">\(\ell_1\)</span> penalty dominates and all slope estimates are driven to zero (intercept-only model). As <span class="math inline">\(\lambda \to 0\)</span>, LASSO reduces to OLS.</p>
+<p><strong>(b)</strong> LASSO selected <strong>3 predictors</strong>: <span class="math inline">\(X_1\)</span>, <span class="math inline">\(X_3\)</span>, and <span class="math inline">\(X_5\)</span>. Predictors <span class="math inline">\(X_2\)</span>, <span class="math inline">\(X_4\)</span>, and <span class="math inline">\(X_6\)</span> were excluded (coefficients set exactly to zero).</p>
 </div>
 </div>
 </section>

@@ -5766,7 +5766,7 @@
     "href": "slides/lec-19.html#course-reminders",
     "title": "Lecture 19: Final Review",
     "section": "Course Reminders",
-    "text": "Course Reminders\n\n\nFinal Exam: Tuesday, December 8th, 12 PM – 3 PM\n\nCovers Lectures 1–18 (comprehensive)\nBring a charged calculator and your Access Card\nFormula sheet will be provided\n\nPlease fill out Course Evaluations if you haven’t already\nNo more office hours after Thursday — check Canvas for any updates"
+    "text": "Course Reminders\n\n\nFinal Exam: Tuesday, December 8th, 12 PM – 3 PM\n\nCovers Lectures 1–18\nBring a charged calculator and your Access Card\nFormula sheet will be provided\n\nPlease fill out Course Evaluations if you haven’t already\nNo office hours during finals week"
   },
   {
     "objectID": "slides/lec-19.html#agenda",
@@ -5850,14 +5850,14 @@
     "href": "slides/lec-19.html#practice-partial-f-test",
     "title": "Lecture 19: Final Review",
     "section": "Practice: Partial F-Test",
-    "text": "Practice: Partial F-Test\n\nA biologist fits two nested models predicting plant height (\\(Y\\)) from soil nutrients. The full model includes \\(X_1\\) (nitrogen), \\(X_2\\) (phosphorus), and \\(X_3\\) (potassium) with \\(n = 40\\) observations.\n\\[\\text{Full model: } SSE(X_1,X_2,X_3) = 220, \\quad df = 36\\] \\[\\text{Reduced model: } SSE(X_1) = 310, \\quad df = 38\\]\nCritical value: \\(F(0.95;\\; 2,\\; 36) = 3.26\\).\n(a) State the hypotheses being tested.\n(b) Compute the extra sum of squares and its degrees of freedom.\n(c) Compute the partial F-statistic and state your conclusion."
+    "text": "Practice: Partial F-Test\n\nA biologist fits two nested models predicting plant height (\\(Y\\)) from soil nutrients. The full model includes \\(X_1\\) (nitrogen), \\(X_2\\) (phosphorus), and \\(X_3\\) (potassium) with \\(n = 40\\) observations.\n\\[\\text{Full model: } SSE(X_1,X_2,X_3) = 220, \\quad df = 36\\] \\[\\text{Reduced model: } SSE(X_1) = 310, \\quad df = 38\\]\nCritical value: \\(F(0.95;\\; 2,\\; 36) = 3.26\\).\n(a) State the hypotheses being tested.\n(b) Compute the extra sum of squares.\n(c) Compute the partial F-statistic and state your conclusion."
   },
   {
     "objectID": "slides/lec-19.html#solution-partial-f-test",
     "href": "slides/lec-19.html#solution-partial-f-test",
     "title": "Lecture 19: Final Review",
     "section": "Solution: Partial F-Test",
-    "text": "Solution: Partial F-Test\n\n(a) \\(H_0: \\beta_2 = \\beta_3 = 0\\) (phosphorus and potassium add nothing beyond nitrogen) vs. \\(H_a\\): at least one is nonzero.\n\n(b) Extra SS \\(= SSE(X_1) - SSE(X_1,X_2,X_3) = 310 - 220 = 90\\)\nExtra \\(df = 38 - 36 = 2\\)\n\n\n(c) \\[F^* = \\frac{(SSE(R) - SSE(F))/2}{SSE(F)/36} = \\frac{90/2}{220/36} = \\frac{45}{6.11} = 7.36\\]\nSince \\(F^* = 7.36 &gt; 3.26\\), we reject \\(H_0\\). After accounting for nitrogen, phosphorus and potassium together provide significant additional explanatory power."
+    "text": "Solution: Partial F-Test\n\n(a) \\(H_0: \\beta_2 = \\beta_3 = 0\\) (phosphorus and potassium add nothing beyond nitrogen) vs. \\(H_a\\): at least one is nonzero.\n\n(b) Extra SS \\(= SSE(X_1) - SSE(X_1,X_2,X_3) = 310 - 220 = 90\\)\n\n\n(c) \\[F^* = \\frac{(SSE(R) - SSE(F))/2}{SSE(F)/36} = \\frac{90/2}{220/36} = \\frac{45}{6.11} = 7.36\\]\nSince \\(F^* = 7.36 &gt; 3.26\\), we reject \\(H_0\\). After accounting for nitrogen, phosphorus and potassium together provide significant additional explanatory power."
   },
   {
     "objectID": "slides/lec-19.html#confidence-and-prediction-intervals-in-mlr",
@@ -5871,14 +5871,14 @@
     "href": "slides/lec-19.html#practice-ci-and-pi-in-mlr",
     "title": "Lecture 19: Final Review",
     "section": "Practice: CI and PI in MLR",
-    "text": "Practice: CI and PI in MLR\n\nA real estate model predicts log house price (\\(Y\\)) from square footage (\\(X_1\\), thousands) and number of bedrooms (\\(X_2\\)). With \\(n = 50\\), \\(p = 3\\):\n\\[\\widehat{Y}_h = \\mathbf{X}_h^T \\mathbf{b} = 4.80 \\qquad SE(\\widehat{Y}_h) = 0.08 \\qquad \\text{MSE} = 0.0225\\]\nCritical value: \\(t_{0.975,\\,47} = 2.012\\).\n(a) Compute a 95% CI for the mean log price of all homes with these characteristics.\n(b) Compute a 95% prediction interval for the log price of a single new home.\n(c) Why is the prediction interval always wider than the confidence interval?"
+    "text": "Practice: CI and PI in MLR\n\nA real estate model predicts log house price (\\(Y\\)) from square footage (\\(X_1\\), thousands) and number of bedrooms (\\(X_2\\)). With \\(n = 50\\), \\(p = 3\\):\n\\[\\widehat{Y}_h = \\mathbf{X}_h^T \\mathbf{b} = 4.80 \\qquad SE(\\widehat{Y}_h) = 0.08 \\qquad \\text{MSE} = 0.0225\\]\nCritical value: \\(t_{0.975,\\,47} = 2.012\\).\n(a) Compute a 95% CI for the mean log price of all homes with these characteristics.\n(b) Compute a 95% prediction interval for the log price of a single new home."
   },
   {
     "objectID": "slides/lec-19.html#solution-ci-and-pi-in-mlr",
     "href": "slides/lec-19.html#solution-ci-and-pi-in-mlr",
     "title": "Lecture 19: Final Review",
     "section": "Solution: CI and PI in MLR",
-    "text": "Solution: CI and PI in MLR\n\n(a) \\(SE(\\widehat{Y}_h) = 0.08\\)\n\\[\\widehat{Y}_h \\pm t_{0.975,\\,47} \\cdot SE(\\widehat{Y}_h) = 4.80 \\pm 2.012(0.08) = 4.80 \\pm 0.161 = \\mathbf{(4.639,\\ 4.961)}\\]\n\n(b) \\(SE(\\text{pred}) = \\sqrt{\\text{MSE} + SE^2(\\widehat{Y}_h)} = \\sqrt{0.0225 + 0.0064} = \\sqrt{0.0289} = 0.17\\)\n\\[\\widehat{Y}_h \\pm t_{0.975,\\,47} \\cdot SE(\\text{pred}) = 4.80 \\pm 2.012(0.17) = 4.80 \\pm 0.342 = \\mathbf{(4.458,\\ 5.142)}\\]\n\n\n(c) The PI accounts for two sources of uncertainty: (1) uncertainty in estimating the mean response \\(E(Y_h)\\) and (2) the natural variability of an individual observation around the mean. The CI only reflects source (1), so the PI is always wider."
+    "text": "Solution: CI and PI in MLR\n\n(a) \\(SE(\\widehat{Y}_h) = 0.08\\)\n\\[\\widehat{Y}_h \\pm t_{0.975,\\,47} \\cdot SE(\\widehat{Y}_h) = 4.80 \\pm 2.012(0.08) = 4.80 \\pm 0.161 = \\mathbf{(4.639,\\ 4.961)}\\]\nWe are 95% confident that the mean log price of all homes with these characteristics is between 4.639 and 4.961.\n\n(b) \\(SE(\\text{pred}) = \\sqrt{\\text{MSE} + SE^2(\\widehat{Y}_h)} = \\sqrt{0.0225 + 0.0064} = \\sqrt{0.0289} = 0.17\\)\n\\[\\widehat{Y}_h \\pm t_{0.975,\\,47} \\cdot SE(\\text{pred}) = 4.80 \\pm 2.012(0.17) = 4.80 \\pm 0.342 = \\mathbf{(4.458,\\ 5.142)}\\]\nWe are 95% confident that the log price of a single new home with these characteristics will fall between 4.458 and 5.142."
   },
   {
     "objectID": "slides/lec-19.html#diagnostics-in-mlr",
@@ -5941,7 +5941,7 @@
     "href": "slides/lec-19.html#solution-k-fold-cross-validation",
     "title": "Lecture 19: Final Review",
     "section": "Solution: \\(k\\)-Fold Cross-Validation",
-    "text": "Solution: \\(k\\)-Fold Cross-Validation\n\n(a) Average across folds:\n\\[\\text{CV}_{(5)}^A = \\frac{12.4 + 11.8 + 13.2 + 10.9 + 12.7}{5} = \\frac{61.0}{5} = \\mathbf{12.2}\\]\n\\[\\text{CV}_{(5)}^B = \\frac{10.1 + 9.8 + 10.5 + 11.2 + 9.4}{5} = \\frac{51.0}{5} = \\mathbf{10.2}\\]\n\\[\\text{CV}_{(5)}^C = \\frac{9.6 + 10.0 + 9.9 + 10.8 + 15.3}{5} = \\frac{55.6}{5} = \\mathbf{11.1}\\]\n\n(b) Select Model B — it has the lowest CV MSE (10.2).\n\n\n(c) In-sample metrics (like \\(R^2\\) or training RSS) are computed on the same data used to fit the model. Adding predictors always reduces training RSS even if they carry no signal. CV estimates how well the model predicts unseen observations, which is the quantity we actually care about for prediction."
+    "text": "Solution: \\(k\\)-Fold Cross-Validation\n\n(a) Average across folds:\n\\[\\text{CV}_{(5)}^A = \\frac{12.4 + 11.8 + 13.2 + 10.9 + 12.7}{5} = \\frac{61.0}{5} = \\mathbf{12.2}\\]\n\\[\\text{CV}_{(5)}^B = \\frac{10.1 + 9.8 + 10.5 + 11.2 + 9.4}{5} = \\frac{51.0}{5} = \\mathbf{10.2}\\]\n\\[\\text{CV}_{(5)}^C = \\frac{9.6 + 10.0 + 9.9 + 10.8 + 15.3}{5} = \\frac{55.6}{5} = \\mathbf{11.1}\\]\n\n(b) Select Model B — it has the lowest CV MSE (10.2).\n\n\n(c) In-sample metrics like \\(R^2\\) and training RSS are computed on the same data used to fit the model, so they always improve (or stay the same) when you add a predictor — even a useless one. This means they reward overfitting. CV gets around this by holding out data the model never saw during training. Because the held-out fold was not used to estimate the coefficients, the prediction errors it produces are honest estimates of how the model will perform on new data. That out-of-sample error can increase when you add a useless predictor, which is exactly the signal we need for model selection."
   },
   {
     "objectID": "slides/lec-19.html#lasso",
@@ -5955,14 +5955,14 @@
     "href": "slides/lec-19.html#practice-lasso-concepts-and-interpretation",
     "title": "Lecture 19: Final Review",
     "section": "Practice: LASSO Concepts and Interpretation",
-    "text": "Practice: LASSO Concepts and Interpretation\n\nA LASSO regression is fit on a dataset with \\(p - 1 = 6\\) predictors. After selecting \\(\\lambda\\) via 10-fold cross-validation, the estimated coefficients are:\n\n\n\nPredictor\nOLS estimate\nLASSO estimate\n\n\n\n\n\\(X_1\\)\n3.2\n2.8\n\n\n\\(X_2\\)\n0.4\n0.0\n\n\n\\(X_3\\)\n−1.9\n−1.6\n\n\n\\(X_4\\)\n0.1\n0.0\n\n\n\\(X_5\\)\n2.5\n2.1\n\n\n\\(X_6\\)\n0.3\n0.0\n\n\n\n(a) How many predictors did LASSO select? Which were excluded?\n(b) Compare the LASSO and OLS estimates for \\(X_1\\). What does this illustrate about LASSO?\n(c) How is \\(\\lambda\\) chosen in practice? What happens as \\(\\lambda \\to \\infty\\)?"
+    "text": "Practice: LASSO Concepts and Interpretation\n\nTwo methods were used to estimate coefficients for a model with \\(p - 1 = 6\\) predictors. The results are shown below, but the column labels have been removed:\n\n\n\nPredictor\nColumn A\nColumn B\n\n\n\n\n\\(X_1\\)\n2.8\n3.2\n\n\n\\(X_2\\)\n0.0\n0.4\n\n\n\\(X_3\\)\n−1.6\n−1.9\n\n\n\\(X_4\\)\n0.0\n0.1\n\n\n\\(X_5\\)\n2.1\n2.5\n\n\n\\(X_6\\)\n0.0\n0.3\n\n\n\n(a) Which column is OLS and which is LASSO? How can you tell?\n(b) How many predictors did LASSO select? Which were excluded?"
   },
   {
     "objectID": "slides/lec-19.html#solution-lasso-concepts-and-interpretation",
     "href": "slides/lec-19.html#solution-lasso-concepts-and-interpretation",
     "title": "Lecture 19: Final Review",
     "section": "Solution: LASSO Concepts and Interpretation",
-    "text": "Solution: LASSO Concepts and Interpretation\n\n(a) LASSO selected 3 predictors: \\(X_1\\), \\(X_3\\), and \\(X_5\\). Predictors \\(X_2\\), \\(X_4\\), and \\(X_6\\) were excluded (coefficients set exactly to zero).\n\n(b) The OLS estimate for \\(X_1\\) is 3.2 but LASSO shrinks it to 2.8. This illustrates LASSO’s shrinkage property: even retained predictors are pulled toward zero, trading a small increase in bias for a reduction in variance.\n\n\n(c) \\(\\lambda\\) is chosen by cross-validation — typically cv.glmnet() fits LASSO across a grid of \\(\\lambda\\) values and selects the one minimizing CV MSE.\nAs \\(\\lambda \\to \\infty\\), the \\(\\ell_1\\) penalty dominates and all slope estimates are driven to zero (intercept-only model). As \\(\\lambda \\to 0\\), LASSO reduces to OLS."
+    "text": "Solution: LASSO Concepts and Interpretation\n\n(a) Column A is LASSO, Column B is OLS. Two features give it away: (1) LASSO sets some coefficients to exactly zero (\\(X_2\\), \\(X_4\\), \\(X_6\\)). OLS never produces exact zeros. (2) Every non-zero LASSO estimate is smaller in magnitude than the corresponding OLS estimate, because the \\(\\ell_1\\) penalty shrinks all coefficients toward zero.\n\n(b) LASSO selected 3 predictors: \\(X_1\\), \\(X_3\\), and \\(X_5\\). Predictors \\(X_2\\), \\(X_4\\), and \\(X_6\\) were excluded (coefficients set exactly to zero)."
   },
   {
     "objectID": "slides/lec-19.html#response-transformations",
@@ -6180,5 +6180,68 @@
     "title": "Lecture 19: Final Review",
     "section": "Thank you for a great quarter!",
     "text": "Thank you for a great quarter!\nPlease please please fill out Course Evaluations!!"
+  },
+  {
+    "objectID": "slides/lec-19.html#practice-variable-selection-concepts",
+    "href": "slides/lec-19.html#practice-variable-selection-concepts",
+    "title": "Lecture 19: Final Review",
+    "section": "Practice: Variable Selection Concepts",
+    "text": "Practice: Variable Selection Concepts\n\n(a) A researcher adds a 5th predictor to their model. Training RSS decreases slightly, but AIC increases. What does this tell you, and which metric should guide the decision to keep the predictor?\n(b) Two analysts use the same dataset and same candidate models. Analyst A selects by AIC; Analyst B selects by BIC. Analyst B picks a simpler model. Is this expected? Explain why.\n(c) A backward stepwise procedure drops \\(X_3\\) at the first step. Does this mean \\(X_3\\) has no relationship with \\(Y\\)? Explain.\n(d) What is the key advantage of exhaustive search over stepwise selection? What limits its use in practice?"
+  },
+  {
+    "objectID": "slides/lec-19.html#solution-variable-selection-concepts",
+    "href": "slides/lec-19.html#solution-variable-selection-concepts",
+    "title": "Lecture 19: Final Review",
+    "section": "Solution: Variable Selection Concepts",
+    "text": "Solution: Variable Selection Concepts\n\n(a) The predictor reduced RSS (as any added predictor always will) but not by enough to offset the complexity penalty. AIC increasing means the predictor costs more in degrees of freedom than it gains in fit — we should not keep it. AIC, not RSS or \\(R^2\\), should guide the decision.\n\n(b) Yes, this is expected. BIC uses a penalty of \\(\\log(n) \\cdot p\\) instead of AIC’s \\(2p\\). For \\(n &gt; 7\\), \\(\\log(n) &gt; 2\\), so BIC penalizes each additional parameter more heavily and systematically favors simpler models.\n\n\n(c) Not necessarily. Stepwise selection tests whether a predictor contributes after all others are already in the model. \\(X_3\\) may be redundant given \\(X_1, X_2, X_4\\) — but it could still have a marginal relationship with \\(Y\\) on its own, or be important in a different subset.\n\n\n(d) Exhaustive search evaluates all \\(2^{p-1}\\) possible subsets and is guaranteed to find the best model for each size. Stepwise only searches a path and can miss the true best subset. The limitation: with \\(p\\) predictors, \\(2^{p-1}\\) grows exponentially — exhaustive search becomes computationally infeasible for large \\(p\\)."
+  },
+  {
+    "objectID": "slides/lec-19.html#practice-aic-bic-and-variable-selection",
+    "href": "slides/lec-19.html#practice-aic-bic-and-variable-selection",
+    "title": "Lecture 19: Final Review",
+    "section": "Practice: AIC, BIC, and Variable Selection",
+    "text": "Practice: AIC, BIC, and Variable Selection\n\nA researcher fits four candidate models on \\(n = 40\\) observations (\\(\\log(40) \\approx 3.69\\)):\n\n\n\nModel\n\\(p\\)\nSSE\n\n\n\n\n\\(X_1\\)\n2\n320\n\n\n\\(X_1, X_2\\)\n3\n260\n\n\n\\(X_1, X_2, X_3\\)\n4\n245\n\n\n\\(X_1, X_2, X_3, X_4\\)\n5\n243\n\n\n\n(a) Compute AIC \\(= n\\log(SSE/n) + 2p\\) for all four models. Which model does AIC select?\n(b) Without computing BIC, predict whether BIC will select the same model or a simpler one. Explain.\n(c) A backward stepwise procedure drops \\(X_4\\) at the first step. Does this mean \\(X_4\\) has no relationship with \\(Y\\)? Explain."
+  },
+  {
+    "objectID": "slides/lec-19.html#solution-aic-bic-and-variable-selection",
+    "href": "slides/lec-19.html#solution-aic-bic-and-variable-selection",
+    "title": "Lecture 19: Final Review",
+    "section": "Solution: AIC, BIC, and Variable Selection",
+    "text": "Solution: AIC, BIC, and Variable Selection\n\n(a) \\(\\text{AIC} = 40\\log(SSE/40) + 2p\\):\n\n\n\nModel\n\\(p\\)\nSSE\nAIC\n\n\n\n\n\\(X_1\\)\n2\n320\n\\(40\\log(8.0) + 4 = 87.3\\)\n\n\n\\(X_1, X_2\\)\n3\n260\n\\(40\\log(6.5) + 6 = 83.6\\)\n\n\n\\(X_1, X_2, X_3\\)\n4\n245\n\\(40\\log(6.125) + 8 = 85.0\\)\n\n\n\\(X_1, X_2, X_3, X_4\\)\n5\n243\n\\(40\\log(6.075) + 10 = 86.9\\)\n\n\n\nAIC selects \\(X_1, X_2\\) — adding \\(X_3\\) reduces SSE only slightly, not enough to offset the extra parameter penalty.\n\n(b) BIC will select the same or simpler model. Its penalty is \\(\\log(40) \\cdot p \\approx 3.69p &gt; 2p\\), so it punishes complexity more than AIC. It cannot select a more complex model than AIC on the same data.\n\n\n(c) Not necessarily. Stepwise tests whether \\(X_4\\) contributes after \\(X_1, X_2, X_3\\) are already in the model. \\(X_4\\) may be redundant given the others, but it could still have a marginal relationship with \\(Y\\) on its own, or matter in a different subset."
+  },
+  {
+    "objectID": "slides/lec-19.html#q1-true-or-false",
+    "href": "slides/lec-19.html#q1-true-or-false",
+    "title": "Lecture 19: Final Review",
+    "section": "Q1: True or False",
+    "text": "Q1: True or False\n\n(a) Adding any predictor always increases or leaves unchanged \\(R^2\\).\n\nTRUE. Since \\(R^2 = 1 - SSE/SSTO\\) and SSTO is fixed, \\(R^2\\) rises whenever SSE falls. Least squares can always set a new coefficient to zero and match the smaller model exactly, so SSE can only stay the same or decrease.\n\n(b) A predictor non-significant in MLR must also be non-significant in SLR.\n\nFALSE. The \\(t\\)-test in MLR measures the partial effect of \\(X_2\\) holding \\(X_1\\) fixed. If \\(X_1\\) and \\(X_2\\) are correlated, \\(X_1\\) may already explain most of what \\(X_2\\) would explain, making \\(X_2\\) appear non-significant in the full model. In a simple regression of \\(Y\\) on \\(X_2\\) alone, that shared variation is credited to \\(X_2\\) and it may be strongly significant.\n\n(c) Degrees of freedom for \\(t\\)-tests in MLR is \\(n - p\\), not \\(n - 2\\).\n\nTRUE. MLR estimates \\(p\\) parameters \\((\\beta_0, \\beta_1, \\ldots, \\beta_{p-1})\\), leaving \\(n - p\\) degrees of freedom for error. SLR is simply the special case \\(p = 2\\), giving \\(df = n - 2\\)."
+  },
+  {
+    "objectID": "slides/lec-19.html#q2-sequential-vs.-partial-ss",
+    "href": "slides/lec-19.html#q2-sequential-vs.-partial-ss",
+    "title": "Lecture 19: Final Review",
+    "section": "Q2: Sequential vs. Partial SS",
+    "text": "Q2: Sequential vs. Partial SS\n\n(a) What is the difference between \\(SSR(X_2 \\mid X_1)\\) and \\(SSR(X_2 \\mid X_1, X_3)\\)?\n\n\\(SSR(X_2 \\mid X_1)\\) conditions only on \\(X_1\\) and measures how much \\(X_2\\) adds after \\(X_1\\) alone ( sequential (Type I)), where order matters.\n\\(SSR(X_2 \\mid X_1, X_3)\\) conditions on all other predictors simultaneously and measures \\(X_2\\)’s unique contribution after every other variable is already in the model (partial (Type III)), where order does not matter.\n\n(b) Given \\(SSR(X_1) = 620\\) and \\(SSR(X_1, X_2) = 850\\), compute \\(SSR(X_2 \\mid X_1)\\).\n\n\\[SSR(X_2 \\mid X_1) = SSR(X_1, X_2) - SSR(X_1) = 850 - 620 = \\mathbf{230}\\]"
+  },
+  {
+    "objectID": "slides/lec-19.html#q3-aic-model-selection",
+    "href": "slides/lec-19.html#q3-aic-model-selection",
+    "title": "Lecture 19: Final Review",
+    "section": "Q3: AIC Model Selection",
+    "text": "Q3: AIC Model Selection\n\nThree models were fit on the same dataset:\n\n\n\nModel\nPredictors\n\\(p\\)\nSSE\nAIC\n\n\n\n\nA\nintercept only\n1\n820\n90.0\n\n\nB\nage (\\(X_1\\))\n2\n580\n82.5\n\n\nC\nage + BMI (\\(X_1, X_2\\))\n3\n352\n72.3\n\n\n\nWhich model does AIC select, and why?\n\nModel C (AIC = 72.3). It has the lowest AIC of the three candidates. Even though it is the most complex, the reduction in SSE from adding BMI is large enough to more than offset the additional parameter penalty."
+  },
+  {
+    "objectID": "slides/lec-19.html#q4-partial-f-test",
+    "href": "slides/lec-19.html#q4-partial-f-test",
+    "title": "Lecture 19: Final Review",
+    "section": "Q4: Partial F-Test",
+    "text": "Q4: Partial F-Test\n\nUsing the models from Q3, test whether adding BMI (\\(X_2\\)) significantly improves fit beyond age alone. Critical value: \\(F(0.95;\\, 1,\\, 22) = 4.30\\).\n(a) Compute \\(F^*\\).\n\n\\[F^* = \\frac{(SSE_B - SSE_C)\\,/\\,(df_B - df_C)}{SSE_C\\,/\\,df_C} = \\frac{(580 - 352)\\,/\\,1}{352\\,/\\,22} = \\frac{228}{16} = \\mathbf{14.25}\\]\n\n(b) State your conclusion.\n\nSince \\(F^* = 14.25 &gt; 4.30\\), we reject \\(H_0: \\beta_2 = 0\\). There is sufficient evidence at \\(\\alpha = 0.05\\) that adding BMI produces a statistically significant improvement in fit beyond age alone."
+  },
+  {
+    "objectID": "slides/lec-19.html#q5-stepwise-selection",
+    "href": "slides/lec-19.html#q5-stepwise-selection",
+    "title": "Lecture 19: Final Review",
+    "section": "Q5: Stepwise Selection",
+    "text": "Q5: Stepwise Selection\n\nAn analyst runs step() in R on a model with predictors \\(X_1, X_2, X_3, X_4\\).\n(a) The output begins with the full model Y ~ X1 + X2 + X3 + X4 and each row shows the effect of removing one predictor. What direction of stepwise selection is this?\n\nBackward selection. The algorithm starts with the full model and considers removing one predictor at a time.\n\n(b) At the final step, the current model is Y ~ X1 + X2 + X4 with AIC = 89.9. Removing \\(X_4\\) gives AIC = 90.6, removing \\(X_1\\) gives 95.4, removing \\(X_2\\) gives 100.6. What does the algorithm do, and what is the final selected model?\n\nEvery possible removal raises AIC above 89.9, so the stopping condition is met since no removal improves the criterion. The algorithm returns Y ~ X1 + X2 + X4 as the final selected model."
   }
 ]
