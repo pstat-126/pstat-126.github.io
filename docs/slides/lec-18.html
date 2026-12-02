@@ -578,7 +578,7 @@ log_surv ~ bloodclot + progindex + enzyme + age + alcohol
 <section id="approach-1-stepwise-via-bic" class="slide level2">
 <h2>Approach 1: Stepwise via BIC</h2>
 <div style="font-size: 0.52em;">
-<p>Passing <code>k = log(n)</code> switches the penalty to BIC. Because <span class="math inline">\(\log n \approx 4.68 &gt; 2\)</span>, BIC penalizes complexity more heavily and tends to select <strong>fewer variables</strong>.</p>
+<p>Passing <code>k = log(n)</code> switches the penalty to BIC. Because <span class="math inline">\(\ln n \approx 4.68 &gt; 2\)</span>, BIC penalizes complexity more heavily and tends to select <strong>fewer variables</strong>.</p>
 </div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>fit_bic <span class="ot">&lt;-</span> <span class="fu">step</span>(fit_full, <span class="at">direction =</span> <span class="st">"backward"</span>,</span>

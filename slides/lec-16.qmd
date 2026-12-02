@@ -488,14 +488,14 @@ Both take the form: **goodness-of-fit term + complexity penalty**. Adding a usel
 ::: {style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #FEBC11;"}
 **AIC** *(Akaike Information Criterion)* estimates out-of-sample prediction error and penalizes each parameter by 2.
 
-$$\text{AIC} = n \log\!\left(\frac{SSE}{n}\right) + 2p$$
+$$\text{AIC} = n \ln\!\left(\frac{SSE}{n}\right) + 2p$$
 :::
 
 ::: {.fragment}
 ::: {style="background-color: #f5f5f5; padding: 0.4em 1em; border-left: 4px solid #003660; margin-top: 0.4em;"}
 **BIC** *(Bayesian Information Criterion)* implements a heavier penalty than AIC when $n > 7$, favoring smaller models.
 
-$$\text{BIC} = n \log\!\left(\frac{SSE}{n}\right) + \log(n) \cdot p$$
+$$\text{BIC} = n \ln\!\left(\frac{SSE}{n}\right) + \ln(n) \cdot p$$
 :::
 :::
 
@@ -505,7 +505,7 @@ $$\text{BIC} = n \log\!\left(\frac{SSE}{n}\right) + \log(n) \cdot p$$
 | Criterion | Penalty | Tendency |
 |:----------|:-------:|:---------|
 | AIC | $2p$ | Favors slightly larger models |
-| BIC | $\log(n)\cdot p$ | Favors smaller models |
+| BIC | $\ln(n)\cdot p$ | Favors smaller models |
 
 :::
 

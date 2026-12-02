@@ -477,7 +477,7 @@ fit_aic <- step(fit_full, direction = "backward")
 
 ::: {style="font-size: 0.52em;"}
 
-Passing `k = log(n)` switches the penalty to BIC. Because $\log n \approx 4.68 > 2$, BIC penalizes complexity more heavily and tends to select **fewer variables**.
+Passing `k = log(n)` switches the penalty to BIC. Because $\ln n \approx 4.68 > 2$, BIC penalizes complexity more heavily and tends to select **fewer variables**.
 
 :::
 
