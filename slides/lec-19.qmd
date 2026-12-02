@@ -382,9 +382,9 @@ The same logic as SLR applies: the PI is always wider because it accounts for in
 
 With $p - 1$ predictors, there are $2^{p-1}$ possible subsets. We need principled criteria to compare them. All of the following penalize for model complexity:
 
-**AIC** (Akaike): $\;\text{AIC} = n\log(\text{SSE}/n) + 2p$ — penalizes each parameter by 2.
+**AIC** (Akaike): $\;\text{AIC} = n\ln(\text{SSE}/n) + 2p$ — penalizes each parameter by 2.
 
-**BIC** (Bayesian): $\;\text{BIC} = n\log(\text{SSE}/n) + \log(n) \cdot p$ — heavier penalty; tends to pick simpler models.
+**BIC** (Bayesian): $\;\text{BIC} = n\ln(\text{SSE}/n) + \ln(n) \cdot p$ — heavier penalty; tends to pick simpler models.
 
 **Stepwise selection** uses these criteria to search through models automatically.  Forward sections starts with the intercept and adds one variable at a time, backward selection starts with all predictors and removes one at a time. Stepwise is fast but searches a path, not all $2^{p-1}$ models. 
 
@@ -638,7 +638,7 @@ We are 95% confident that the log price of a **single new home** with these char
 
 ::: {style="font-size: 0.72em;"}
 
-A researcher fits four candidate models on $n = 40$ observations ($\log(40) \approx 3.69$):
+A researcher fits four candidate models on $n = 40$ observations ($\ln(40) \approx 3.69$):
 
 | Model | $p$ | SSE |
 |:------|:---:|----:|
@@ -647,7 +647,7 @@ A researcher fits four candidate models on $n = 40$ observations ($\log(40) \app
 | $X_1, X_2, X_3$ | 4 | 245 |
 | $X_1, X_2, X_3, X_4$ | 5 | 243 |
 
-**(a)** Compute AIC $= n\log(SSE/n) + 2p$ for all four models. Which model does AIC select?
+**(a)** Compute AIC $= n\ln(SSE/n) + 2p$ for all four models. Which model does AIC select?
 
 **(b)** Without computing BIC, predict whether BIC will select the same model or a simpler one. Explain.
 
@@ -677,19 +677,19 @@ countdown::countdown(
 
 ::: {style="font-size: 0.65em;"}
 
-**(a)** $\text{AIC} = 40\log(SSE/40) + 2p$:
+**(a)** $\text{AIC} = 40\ln(SSE/40) + 2p$:
 
 | Model | $p$ | SSE | AIC |
 |:------|:---:|----:|----:|
-| $X_1$ | 2 | 320 | $40\log(8.0) + 4 = 87.3$ |
-| **$X_1, X_2$** | **3** | **260** | **$40\log(6.5) + 6 = 83.6$** |
-| $X_1, X_2, X_3$ | 4 | 245 | $40\log(6.125) + 8 = 85.0$ |
-| $X_1, X_2, X_3, X_4$ | 5 | 243 | $40\log(6.075) + 10 = 86.9$ |
+| $X_1$ | 2 | 320 | $40\ln(8.0) + 4 = 87.2$ |
+| $X_1, X_2$ | 3 | 260 | $40\ln(6.5) + 6 = 80.9$ |
+| **$X_1, X_2, X_3$** | **4** | **245** | **$40\ln(6.125) + 8 = 80.5$** |
+| $X_1, X_2, X_3, X_4$ | 5 | 243 | $40\ln(6.075) + 10 = 82.2$ |
 
-AIC selects **$X_1, X_2$** — adding $X_3$ reduces SSE only slightly, not enough to offset the extra parameter penalty.
+AIC selects **$X_1, X_2, X_3$** — adding $X_3$ reduces SSE enough to more than offset the extra parameter penalty, but adding $X_4$ yields only a marginal SSE reduction that is outweighed by the penalty.
 
 ::: {.fragment}
-**(b)** BIC will select the **same or simpler** model. Its penalty is $\log(40) \cdot p \approx 3.69p > 2p$, so it punishes complexity more than AIC. It cannot select a *more complex* model than AIC on the same data.
+**(b)** BIC will select the **same or simpler** model. Its penalty is $\ln(40) \cdot p \approx 3.69p > 2p$, so it punishes complexity more than AIC. It cannot select a *more complex* model than AIC on the same data.
 :::
 
 ::: {.fragment}

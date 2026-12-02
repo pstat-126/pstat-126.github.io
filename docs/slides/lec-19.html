@@ -434,8 +434,8 @@ Annie Adams
 <h2>Variable Selection</h2>
 <div style="font-size: 0.72em;">
 <p>With <span class="math inline">\(p - 1\)</span> predictors, there are <span class="math inline">\(2^{p-1}\)</span> possible subsets. We need principled criteria to compare them. All of the following penalize for model complexity:</p>
-<p><strong>AIC</strong> (Akaike): <span class="math inline">\(\;\text{AIC} = n\log(\text{SSE}/n) + 2p\)</span> — penalizes each parameter by 2.</p>
-<p><strong>BIC</strong> (Bayesian): <span class="math inline">\(\;\text{BIC} = n\log(\text{SSE}/n) + \log(n) \cdot p\)</span> — heavier penalty; tends to pick simpler models.</p>
+<p><strong>AIC</strong> (Akaike): <span class="math inline">\(\;\text{AIC} = n\ln(\text{SSE}/n) + 2p\)</span> — penalizes each parameter by 2.</p>
+<p><strong>BIC</strong> (Bayesian): <span class="math inline">\(\;\text{BIC} = n\ln(\text{SSE}/n) + \ln(n) \cdot p\)</span> — heavier penalty; tends to pick simpler models.</p>
 <p><strong>Stepwise selection</strong> uses these criteria to search through models automatically. Forward sections starts with the intercept and adds one variable at a time, backward selection starts with all predictors and removes one at a time. Stepwise is fast but searches a path, not all <span class="math inline">\(2^{p-1}\)</span> models.</p>
 <p><strong>Exhaustive search</strong> (<code>regsubsets</code>) evaluates all subsets but becomes infeasible for large <span class="math inline">\(p\)</span>.</p>
 <p>A key caution: stepwise results are unstable. Small data changes can flip which variables are selected. When methods agree, the evidence is stronger.</p>
@@ -513,7 +513,7 @@ Annie Adams
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_53b167dd" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_fb08f483" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -579,7 +579,7 @@ Annie Adams
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_e7eeae35" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_ed1e83a8" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -610,7 +610,7 @@ Annie Adams
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_785b9343" minutes="3" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_5cb821ca" minutes="3" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -633,7 +633,7 @@ Annie Adams
 <section id="practice-aic-bic-and-variable-selection" class="slide level2 smaller">
 <h2>Practice: AIC, BIC, and Variable Selection</h2>
 <div style="font-size: 0.72em;">
-<p>A researcher fits four candidate models on <span class="math inline">\(n = 40\)</span> observations (<span class="math inline">\(\log(40) \approx 3.69\)</span>):</p>
+<p>A researcher fits four candidate models on <span class="math inline">\(n = 40\)</span> observations (<span class="math inline">\(\ln(40) \approx 3.69\)</span>):</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -665,21 +665,27 @@ Annie Adams
 </tr>
 </tbody>
 </table>
-<p><strong>(a)</strong> Compute AIC <span class="math inline">\(= n\log(SSE/n) + 2p\)</span> for all four models. Which model does AIC select?</p>
+<p><strong>(a)</strong> Compute AIC <span class="math inline">\(= n\ln(SSE/n) + 2p\)</span> for all four models. Which model does AIC select?</p>
 <p><strong>(b)</strong> Without computing BIC, predict whether BIC will select the same model or a simpler one. Explain.</p>
 <p><strong>(c)</strong> A backward stepwise procedure drops <span class="math inline">\(X_4\)</span> at the first step. Does this mean <span class="math inline">\(X_4\)</span> has no relationship with <span class="math inline">\(Y\)</span>? Explain.</p>
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_dd58b60b" minutes="5" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_7230b768" minutes="5" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
 <section id="solution-aic-bic-and-variable-selection" class="slide level2 smaller">
 <h2>Solution: AIC, BIC, and Variable Selection</h2>
 <div style="font-size: 0.65em;">
-<p><strong>(a)</strong> <span class="math inline">\(\text{AIC} = 40\log(SSE/40) + 2p\)</span>:</p>
+<p><strong>(a)</strong> <span class="math inline">\(\text{AIC} = 40\ln(SSE/40) + 2p\)</span>:</p>
 <table class="caption-top">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 22%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Model</th>
@@ -693,31 +699,31 @@ Annie Adams
 <td style="text-align: left;"><span class="math inline">\(X_1\)</span></td>
 <td style="text-align: center;">2</td>
 <td style="text-align: right;">320</td>
-<td style="text-align: right;"><span class="math inline">\(40\log(8.0) + 4 = 87.3\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40\ln(8.0) + 4 = 87.2\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><span class="math inline">\(X_1, X_2\)</span></strong></td>
-<td style="text-align: center;"><strong>3</strong></td>
-<td style="text-align: right;"><strong>260</strong></td>
-<td style="text-align: right;"><strong><span class="math inline">\(40\log(6.5) + 6 = 83.6\)</span></strong></td>
+<td style="text-align: left;"><span class="math inline">\(X_1, X_2\)</span></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;"><span class="math inline">\(40\ln(6.5) + 6 = 80.9\)</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(X_1, X_2, X_3\)</span></td>
-<td style="text-align: center;">4</td>
-<td style="text-align: right;">245</td>
-<td style="text-align: right;"><span class="math inline">\(40\log(6.125) + 8 = 85.0\)</span></td>
+<td style="text-align: left;"><strong><span class="math inline">\(X_1, X_2, X_3\)</span></strong></td>
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: right;"><strong>245</strong></td>
+<td style="text-align: right;"><strong><span class="math inline">\(40\ln(6.125) + 8 = 80.5\)</span></strong></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(X_1, X_2, X_3, X_4\)</span></td>
 <td style="text-align: center;">5</td>
 <td style="text-align: right;">243</td>
-<td style="text-align: right;"><span class="math inline">\(40\log(6.075) + 10 = 86.9\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(40\ln(6.075) + 10 = 82.2\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>AIC selects <strong><span class="math inline">\(X_1, X_2\)</span></strong> — adding <span class="math inline">\(X_3\)</span> reduces SSE only slightly, not enough to offset the extra parameter penalty.</p>
+<p>AIC selects <strong><span class="math inline">\(X_1, X_2, X_3\)</span></strong> — adding <span class="math inline">\(X_3\)</span> reduces SSE enough to more than offset the extra parameter penalty, but adding <span class="math inline">\(X_4\)</span> yields only a marginal SSE reduction that is outweighed by the penalty.</p>
 <div class="fragment">
-<p><strong>(b)</strong> BIC will select the <strong>same or simpler</strong> model. Its penalty is <span class="math inline">\(\log(40) \cdot p \approx 3.69p &gt; 2p\)</span>, so it punishes complexity more than AIC. It cannot select a <em>more complex</em> model than AIC on the same data.</p>
+<p><strong>(b)</strong> BIC will select the <strong>same or simpler</strong> model. Its penalty is <span class="math inline">\(\ln(40) \cdot p \approx 3.69p &gt; 2p\)</span>, so it punishes complexity more than AIC. It cannot select a <em>more complex</em> model than AIC on the same data.</p>
 </div>
 <div class="fragment">
 <p><strong>(c)</strong> Not necessarily. Stepwise tests whether <span class="math inline">\(X_4\)</span> contributes <strong>after</strong> <span class="math inline">\(X_1, X_2, X_3\)</span> are already in the model. <span class="math inline">\(X_4\)</span> may be redundant given the others, but it could still have a marginal relationship with <span class="math inline">\(Y\)</span> on its own, or matter in a different subset.</p>
@@ -775,7 +781,7 @@ Annie Adams
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_83fbe388" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_45efa1ac" minutes="4" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
@@ -847,7 +853,7 @@ Annie Adams
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<countdown-timer class="countdown" id="timer_a7ced0e3" minutes="2" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
+<countdown-timer class="countdown" id="timer_393aed41" minutes="2" seconds="0" update-every="1" play-sound="true" tabindex="0" style="right:0;bottom:0;--countdown-font-size:2em;--countdown-color-border:#FEBC11;--countdown-color-text:#003660;--countdown-color-running-background:#003660;--countdown-color-running-text:#FFFFFF;--countdown-color-finished-background:#FEBC11;--countdown-color-finished-text:#003660;"></countdown-timer>
 </div>
 </div>
 </section>
