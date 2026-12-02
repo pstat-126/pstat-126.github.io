@@ -334,10 +334,10 @@ $$SSR(X_k \mid \text{all other } X\text{'s})$$
 ## 19. Model Selection Criteria
 
 **AIC** *(Akaike Information Criterion)*:
-$$\text{AIC} = n\log\!\left(\frac{SSE}{n}\right) + 2p$$
+$$\text{AIC} = n\ln\!\left(\frac{SSE}{n}\right) + 2p$$
 
 **BIC** *(Bayesian Information Criterion)*:
-$$\text{BIC} = n\log\!\left(\frac{SSE}{n}\right) + \log(n)\cdot p$$
+$$\text{BIC} = n\ln\!\left(\frac{SSE}{n}\right) + \ln(n)\cdot p$$
 \newpage
 
 ## 20. Cross-Validation
